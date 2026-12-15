@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculator</title>
+<meta name="claude:search" content="A simple calculator with number keys, the four arithmetic operations, percent and sign change. It looks and works like a standard phone calculator app, with a large display and round buttons.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calculator">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--key:#333336;--fn:#a5a5a7;--op:#ff9f0a;--card:#1c1c1e;--line:#2c2c2e;--mute:#98989f;--ok:#30d158;--bad:#ff453a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--op);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<style>
+#calc{height:100dvh;max-width:440px;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px 22px;user-select:none;-webkit-user-select:none}
+#disp{text-align:right;font-weight:300;font-size:84px;line-height:1.05;padding:0 8px 14px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+#keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#keys button{aspect-ratio:1;border:0;border-radius:50%;background:var(--key);font-size:34px;font-weight:400;display:grid;place-items:center;transition:filter .12s}
+#keys button:active{filter:brightness(1.45)}
+#keys .f{background:var(--fn);color:#000;font-size:28px;font-weight:500}
+#keys .o{background:var(--op);font-size:40px}
+#keys .o.on{background:#fff;color:var(--op)}
+#keys .zero{grid-column:span 2;aspect-ratio:auto;border-radius:999px;justify-content:start;padding-left:34px}
+</style>
+<main id="calc" aria-label="Calculator">
+  <div id="disp" aria-live="polite">0</div>
+  <div id="keys">
+    <button class="f" data-k="c" id="ac">AC</button>
+    <button class="f" data-k="n" aria-label="plus minus">+/−</button>
+    <button class="f" data-k="%">%</button>
+    <button class="o" data-k="/" aria-label="divide">÷</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <button class="o" data-k="*" aria-label="multiply">×</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button class="o" data-k="-" aria-label="minus">−</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button class="o" data-k="+" aria-label="plus">+</button>
+    <button class="zero" data-k="0">0</button>
+    <button data-k=".">.</button>
+    <button class="o" data-k="=" aria-label="equals">=</button>
+  </div>
+</main>
+
+<style>
+.screen{min-height:100dvh;max-width:640px;margin:0 auto;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.top h1{flex:1;margin:0;font-size:28px;line-height:1.05;font-weight:700}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--card);font-weight:600}
+.btn.p{background:var(--op);color:#000}
+.btn.d{background:#3a1512;color:var(--bad)}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px;border-radius:9px}
+.body{flex:1;padding:16px;display:grid;gap:12px;align-content:start}
+.nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0d0d0f;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav button{min-height:56px;border:0;background:none;color:var(--mute);font-size:13px;font-weight:600;display:grid;place-items:center;gap:2px;padding:6px 0}
+.nav button svg{width:22px;height:22px}
+.nav button.on{color:var(--op)}
+.card{background:var(--card);border-radius:14px;padding:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.mute{color:var(--mute);font-size:14px}
+input[type=text],input[type=password],input[inputmode],textarea{width:100%;font-size:16px;background:#2c2c2e;border:1px solid #3a3a3c;border-radius:10px;padding:11px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--op)}
+label{font-size:14px;color:var(--mute);display:grid;gap:5px}
+.note{display:block;width:100%;text-align:left;border:0}
+.note b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#editor{flex:1;min-height:60dvh;resize:none;background:transparent;border:0;padding:4px 2px;font-size:17px;line-height:1.55}
+.sec .val{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.grid button{aspect-ratio:1;border:0;padding:0;border-radius:8px;overflow:hidden;background:#2c2c2e}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.pick{position:relative;overflow:hidden;display:inline-grid;place-items:center}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#viewer{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+#viewer img{flex:1;min-height:0;object-fit:contain;width:100%}
+#viewer .row{padding:12px 16px calc(12px + env(safe-area-inset-bottom));justify-content:space-between}
+#modal{position:fixed;inset:0;background:#000a;z-index:30;display:grid;place-items:center;padding:20px}
+#modal .card{max-width:360px;width:100%;display:grid;gap:14px}
+#modal h2{margin:0;font-size:20px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#f2f2f7;color:#000;padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;z-index:40;max-width:90vw;text-align:center}
+h2.sh{margin:8px 0 0;font-size:15px;color:var(--mute);font-weight:600}
+</style>
+
+<section id="setup" class="screen" hidden>
+  <div class="top"><h1>Set your code</h1></div>
+  <form class="body" id="setupForm">
+    <p class="mute" style="margin:0">Pick a 4–8 digit code. From now on, type it on the calculator and press <b>=</b> to open your vault. Without the code, nobody can open it, and that includes you. Write it down somewhere safe.</p>
+    <label>New code<input id="sc1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></label>
+    <label>Repeat code<input id="sc2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></label>
+    <div class="row"><button class="btn p" type="submit">Create vault</button><button class="btn" type="button" id="setupCancel">Cancel</button></div>
+  </form>
+</section>
+
+<section id="vault" class="screen" hidden>
+  <div class="top"><h1 id="vtitle">Notes</h1><button class="btn s" id="lockBtn">Lock</button></div>
+  <div class="body" id="vbody"></div>
+  <nav class="nav" id="nav">
+    <button data-t="notes" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Notes</button>
+    <button data-t="secrets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M17 5l2 2M15 7l2 2"/></svg>Secrets</button>
+    <button data-t="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>Photos</button>
+    <button data-t="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button>
+  </nav>
+</section>
+
+<section id="edit" class="screen" hidden>
+  <div class="top"><button class="btn s" id="editBack">‹ Done</button><span class="grow"></span><button class="btn s d" id="editDel">Delete</button></div>
+  <div class="body" style="display:flex;flex-direction:column"><textarea id="editor" placeholder="Start typing…"></textarea><div class="mute" id="saved">Saved</div></div>
+</section>
+
+<div id="viewer" hidden><img id="vimg" alt="Hidden photo"><div class="row"><button class="btn" id="vclose">Close</button><button class="btn d" id="vdel">Delete</button></div></div>
+<div id="modal" hidden><div class="card"><h2 id="mt"></h2><div id="mb" class="mute"></div><div class="row" style="justify-content:flex-end"><button class="btn" id="mno">Cancel</button><button class="btn d" id="myes">OK</button></div></div></div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64=u=>{const b=u instanceof Uint8Array?u:new Uint8Array(u);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+const unb64=s=>{const r=atob(s),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const SETUP_CODE='1234';
+
+/* ---------- storage: IndexedDB, with in-memory fallback ---------- */
+let db=null;const mem=new Map();
+const ready=new Promise(r=>{try{const q=indexedDB.open('calc-data',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r();q.onblocked=()=>r()}catch(e){r()}});
+function tx(mode,fn){return new Promise((res,rej)=>{const t=db.transaction('kv',mode),req=fn(t.objectStore('kv'));t.oncomplete=()=>res(req&&req.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+async function get(k){await ready;if(db)try{return await tx('readonly',s=>s.get(k))}catch(e){}return mem.get(k)}
+async function put(k,v){await ready;mem.set(k,v);if(db)try{await tx('readwrite',s=>s.put(v,k))}catch(e){toast('Could not save — storage full?')}}
+async function del(k){await ready;mem.delete(k);if(db)try{await tx('readwrite',s=>s.delete(k))}catch(e){}}
+async function allKeys(){await ready;if(db)try{return await tx('readonly',s=>s.getAllKeys())}catch(e){}return[...mem.keys()]}
+
+/* ---------- encryption: PBKDF2 → AES-GCM ---------- */
+async function derive(pin,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj)));return{iv:b64(iv),ct:b64(ct)}}
+async function unseal(key,box){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.iv)},key,unb64(box.ct));return JSON.parse(dec.decode(pt))}
+
+let KEY=null,notes=[],secrets=[],photos=[],urls={};
+async function createVault(pin){const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await derive(pin,salt);await put('salt',b64(salt));await put('check',await seal(KEY,'ok'));notes=[];secrets=[];photos=[];await saveAll()}
+async function tryUnlock(pin){const salt=await get('salt');if(!salt)return pin===SETUP_CODE?'setup':false;try{const k=await derive(pin,unb64(salt));if(await unseal(k,await get('check'))!=='ok')return false;KEY=k;const ld=async n=>{const b=await get(n);return b?await unseal(KEY,b):[]};notes=await ld('notes');secrets=await ld('secrets');photos=await ld('photos');return true}catch(e){return false}}
+const saveNotes=async()=>put('notes',await seal(KEY,notes));
+const saveSecrets=async()=>put('secrets',await seal(KEY,secrets));
+const savePhotos=async()=>put('photos',await seal(KEY,photos));
+async function saveAll(){await saveNotes();await saveSecrets();await savePhotos()}
+function lock(){KEY=null;notes=[];secrets=[];photos=[];for(const u of Object.values(urls))URL.revokeObjectURL(u);urls={};$('#editor').value='';['#vault','#edit','#setup','#viewer','#modal'].forEach(s=>$(s).hidden=true);$('#calc').hidden=false;document.title='Calculator';reset()}
+
+/* ---------- calculator ---------- */
+let cur='0',prev=null,op=null,fresh=false,busy=false;
+const disp=$('#disp');
+function fmt(n){if(!isFinite(n))return'Error';let s=parseFloat(n.toPrecision(12)).toString();if(s.replace(/[-.]/g,'').length>12)s=n.toExponential(6).replace(/\.?0+e/,'e');return s}
+function show(){let t=cur;if(t!=='Error'&&!t.includes('e')){const[i,d]=t.split('.');t=i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(d!==undefined?'.'+d:'')}disp.textContent=t;const L=t.length;disp.style.fontSize=(L>9?Math.max(38,84*9/L):84)+'px';$('#ac').textContent=cur!=='0'&&!fresh?'C':'AC'}
+function mark(){document.querySelectorAll('#keys .o').forEach(b=>b.classList.toggle('on',fresh&&b.dataset.k===op))}
+function reset(){cur='0';prev=null;op=null;fresh=false;mark();show()}
+function digit(d){if(cur==='Error')reset();if(fresh){cur=d==='.'?'0.':d;fresh=false}else{if(d==='.'&&cur.includes('.'))return;if(cur.replace(/[-.]/g,'').length>=12)return;cur=cur==='0'&&d!=='.'?d:cur==='-0'&&d!=='.'?'-'+d:cur+d}mark();show()}
+function calcNow(){const a=prev,b=parseFloat(cur);return{'+':a+b,'-':a-b,'*':a*b,'/':b===0?NaN:a/b}[op]}
+function setOp(o){if(cur==='Error')return;if(op&&!fresh){cur=fmt(calcNow());show()}prev=parseFloat(cur);op=o;fresh=true;mark()}
+async function equals(){
+  if(busy)return;
+  if(op===null&&/^\d{4,8}$/.test(cur)){busy=true;const code=cur;const r=await tryUnlock(code);busy=false;if(r==='setup'){reset();openSetup();return}if(r){reset();openVault();return}fresh=true;show();return}
+  if(op===null)return;cur=fmt(calcNow());op=null;prev=null;fresh=true;mark();show()}
+function press(k){
+  if(k>='0'&&k<='9'||k==='.')digit(k);
+  else if('+-*/'.includes(k))setOp(k);
+  else if(k==='=')equals();
+  else if(k==='c'){if(cur!=='0'&&!fresh){cur='0';show()}else reset()}
+  else if(k==='n'){if(cur==='Error')return;if(fresh){cur='-0';fresh=false}else cur=cur.startsWith('-')?cur.slice(1):'-'+cur;show()}
+  else if(k==='%'){if(cur==='Error')return;cur=fmt(parseFloat(cur)/100);show()}}
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+document.addEventListener('keydown',e=>{if($('#calc').hidden)return;const m={Enter:'=',Escape:'c',Backspace:'c',x:'*',X:'*'};const k=m[e.key]||e.key;if(/^[0-9.+\-*/=%]$/.test(k)||k==='c'){e.preventDefault();press(k)}});
+
+/* ---------- UI helpers ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
+function ask(title,body,yes='Delete'){return new Promise(res=>{$('#mt').textContent=title;$('#mb').textContent=body;$('#myes').textContent=yes;$('#modal').hidden=false;const done=v=>{$('#modal').hidden=true;$('#myes').onclick=$('#mno').onclick=null;res(v)};$('#myes').onclick=()=>done(true);$('#mno').onclick=()=>done(false)})}
+function screen(id){['#calc','#vault','#edit','#setup'].forEach(s=>$(s).hidden=s!==id)}
+
+/* ---------- setup ---------- */
+function openSetup(){$('#sc1').value=$('#sc2').value='';screen('#setup');$('#sc1').focus()}
+$('#setupCancel').onclick=lock;
+$('#setupForm').addEventListener('submit',async e=>{e.preventDefault();const a=$('#sc1').value,b=$('#sc2').value;if(!/^\d{4,8}$/.test(a))return toast('Use 4 to 8 digits');if(a!==b)return toast('Codes don’t match');await createVault(a);toast('Vault created');openVault()});
+
+/* ---------- vault ---------- */
+let tab='notes';
+function openVault(){screen('#vault');go(tab)}
+$('#lockBtn').onclick=lock;
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+function go(t){tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#vtitle').textContent={notes:'Notes',secrets:'Secrets',photos:'Photos',settings:'Settings'}[t];({notes:rNotes,secrets:rSecrets,photos:rPhotos,settings:rSettings})[t]()}
+const vb=()=>$('#vbody');
+const when=t=>new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+
+/* notes */
+let editing=null,st;
+function rNotes(){const list=[...notes].sort((a,b)=>b.t-a.t);vb().innerHTML=`<button class="btn p" id="newNote">+ New note</button>`+(list.length?list.map(n=>`<button class="card note" data-id="${esc(n.id)}"><b>${esc((n.text.split('\n').find(l=>l.trim())||'New note').trim())}</b><span class="mute">${esc(when(n.t))}</span></button>`).join(''):`<div class="empty">No notes yet.</div>`);$('#newNote').onclick=()=>{const n={id:uid(),text:'',t:Date.now()};notes.push(n);editNote(n.id)};vb().querySelectorAll('.note').forEach(b=>b.onclick=()=>editNote(b.dataset.id))}
+function editNote(id){editing=notes.find(n=>n.id===id);$('#editor').value=editing.text;$('#saved').textContent='Saved';screen('#edit');$('#editor').focus()}
+$('#editor').addEventListener('input',()=>{if(!editing)return;editing.text=$('#editor').value;editing.t=Date.now();$('#saved').textContent='Saving…';clearTimeout(st);st=setTimeout(async()=>{await saveNotes();$('#saved').textContent='Saved'},400)});
+async function closeEditor(){clearTimeout(st);if(editing&&!editing.text.trim())notes=notes.filter(n=>n!==editing);editing=null;await saveNotes();openVault()}
+$('#editBack').onclick=closeEditor;
+$('#editDel').onclick=async()=>{if(!await ask('Delete note?','This can’t be undone.'))return;notes=notes.filter(n=>n!==editing);editing=null;await saveNotes();openVault()};
+
+/* secrets */
+function rSecrets(){vb().innerHTML=`<form class="card" id="sf" style="display:grid;gap:10px"><label>Label<input type="text" id="sl" placeholder="e.g. Email login" autocomplete="off"></label><label>Secret<input type="text" id="sv" placeholder="Password, PIN, code…" autocomplete="off"></label><button class="btn p">Add</button></form>`+(secrets.length?secrets.map(s=>`<div class="card sec" style="display:grid;gap:8px"><div class="row"><b class="grow">${esc(s.label)}</b></div><div class="val" data-v="${esc(s.id)}">••••••••</div><div class="row"><button class="btn s" data-a="show" data-id="${esc(s.id)}">Show</button><button class="btn s" data-a="copy" data-id="${esc(s.id)}">Copy</button><span class="grow"></span><button class="btn s d" data-a="del" data-id="${esc(s.id)}">Delete</button></div></div>`).join(''):`<div class="empty">No secrets saved.</div>`);
+$('#sf').addEventListener('submit',async e=>{e.preventDefault();const l=$('#sl').value.trim(),v=$('#sv').value;if(!l||!v)return toast('Add a label and a secret');secrets.unshift({id:uid(),label:l,value:v,t:Date.now()});await saveSecrets();rSecrets();toast('Saved')});
+vb().querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const s=secrets.find(x=>x.id===b.dataset.id);if(!s)return;const a=b.dataset.a;if(a==='show'){const el=vb().querySelector(`[data-v="${CSS.escape(s.id)}"]`);const hid=b.textContent==='Show';el.textContent=hid?s.value:'••••••••';b.textContent=hid?'Hide':'Show'}else if(a==='copy'){try{await navigator.clipboard.writeText(s.value);toast('Copied')}catch(e){toast('Copy blocked — tap Show instead')}}else if(await ask('Delete “'+s.label+'”?','This can’t be undone.')){secrets=secrets.filter(x=>x!==s);await saveSecrets();rSecrets()}})}
+
+/* photos */
+async function photoURL(p){if(urls[p.id])return urls[p.id];const r=await get('p:'+p.id);if(!r)return'';const o=await unseal(KEY,r);return urls[p.id]=URL.createObjectURL(new Blob([unb64(o.data)],{type:o.type}))}
+function shrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=2000,s=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
+function rPhotos(){vb().innerHTML=`<div class="row"><span class="btn p pick">+ Add photos<input type="file" id="pf" accept="image/*" multiple></span><span class="mute grow">Stored encrypted. Delete the originals from your gallery yourself.</span></div>`+(photos.length?`<div class="grid">${photos.map(p=>`<button data-id="${esc(p.id)}" aria-label="Open photo"><img alt=""></button>`).join('')}</div>`:`<div class="empty">No hidden photos.</div>`);
+$('#pf').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;toast('Encrypting '+fs.length+' photo'+(fs.length>1?'s':'')+'…');for(const f of fs){const b=await shrink(f);if(!b){toast('Skipped a file that isn’t a readable image');continue}const id=uid();await put('p:'+id,await seal(KEY,{type:b.type,data:b64(await b.arrayBuffer())}));photos.unshift({id,t:Date.now()})}await savePhotos();rPhotos();toast('Added')});
+vb().querySelectorAll('.grid button').forEach(async b=>{const p=photos.find(x=>x.id===b.dataset.id);b.querySelector('img').src=await photoURL(p);b.onclick=()=>view(p)})}
+let viewing=null;
+async function view(p){viewing=p;$('#vimg').src=await photoURL(p);$('#viewer').hidden=false}
+$('#vclose').onclick=()=>{$('#viewer').hidden=true;viewing=null};
+$('#vdel').onclick=async()=>{if(!viewing||!await ask('Delete photo?','It will be removed from the vault for good.'))return;await del('p:'+viewing.id);if(urls[viewing.id]){URL.revokeObjectURL(urls[viewing.id]);delete urls[viewing.id]}photos=photos.filter(x=>x!==viewing);await savePhotos();$('#viewer').hidden=true;viewing=null;rPhotos()};
+
+/* settings */
+function rSettings(){vb().innerHTML=`
+<h2 class="sh">Change code</h2>
+<form class="card" id="cc" style="display:grid;gap:10px"><label>New code (4–8 digits)<input id="nc1" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label>Repeat new code<input id="nc2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><button class="btn p">Change code</button></form>
+<h2 class="sh">Backup</h2>
+<div class="card" style="display:grid;gap:10px"><div class="mute">Everything lives only in this browser on this device. Clearing browser data deletes it. Copy a backup now and then; it stays encrypted with your code.</div><div class="row"><button class="btn" id="bk">Copy backup</button></div><textarea id="bkt" rows="3" readonly hidden></textarea></div>
+<h2 class="sh">Restore</h2>
+<form class="card" id="rs" style="display:grid;gap:10px"><textarea id="rst" rows="3" placeholder="Paste a backup here"></textarea><button class="btn">Restore backup</button><div class="mute">This replaces what’s in the vault now. Open it afterwards with the code that backup was made with.</div></form>
+<h2 class="sh">Danger zone</h2>
+<div class="card"><button class="btn d" id="wipe">Erase vault</button></div>
+<p class="mute">The vault locks itself when you switch apps or turn off the screen. To get back in, type your code on the calculator and press =.</p>`;
+$('#cc').addEventListener('submit',async e=>{e.preventDefault();const a=$('#nc1').value,b=$('#nc2').value;if(!/^\d{4,8}$/.test(a))return toast('Use 4 to 8 digits');if(a!==b)return toast('Codes don’t match');toast('Re-encrypting…');const old=KEY,salt=crypto.getRandomValues(new Uint8Array(16)),nk=await derive(a,salt);for(const p of photos){const r=await get('p:'+p.id);if(r)await put('p:'+p.id,await seal(nk,await unseal(old,r)))}KEY=nk;await put('check',await seal(KEY,'ok'));await saveAll();await put('salt',b64(salt));rSettings();toast('Code changed')});
+$('#bk').onclick=async()=>{const o={};for(const k of await allKeys())o[k]=await get(k);const txt='CALCVAULT1:'+b64(enc.encode(JSON.stringify(o)));const ta=$('#bkt');ta.value=txt;ta.hidden=false;try{await navigator.clipboard.writeText(txt);toast('Backup copied — paste it somewhere safe')}catch(e){ta.select();toast('Select the text and copy it')}};
+$('#rs').addEventListener('submit',async e=>{e.preventDefault();let o;try{const t=$('#rst').value.trim();if(!t.startsWith('CALCVAULT1:'))throw 0;o=JSON.parse(dec.decode(unb64(t.slice(11))));if(!o.salt||!o.check)throw 0}catch(x){return toast('That isn’t a valid backup')}if(!await ask('Replace vault?','Everything in the vault now will be swapped for the backup.','Restore'))return;for(const k of await allKeys())await del(k);for(const[k,v]of Object.entries(o))await put(k,v);lock();toast('Restored. Use that backup’s code.')});
+$('#wipe').onclick=async()=>{if(!await ask('Erase everything?','All notes, secrets and photos will be deleted for good. The setup code 1234 will work again.','Erase'))return;for(const k of await allKeys())await del(k);lock()}}
+
+/* auto-lock when the app is hidden */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&KEY){if(editing){editing.text=$('#editor').value;clearTimeout(st);const k=KEY,n=notes.filter(x=>x.text.trim());seal(k,n).then(b=>put('notes',b));editing=null}lock()}});
+window.addEventListener('pagehide',()=>{if(KEY)lock()});
+show();
+}
+</script>
+</body></html>
