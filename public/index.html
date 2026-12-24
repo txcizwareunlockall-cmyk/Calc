@@ -125,6 +125,7 @@ h2.sh{margin:8px 0 0;font-size:15px;color:var(--mute);font-weight:600}
 <div id="modal" hidden><div class="card"><h2 id="mt"></h2><div id="mb" class="mute"></div><div class="row" style="justify-content:flex-end"><button class="btn" id="mno">Cancel</button><button class="btn d" id="myes">OK</button></div></div></div>
 <div id="toast" hidden></div>
 
+<script src="/auth.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -149,9 +150,10 @@ async function derive(pin,salt){const base=await crypto.subtle.importKey('raw',e
 async function seal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj)));return{iv:b64(iv),ct:b64(ct)}}
 async function unseal(key,box){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.iv)},key,unb64(box.ct));return JSON.parse(dec.decode(pt))}
 
+let bound=false; // true when this vault was made with an account
 let KEY=null,notes=[],secrets=[],photos=[],urls={};
-async function createVault(pin){const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await derive(pin,salt);await put('salt',b64(salt));await put('check',await seal(KEY,'ok'));notes=[];secrets=[];photos=[];await saveAll()}
-async function tryUnlock(pin){const salt=await get('salt');if(!salt)return pin===SETUP_CODE?'setup':false;try{const k=await derive(pin,unb64(salt));if(await unseal(k,await get('check'))!=='ok')return false;KEY=k;const ld=async n=>{const b=await get(n);return b?await unseal(KEY,b):[]};notes=await ld('notes');secrets=await ld('secrets');photos=await ld('photos');return true}catch(e){return false}}
+async function createVault(pin){const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await derive(pin,salt);await put('salt',b64(salt));await put('check',await seal(KEY,'ok'));await put('bound',true);bound=true;notes=[];secrets=[];photos=[];await saveAll()}
+async function tryUnlock(pin){const salt=await get('salt');if(!salt)return pin===SETUP_CODE?'setup':false;try{const k=await derive(pin,unb64(salt));if(await unseal(k,await get('check'))!=='ok')return false;KEY=k;bound=!!await get('bound');const ld=async n=>{const b=await get(n);return b?await unseal(KEY,b):[]};notes=await ld('notes');secrets=await ld('secrets');photos=await ld('photos');return true}catch(e){return false}}
 const saveNotes=async()=>put('notes',await seal(KEY,notes));
 const saveSecrets=async()=>put('secrets',await seal(KEY,secrets));
 const savePhotos=async()=>put('photos',await seal(KEY,photos));
@@ -170,7 +172,7 @@ function calcNow(){const a=prev,b=parseFloat(cur);return{'+':a+b,'-':a-b,'*':a*b
 function setOp(o){if(cur==='Error')return;if(op&&!fresh){cur=fmt(calcNow());show()}prev=parseFloat(cur);op=o;fresh=true;mark()}
 async function equals(){
   if(busy)return;
-  if(op===null&&/^\d{4,8}$/.test(cur)){busy=true;const code=cur;const r=await tryUnlock(code);busy=false;if(r==='setup'){reset();openSetup();return}if(r){reset();openVault();return}fresh=true;show();return}
+  if(op===null&&/^\d{4,8}$/.test(cur)){busy=true;const code=cur;const r=await tryUnlock(code);busy=false;if(r==='setup'){reset();const a=CalcAuth.cached();if(a&&a.status==='active')openSetup();else location.href='/account';return}if(r){reset();openVault(true);return}fresh=true;show();return}
   if(op===null)return;cur=fmt(calcNow());op=null;prev=null;fresh=true;mark();show()}
 function press(k){
   if(k>='0'&&k<='9'||k==='.')digit(k);
@@ -193,11 +195,15 @@ $('#setupCancel').onclick=lock;
 $('#setupForm').addEventListener('submit',async e=>{e.preventDefault();const a=$('#sc1').value,b=$('#sc2').value;if(!/^\d{4,8}$/.test(a))return toast('Use 4 to 8 digits');if(a!==b)return toast('Codes don’t match');await createVault(a);toast('Vault created');openVault()});
 
 /* ---------- vault ---------- */
+/* Permissions: vaults made before accounts existed keep working without signing in. */
+function can(t){if(t==='settings')return true;const a=CalcAuth.cached();if(!a)return!bound;return a.status==='active'&&a['can_'+t]!==false}
+function applyAccess(){document.querySelectorAll('#nav button').forEach(b=>b.hidden=!can(b.dataset.t));$('#nav').style.gridAutoFlow='column';$('#nav').style.gridTemplateColumns='none';$('#nav').style.gridAutoColumns='minmax(0,1fr)'}
+async function refreshAccount(){if(!CalcAuth.hasSession()||!navigator.onLine)return;const old=JSON.stringify(CalcAuth.cached());try{await CalcAuth.profile()}catch(e){return}if(KEY&&JSON.stringify(CalcAuth.cached())!==old&&!$('#vault').hidden)go(tab)}
 let tab='notes';
-function openVault(){screen('#vault');go(tab)}
+function openVault(fresh){screen('#vault');go(tab);if(fresh)refreshAccount()}
 $('#lockBtn').onclick=lock;
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
-function go(t){tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#vtitle').textContent={notes:'Notes',secrets:'Secrets',photos:'Photos',settings:'Settings'}[t];({notes:rNotes,secrets:rSecrets,photos:rPhotos,settings:rSettings})[t]()}
+function go(t){applyAccess();if(!can(t))t=['notes','secrets','photos','settings'].find(can);tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#vtitle').textContent={notes:'Notes',secrets:'Secrets',photos:'Photos',settings:'Settings'}[t];({notes:rNotes,secrets:rSecrets,photos:rPhotos,settings:rSettings})[t]()}
 const vb=()=>$('#vbody');
 const when=t=>new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 
@@ -227,7 +233,9 @@ $('#vclose').onclick=()=>{$('#viewer').hidden=true;viewing=null};
 $('#vdel').onclick=async()=>{if(!viewing||!await ask('Delete photo?','It will be removed from the vault for good.'))return;await del('p:'+viewing.id);if(urls[viewing.id]){URL.revokeObjectURL(urls[viewing.id]);delete urls[viewing.id]}photos=photos.filter(x=>x!==viewing);await savePhotos();$('#viewer').hidden=true;viewing=null;rPhotos()};
 
 /* settings */
-function rSettings(){vb().innerHTML=`
+function rSettings(){const a=CalcAuth.cached();const locked=!can('notes')&&!can('secrets')&&!can('photos');vb().innerHTML=`
+<h2 class="sh">Account</h2>
+<div class="card" style="display:grid;gap:10px"><div style="overflow-wrap:anywhere">${a?esc(a.email):'Not signed in'}</div>${locked?`<div class="mute">${!a?'Sign in to open your notes, secrets and photos.':a.status==='active'?'Your account has no permissions yet. Ask the admin.':a.status==='pending'?'Your account is waiting for approval.':'Your account is suspended.'} Nothing has been deleted, and you can still copy a backup.</div>`:''}<div class="row"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none;color:inherit" href="/account">${a?'My account':'Sign in'}</a>${a&&a.role==='admin'&&a.status==='active'?'<a class="btn p" style="display:inline-grid;place-items:center;text-decoration:none" href="/admin">Admin portal</a>':''}</div></div>
 <h2 class="sh">Change code</h2>
 <form class="card" id="cc" style="display:grid;gap:10px"><label>New code (4–8 digits)<input id="nc1" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label>Repeat new code<input id="nc2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><button class="btn p">Change code</button></form>
 <h2 class="sh">Backup</h2>
@@ -246,6 +254,8 @@ $('#wipe').onclick=async()=>{if(!await ask('Erase everything?','All notes, secre
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&KEY){if(editing){editing.text=$('#editor').value;clearTimeout(st);const k=KEY,n=notes.filter(x=>x.text.trim());seal(k,n).then(b=>put('notes',b));editing=null}lock()}});
 window.addEventListener('pagehide',()=>{if(KEY)lock()});
 show();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 </script>
 </body></html>

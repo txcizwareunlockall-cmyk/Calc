@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in Cloudflare, or the GitHub deploy fails.
+  "name": "solitary-night-fb38",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "observability": { "enabled": true, "traces": { "enabled": true } },
+  "vars": {
+    // Both values are public by design. Access is enforced by the rules in the database.
+    // Never put the Supabase secret (service_role) key in this file.
+    "SUPABASE_URL": "https://fpypewvqgkykikqgnbzb.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_-gcYpeygcS1-K1ff9naHFw_XEDN9GUQ"
+  }
+}

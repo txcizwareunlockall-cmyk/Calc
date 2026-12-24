@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+/account
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://fpypewvqgkykikqgnbzb.supabase.co; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+/admin
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://fpypewvqgkykikqgnbzb.supabase.co; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+/sw.js
+  Cache-Control: no-cache

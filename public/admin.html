@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin portal</title><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/portal.css"></head>
+<body><main>
+<header><h1>Admin portal</h1><a class="btn" href="/account">My account</a></header>
+<div id="msg" class="msg" role="status">Loading…</div>
+<div id="app" hidden>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="people" aria-selected="true">People</button><button role="tab" data-t="invites" aria-selected="false">Invites</button><button role="tab" data-t="settings" aria-selected="false">Settings</button><button role="tab" data-t="log" aria-selected="false">Activity</button>
+  </div>
+</div>
+<section id="people" hidden><label>Search<input id="q" type="search" placeholder="Name or email"></label><div id="peopleList"></div></section>
+<section id="invites" hidden>
+  <form class="card" id="inviteForm">
+    <h2>Invite someone</h2><p class="mute">Makes a link that works once, for 7 days. Whoever uses it is approved straight away.</p>
+    <label>Who is it for? (just a reminder for you)<input name="label" maxlength="80"></label>
+    <label>Role<select name="role"><option value="member">Member</option><option value="admin">Admin: can manage everyone</option></select></label>
+    <div class="row"><label class="check"><input type="checkbox" name="can_notes" checked>Notes</label><label class="check"><input type="checkbox" name="can_secrets" checked>Secrets</label><label class="check"><input type="checkbox" name="can_photos" checked>Photos</label></div>
+    <button class="p">Make invite link</button>
+    <div id="linkBox" hidden><label>Send them this link. It’s only shown once.<input id="link" readonly></label><button type="button" id="copy">Copy link</button></div>
+  </form><div id="inviteList"></div>
+</section>
+<section id="settings" hidden><div class="card"><h2>Sign-ups</h2><label class="check"><input type="checkbox" id="auto">Approve new sign-ups automatically</label><p class="mute">When this is off, people who sign up wait until you approve them. Invite links always skip the wait.</p></div></section>
+<section id="log" hidden><div class="card"><h2>Recent activity</h2><div id="logList"></div></div></section>
+</main><script src="/auth.js"></script><script src="/admin.js"></script></body></html>

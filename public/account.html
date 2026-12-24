@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Account</title><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/portal.css"></head>
+<body><main class="narrow">
+<h1 id="title">Account</h1>
+<div id="msg" class="msg" role="status" hidden></div>
+<form class="card" id="signin" hidden>
+  <label>Email<input name="email" type="email" autocomplete="username" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="p">Sign in</button>
+  <div class="row"><button type="button" class="link" data-go="signup">Create an account</button><span class="grow"></span><button type="button" class="link" data-go="forgot">Forgot password</button></div>
+</form>
+<form class="card" id="signup" hidden>
+  <label>Name<input name="name" autocomplete="name" maxlength="80"></label>
+  <label>Email<input name="email" type="email" autocomplete="username" required></label>
+  <label>Password (at least 10 characters)<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+  <button class="p">Create account</button>
+  <div><button type="button" class="link" data-go="signin">I already have an account</button></div>
+</form>
+<form class="card" id="forgot" hidden>
+  <label>Email<input name="email" type="email" autocomplete="username" required></label>
+  <button class="p">Email me a reset link</button>
+  <div><button type="button" class="link" data-go="signin">Back to sign in</button></div>
+</form>
+<form class="card" id="reset" hidden>
+  <label>New password (at least 10 characters)<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="72" required></label>
+  <button class="p">Save new password</button>
+</form>
+<section class="card" id="me" hidden>
+  <div class="row"><span class="who grow" id="who"></span><span class="pill" id="status"></span></div>
+  <p class="mute" id="explain"></p>
+  <div class="row"><a class="btn p" id="toAdmin" href="/admin" hidden>Admin portal</a><a class="btn" href="/">Open Calculator</a></div>
+  <div class="row"><button type="button" id="changePw">Change password</button><button type="button" class="d" id="out">Sign out</button></div>
+</section>
+</main><script src="/auth.js"></script><script src="/account.js"></script></body></html>
