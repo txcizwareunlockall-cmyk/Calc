@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const PERMS = [["can_notes", "Notes"], ["can_secrets", "Secrets"], ["can_photos", "Photos"]];
+const PERMS = [["can_notes", "Notes"], ["can_secrets", "Secrets"], ["can_photos", "Photos"], ["can_files", "Files"]];
 let db, me, people = [];
 
 // Builds elements with textContent only, so names typed by users can never run as code.
@@ -50,7 +50,7 @@ $("#inviteForm").onsubmit = (e) => { e.preventDefault(); run(async () => {
   try {
     const token = [...crypto.getRandomValues(new Uint8Array(24))].map((x) => x.toString(16).padStart(2, "0")).join("");
     const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)))].map((x) => x.toString(16).padStart(2, "0")).join("");
-    must(await db.from("invites").insert({ token_hash: hash, label: f.label.value.trim() || null, role: f.role.value, can_notes: f.can_notes.checked, can_secrets: f.can_secrets.checked, can_photos: f.can_photos.checked }));
+    must(await db.from("invites").insert({ token_hash: hash, label: f.label.value.trim() || null, role: f.role.value, can_notes: f.can_notes.checked, can_secrets: f.can_secrets.checked, can_photos: f.can_photos.checked, can_files: f.can_files.checked }));
     $("#link").value = `${location.origin}/account#invite=${token}`; $("#linkBox").hidden = false; await loadInvites();
   } finally { if (b) b.disabled = false; }
 })(); };
@@ -60,7 +60,7 @@ async function loadSettings() { $("#auto").checked = must(await db.from("app_set
 $("#auto").onchange = run(async () => { const v = $("#auto").checked; try { must(await db.from("app_settings").update({ auto_approve: v }).eq("id", true)); say("Saved.", "ok"); } finally { await loadSettings(); } });
 
 const ACTIONS = { "profiles.insert": "Signed up", "profiles.update": "Account changed", "invites.insert": "Invite made", "invites.delete": "Invite removed", "app_settings.update": "Sign-up setting changed" };
-const FIELDS = { role: "role", status: "status", can_notes: "Notes", can_secrets: "Secrets", can_photos: "Photos", auto_approve: "automatic approval", label: "for" };
+const FIELDS = { role: "role", status: "status", can_notes: "Notes", can_secrets: "Secrets", can_photos: "Photos", can_files: "Files", auto_approve: "automatic approval", label: "for" };
 async function loadLog() {
   const list = must(await db.from("audit_log").select("*").order("id", { ascending: false }).limit(100));
   $("#logList").replaceChildren(...(list.length ? list.map((l) => {

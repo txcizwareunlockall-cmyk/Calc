@@ -21,7 +21,7 @@ async function showMe() {
   $("#who").textContent = p.display_name ? `${p.display_name} (${p.email})` : p.email;
   $("#status").textContent = { pending: "Waiting", active: "Active", suspended: "Suspended" }[p.status];
   $("#status").className = "pill " + p.status;
-  const allowed = [["can_notes", "Notes"], ["can_secrets", "Secrets"], ["can_photos", "Photos"]].filter(([k]) => p[k]).map(([, n]) => n);
+  const allowed = [["can_notes", "Notes"], ["can_secrets", "Secrets"], ["can_photos", "Photos"], ["can_files", "Files"]].filter(([k]) => p[k]).map(([, n]) => n);
   $("#explain").textContent = p.status === "pending" ? "An admin needs to approve your account. Check back here soon."
     : p.status === "suspended" ? "An admin has suspended this account."
     : `You can use: ${allowed.join(", ") || "nothing yet"}.`;
