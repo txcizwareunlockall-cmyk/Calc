@@ -86,6 +86,9 @@ label{font-size:14px;color:var(--mute);display:grid;gap:5px}
 .sec .val{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
 .grid button{aspect-ratio:1;border:0;padding:0;border-radius:8px;overflow:hidden;background:#2c2c2e}
+.grid button{position:relative}
+.grid .len{position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;text-align:left;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(transparent,#000b)}
+.grid .play{position:absolute;inset:0;margin:auto;width:34px;height:34px;filter:drop-shadow(0 1px 3px #000)}
 .grid img{width:100%;height:100%;object-fit:cover;display:block}
 .empty{text-align:center;padding:40px 16px;color:var(--mute)}
 .pick{position:relative;overflow:hidden;display:inline-grid;place-items:center}
@@ -278,9 +281,19 @@ vb().querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const s=secrets
 /* photos */
 async function photoURL(p){if(urls[p.id])return urls[p.id];const r=await get('p:'+p.id);if(!r)return'';const o=await unseal(KEY,r);return urls[p.id]=URL.createObjectURL(new Blob([unb64(o.data)],{type:o.type}))}
 function shrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=2000,s=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
-function rPhotos(){vb().innerHTML=`<div class="row"><span class="btn p pick">+ Add photos<input type="file" id="pf" accept="image/*" multiple></span><span class="btn pick">Take photo<input type="file" id="pc" accept="image/*" capture="environment"></span><span class="mute" style="width:100%">Stored encrypted. If you add from your gallery, delete the originals there yourself.</span></div>`+(photos.length?`<div class="grid">${photos.map(p=>`<button data-id="${esc(p.id)}" aria-label="Open photo"><img alt=""></button>`).join('')}</div>`:`<div class="empty">No hidden photos.</div>`);
-for(const el of vb().querySelectorAll('.pick input')){picker(el);el.addEventListener('change',async e=>{picking=0;const key=KEY,ns=NS;if(!key)return toast('Locked. Open the vault and try again');poke();const fs=[...e.target.files];if(!fs.length)return;toast('Encrypting '+fs.length+' photo'+(fs.length>1?'s':'')+'…');for(const f of fs){const b=await shrink(f);if(!b){toast('Skipped a file that isn’t a readable image');continue}const id=uid(),box=await seal(key,{type:b.type,data:b64(await b.arrayBuffer())});if(KEY!==key)return;await put('p:'+id,box,ns);if(KEY!==key)return;photos.unshift({id,t:Date.now()})}if(KEY!==key)return;await savePhotos();if(tab==='photos')rPhotos();toast('Added')})}
-vb().querySelectorAll('.grid button').forEach(async b=>{const p=photos.find(x=>x.id===b.dataset.id);b.querySelector('img').src=await photoURL(p);b.onclick=()=>view(p)})}
+/* a small still and the length, so the grid never has to unlock a whole video */
+function videoInfo(blob){return new Promise(res=>{const u=URL.createObjectURL(blob),v=document.createElement('video');let done=false;const end=o=>{if(done)return;done=true;clearTimeout(t);v.removeAttribute('src');v.load();URL.revokeObjectURL(u);res(o)};const secs=()=>isFinite(v.duration)?Math.round(v.duration):0,t=setTimeout(()=>end({secs:secs()}),8000);v.muted=true;v.playsInline=true;v.preload='auto';v.onerror=()=>end({});v.onloadeddata=()=>{v.currentTime=Math.min(1,(isFinite(v.duration)?v.duration:0)/2)||.01};v.onseeked=()=>{try{const m=Math.min(1,320/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(v.videoWidth*m));c.height=Math.max(1,Math.round(v.videoHeight*m));c.getContext('2d').drawImage(v,0,0,c.width,c.height);end({secs:secs(),thumb:c.toDataURL('image/jpeg',.7)})}catch(e){end({secs:secs()})}};v.src=u})}
+const mins=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+const isVideo=f=>f.type.startsWith('video/')||/\.(mp4|m4v|mov|webm|mkv|3gp|avi)$/i.test(f.name);
+function rPhotos(){const vids=files.filter(f=>f.area==='photos'),all=[...photos.map(p=>({id:p.id,t:p.t})),...vids.map(f=>({id:f.id,t:f.t,f}))].sort((a,b)=>b.t-a.t);
+vb().innerHTML=`<div class="row"><span class="btn p pick">+ Add photos or videos<input type="file" id="pf" accept="image/*,video/*" multiple></span><span class="btn pick">Take photo<input type="file" id="pc" accept="image/*" capture="environment"></span><span class="btn pick">Take video<input type="file" id="pv" accept="video/*" capture="environment"></span></div><div class="mute">Stored encrypted. Videos can be up to 300 MB each. If you add from your gallery, delete the originals there yourself.</div>`+(all.length?`<div class="grid">${all.map(x=>x.f?`<button data-id="${esc(x.id)}" data-v="1" aria-label="Play video">${x.f.thumb?`<img alt="" src="${esc(x.f.thumb)}">`:''}<svg class="play" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg><span class="len">${x.f.secs?mins(x.f.secs):'Video'}</span></button>`:`<button data-id="${esc(x.id)}" aria-label="Open photo"><img alt=""></button>`).join('')}</div>`:`<div class="empty">No hidden photos or videos.</div>`);
+for(const el of vb().querySelectorAll('.pick input')){picker(el);el.addEventListener('change',async()=>{picking=0;const key=KEY,ns=NS;if(!key)return toast('Locked. Open the vault and try again');poke();const fs=[...el.files];if(!fs.length)return;let n=0;toast('Encrypting…');
+for(const f of fs){if(KEY!==key)return;
+  if(isVideo(f)){const info=await videoInfo(f);if(KEY!==key)return;if(await addFile(f,f.name,{area:'photos',...info}))n++;continue}
+  const b=await shrink(f);if(!b){toast('Skipped “'+f.name+'”. It isn’t a readable photo or video');continue}
+  const id=uid(),box=await seal(key,{type:b.type,data:b64(await b.arrayBuffer())});if(KEY!==key)return;await put('p:'+id,box,ns);if(KEY!==key)return;photos.unshift({id,t:Date.now()});n++}
+if(KEY!==key)return;await savePhotos();if(tab==='photos')rPhotos();if(n)toast(n===1?'Added':n+' added')})}
+vb().querySelectorAll('.grid button').forEach(async b=>{if(b.dataset.v){b.onclick=()=>openFile(files.find(f=>f.id===b.dataset.id));return}const p=photos.find(x=>x.id===b.dataset.id);b.onclick=()=>view(p);b.querySelector('img').src=await photoURL(p)})}
 let viewing=null;
 async function view(p){viewing=p;$('#vimg').src=await photoURL(p);$('#viewer').hidden=false}
 $('#vclose').onclick=()=>{$('#viewer').hidden=true;viewing=null};
@@ -295,15 +308,15 @@ const size=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1)+' MB'
 async function dropPieces(f,ns=NS){for(let i=0;i<f.n;i++)await rawDel(ns+'f:'+f.id+':'+i)}
 /* after restoring a backup: forget files whose data isn't here, and data that no file points to */
 async function purgeFiles(){const pre=NS+'f:',keys=(await allKeys()).filter(k=>k.startsWith(pre)),have=new Set(keys);files=files.filter(f=>{for(let i=0;i<f.n;i++)if(!have.has(pre+f.id+':'+i))return false;return true});const ids=new Set(files.map(f=>f.id));for(const k of keys)if(!ids.has(k.slice(pre.length).split(':')[0]))await rawDel(k);await saveFiles();await del('purge')}
-async function addFile(blob,name){
+async function addFile(blob,name,extra){
   if(blob.size>MAXFILE){toast('“'+name+'” is over 300 MB');return false}
-  const key=KEY,ns=NS,f={id:uid(),name,type:blob.type||'',size:blob.size,n:0,t:Date.now()};
+  const key=KEY,ns=NS,f={id:uid(),name,type:blob.type||'',size:blob.size,n:0,t:Date.now(),...extra};
   try{const fk=await fileKey();
     for(let at=0;at<blob.size||!f.n;at+=PIECE){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},fk,await blob.slice(at,at+PIECE).arrayBuffer());if(KEY!==key)throw 0;await putPiece(ns+'f:'+f.id+':'+f.n,{iv,ct});f.n++;poke();if(blob.size>PIECE)toast('Encrypting '+Math.min(100,Math.round((at+PIECE)/blob.size*100))+'%')}
     if(KEY!==key)throw 0;files.unshift(f);await saveFiles();return true
   }catch(e){f.n++;await dropPieces(f,ns);toast(KEY===key?'Could not save “'+name+'”. Your phone may be out of space':'Locked before the file finished saving');return false}}
 async function readFile(f){const fk=await fileKey(),ns=NS,out=[];for(let i=0;i<f.n;i++){const p=await rawGet(ns+'f:'+f.id+':'+i);if(!p)throw new Error('missing');out.push(new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:p.iv},fk,p.ct)]))}return new Blob(out,{type:f.type})}
-const kind=f=>f.type.startsWith('video/')?'Video':f.type.startsWith('audio/')?'Audio':f.type.startsWith('image/')?'Image':f.type.startsWith('text/')?'Text':'File';
+const kind=f=>isVideo(f)?'Video':f.type.startsWith('audio/')?'Audio':f.type.startsWith('image/')?'Image':f.type.startsWith('text/')?'Text':'File';
 let rec=null;
 function stopRec(keep){if(!rec)return;const r=rec;rec=null;r.keep=keep;clearInterval(r.timer);if(r.mr.state!=='inactive')r.mr.stop();r.stream.getTracks().forEach(t=>t.stop())}
 async function startRec(){const key=KEY;let stream;picking=Date.now();try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return toast('Allow the microphone to record')}finally{picking=0}
@@ -311,7 +324,7 @@ async function startRec(){const key=KEY;let stream;picking=Date.now();try{stream
   const mr=new MediaRecorder(stream),parts=[],r=rec={mr,stream,keep:false};const t0=Date.now();mr.ondataavailable=e=>parts.push(e.data);
   mr.onstop=async()=>{if(!r.keep||KEY!==key)return;const type=(mr.mimeType||'audio/webm').split(';')[0];if(await addFile(new Blob(parts,{type}),'Recording '+when(t0)))toast('Recording saved');if(tab==='files'&&KEY)rFiles()};
   mr.start(1000);r.timer=setInterval(()=>{poke();const b=$('#rec');if(b){const s=Math.floor((Date.now()-t0)/1000);b.textContent='Stop '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}},500);const b=$('#rec');if(b){b.textContent='Stop 0:00';b.classList.add('rec')}}
-function rFiles(){vb().innerHTML=`<div class="row"><span class="btn p pick">+ Add files<input type="file" id="ff" multiple></span><span class="btn pick">Take video<input type="file" id="fc" accept="video/*" capture="environment"></span><button class="btn" id="rec">Record voice</button></div><div class="mute">Videos, music, documents, anything up to 300 MB each. If you add from your phone, delete the originals yourself. Leaving the app stops and discards a recording.</div>`+(files.length?files.map(f=>`<button class="card note" data-id="${esc(f.id)}"><b>${esc(f.name)}</b><span class="mute">${kind(f)} · ${size(f.size)} · ${esc(when(f.t))}</span></button>`).join(''):`<div class="empty">No files yet.</div>`);
+function rFiles(){const list=files.filter(f=>f.area!=='photos');vb().innerHTML=`<div class="row"><span class="btn p pick">+ Add files<input type="file" id="ff" multiple></span><span class="btn pick">Take video<input type="file" id="fc" accept="video/*" capture="environment"></span><button class="btn" id="rec">Record voice</button></div><div class="mute">Videos, music, documents, anything up to 300 MB each. If you add from your phone, delete the originals yourself. Leaving the app stops and discards a recording.</div>`+(list.length?list.map(f=>`<button class="card note" data-id="${esc(f.id)}"><b>${esc(f.name)}</b><span class="mute">${kind(f)} · ${size(f.size)} · ${esc(when(f.t))}</span></button>`).join(''):`<div class="empty">No files yet.</div>`);
 if(rec){$('#rec').classList.add('rec');$('#rec').textContent='Stop'}
 $('#rec').onclick=()=>rec?stopRec(true):startRec();
 for(const el of vb().querySelectorAll('.pick input')){picker(el);el.addEventListener('change',async()=>{picking=0;const key=KEY;if(!key)return toast('Locked. Open the vault and try again');let n=0;for(const f of[...el.files]){if(KEY!==key)return;if(await addFile(f,f.name))n++}if(KEY!==key)return;if(tab==='files')rFiles();if(n)toast(n===1?'Added':n+' files added')})}
@@ -327,7 +340,7 @@ async function openFile(f){closeFile();openF=f;$('#fname').textContent=f.name;$(
   $('#fbody').replaceChildren(el)}
 $('#fclose').onclick=closeFile;
 $('#fsave').onclick=async()=>{if(!openU||!await ask('Save an unlocked copy?','Anyone with your phone could open the copy in Downloads.','Save'))return;if(!openU)return;const a=document.createElement('a');a.href=openU;a.download=openF.name;a.click()};
-$('#fdel').onclick=async()=>{const f=openF;if(!f||!await ask('Delete file?','It will be removed from the vault for good.')||!KEY)return;closeFile();files=files.filter(x=>x!==f);await saveFiles();await dropPieces(f);if(tab==='files')rFiles()};
+$('#fdel').onclick=async()=>{const f=openF;if(!f||!await ask('Delete file?','It will be removed from the vault for good.')||!KEY)return;closeFile();files=files.filter(x=>x!==f);await saveFiles();await dropPieces(f);if(!$('#vault').hidden)go(tab)};
 
 /* settings */
 function rSettings(){const a=CalcAuth.cached();const locked=!can('notes')&&!can('secrets')&&!can('photos')&&!can('files');vb().innerHTML=`
