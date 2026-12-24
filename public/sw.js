@@ -1,5 +1,5 @@
 // Lets the calculator open without internet: network first, saved copy as fallback.
-const CACHE = "calc-v2";
+const CACHE = "calc-v3";
 const FILES = ["/", "/manifest.json", "/auth.js", "/icon-180.png", "/icon-192.png", "/icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
