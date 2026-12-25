@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Suitcase Jam</title>
+<meta name="description" content="Rotate, squash and squeeze silly holiday gear until the lid shuts.">
+<meta name="theme-color" content="#8EDBFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Suitcase Jam">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{--bg1:#8EDBFF;--bg2:#EAF9FF;--panel:#FFF1D6;--ink:#1F2D4D;--main:#FFC72C;--mainInk:#1F2D4D;--titleCol:#FF6B5E;--titleEdge:#fff;--coin:#FFC83D;--good:#2EAF62;--bad:#E5484D}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg2);color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font-size:16px;line-height:1.3}
+#stage{position:absolute;inset:0;background:linear-gradient(var(--bg1),var(--bg2));overflow:hidden}
+#app{position:absolute;top:0;left:0;transform-origin:0 0;overflow:hidden;background:var(--bg2)}
+#stage.wide #app{box-shadow:0 0 60px rgba(0,0,0,.35)}
+#probe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+canvas#cv{position:absolute;inset:0;z-index:0;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;transition:transform .12s cubic-bezier(.3,1.8,.5,1)}
+button:active{transform:scale(.94)}button:disabled{opacity:.55;pointer-events:none}button:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
+svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hide{display:none!important}
+.scr{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding-top:var(--sat)}
+.scr.solid{background:linear-gradient(var(--bg1),var(--bg2))}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px;margin:8px 16px 0;flex:none;gap:8px}
+.top h1{font-size:26px;font-weight:900;flex:1;text-align:center;color:var(--head,var(--ink));white-space:nowrap}
+.ic{width:48px;height:48px;border-radius:16px;background:var(--panel);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18);flex:none;color:var(--ink);position:relative}
+.pill{height:40px;border-radius:20px;background:var(--panel);display:flex;align-items:center;gap:6px;padding:0 12px 0 6px;font-weight:900;font-size:17px;box-shadow:0 4px 0 rgba(0,0,0,.18);flex:none;color:var(--ink);position:relative}
+button.pill::after{content:"";position:absolute;inset:-4px}
+.pill .plus{width:26px;height:26px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1;margin-right:-6px}
+.coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#FFC83D 45%,#d9940f);border:2px solid #b97a10;display:inline-grid;place-items:center;flex:none;font-size:14px;color:#8a5600;font-weight:900}
+.coin::after{content:"★"}.coin.s{width:20px;height:20px;font-size:11px;vertical-align:-4px}
+#home .title{text-align:center;padding:10px 8px 0;flex:none;min-height:90px;display:grid;place-items:center;pointer-events:none}
+#home .title div{font-weight:900;font-size:44px;line-height:1.02;letter-spacing:-.5px;color:var(--titleCol,#fff);text-shadow:0 3px 0 var(--titleEdge,var(--ink)),0 -1px 0 var(--titleEdge,var(--ink)),2px 0 0 var(--titleEdge,var(--ink)),-2px 0 0 var(--titleEdge,var(--ink)),0 7px 12px rgba(0,0,0,.3)}
+#home .title span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+#scene{flex:1;min-height:70px;position:relative;pointer-events:none}
+#scene button{position:absolute;right:16px;top:4px;pointer-events:auto;width:auto;min-width:64px;height:auto;padding:7px 9px 5px;font-size:14px;font-weight:800;display:grid;justify-items:center;gap:1px;border-radius:16px;line-height:1.1}
+#play{width:260px;height:76px;align-self:center;flex:none;margin-top:8px;animation:pulse 1.7s ease-in-out infinite;font-size:26px;line-height:1.05}
+#play small{display:block;font-size:15px;font-weight:800;opacity:.95}
+@keyframes pulse{50%{transform:scale(1.035)}}
+.btn{min-height:52px;border-radius:20px;background:var(--panel);color:var(--ink);font-weight:900;font-size:18px;padding:8px 18px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.13),0 4px 10px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:center;line-height:1.15}
+.btn.alt{background:#e9e6f2;color:#2a2438}
+.btn.main{background:var(--main);color:var(--mainInk);min-height:60px;font-size:20px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.25)}
+#play.btn{width:260px;min-height:76px;font-size:27px;display:block}
+.btn.good{background:#17733C;color:#fff}.btn.bad{background:#C22F36;color:#fff}.btn.txt{background:none;box-shadow:none;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#promo{margin:12px 16px 0;height:72px;flex:none;border-radius:20px;background:var(--panel);display:flex;align-items:center;gap:10px;padding:0 12px;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.16);color:var(--ink)}
+#promo canvas{width:54px;height:54px;flex:none}#promo b{display:block;font-size:17px;line-height:1.15}#promo i{font-style:normal;font-size:14px;line-height:1.2;display:block}#promo em{margin-left:auto;font-style:normal;font-weight:900;font-size:16px;background:#17733C;color:#fff;border-radius:14px;padding:8px 10px;white-space:nowrap}
+.adgap{height:74px;flex:none}.adgap.off{height:12px}
+.nav{display:flex;flex:none;height:calc(72px + var(--sab));padding:4px 8px var(--sab);background:var(--panel);box-shadow:0 -3px 12px rgba(0,0,0,.14);border-radius:22px 22px 0 0;gap:8px;color:var(--ink)}
+.nav button{flex:1;display:grid;justify-items:center;align-content:center;font-size:14px;font-weight:800;gap:1px;border-radius:16px;position:relative;min-width:48px;letter-spacing:-.2px}
+.nav button.on{background:var(--main);color:var(--mainInk)}
+.dot::before{content:"";position:absolute;top:4px;right:calc(50% - 20px);width:13px;height:13px;border-radius:50%;background:var(--bad);border:2px solid #fff}
+.ic.dot::before{right:-3px;top:-3px}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:12px 16px 20px;touch-action:pan-y;overscroll-behavior:contain;position:relative}
+#banner{position:absolute;left:0;right:0;height:50px;z-index:20;background:#e8e8ee;color:#333;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;bottom:calc(72px + var(--sab) + 12px)}
+#banner b{background:#ffe08a;padding:3px 7px;border-radius:6px}
+#hud{position:absolute;inset:0;z-index:10;pointer-events:none}#hud>*{pointer-events:auto}
+#hud .top{position:absolute;left:0;right:0;top:var(--sat)}
+#hudmid{flex:1;text-align:center;font-weight:900;font-size:18px;line-height:1.15;color:var(--hudInk,var(--ink));min-width:0;pointer-events:none}#hudmid div{font-size:15px;font-weight:800;display:flex;justify-content:center;align-items:center;gap:4px;white-space:nowrap}
+#hudmid svg{width:19px;height:19px;stroke:none}
+#boost{position:absolute;left:16px;right:16px;bottom:calc(var(--sab) + 12px);height:var(--bh);display:flex;gap:10px}
+#boost button{flex:1;background:var(--panel);border-radius:20px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),0 4px 10px rgba(0,0,0,.18);display:grid;justify-items:center;align-content:center;font-weight:800;font-size:14px;line-height:1.05;position:relative;min-width:0;color:var(--ink)}
+#boost canvas{width:44px;height:44px}#app.short #boost canvas{width:30px;height:30px}
+#boost .q{position:absolute;top:-6px;right:-4px;min-width:27px;height:27px;border-radius:14px;background:#17733C;color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center;border:2px solid #fff;padding:0 4px}
+#boost .q.zero{background:#1F63C7;font-size:19px}#boost button.armed{outline:4px solid var(--coin);animation:pulse .8s infinite}
+#tools{position:absolute;left:16px;right:16px;bottom:calc(var(--sab) + 12px + var(--bh) + 8px);height:48px;display:flex;justify-content:center;gap:10px}
+#tools button{flex:1;max-width:130px;height:48px;border-radius:16px;background:var(--panel);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 3px 0 rgba(0,0,0,.18);color:var(--ink);padding:0 6px;white-space:nowrap}#tools svg{width:21px;height:21px}
+#cap{position:absolute;left:16px;right:16px;bottom:calc(var(--sab) + 12px);height:var(--bh);border-radius:22px;background:var(--panel);color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:900;font-size:19px;line-height:1.2;padding:6px 14px;box-shadow:0 4px 12px rgba(0,0,0,.25);pointer-events:none!important;z-index:2;animation:popin .22s cubic-bezier(.3,1.5,.5,1)}
+#toast{position:absolute;left:20px;right:20px;top:calc(var(--sat) + 74px);z-index:45;display:grid;place-items:center;pointer-events:none}#toast div{background:#231b36;color:#fff;font-weight:800;font-size:16px;padding:10px 18px;border-radius:18px;animation:popin .22s cubic-bezier(.3,1.5,.5,1);text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+@keyframes popin{from{transform:scale(.85);opacity:.3}}
+.veil{position:absolute;inset:0;background:rgba(10,8,25,.55);display:grid;place-items:center;z-index:30;touch-action:none}
+.pop{width:min(342px,calc(100% - 32px));max-height:80%;background:var(--panel);color:var(--ink);border-radius:28px;padding:20px;position:relative;animation:popin .22s cubic-bezier(.3,1.6,.5,1);display:flex;flex-direction:column;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.pop h2{font-size:26px;font-weight:900;text-align:center;line-height:1.1;margin:4px 44px 10px}
+.pop .in{overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:10px;text-align:center;overscroll-behavior:contain;margin:0 -6px;padding:2px 6px 8px}
+.x{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:16px;background:rgba(0,0,0,.08);display:grid;place-items:center;z-index:2}
+#result{z-index:12}
+#sheet{z-index:40}#adpage{z-index:50;background:#15131f;color:#fff}#dev{position:absolute;z-index:60;left:4px;top:120px;width:200px;max-height:65%;overflow:auto;background:rgba(20,16,36,.94);color:#fff;border-radius:12px;padding:6px;font-size:14px;touch-action:pan-y}
+#dev button{display:block;width:100%;text-align:left;padding:8px;border-bottom:1px solid #554;min-height:36px;color:#fff}#dev pre{white-space:pre-wrap;font-size:14px}
+.stars{display:flex;justify-content:center;gap:6px;height:64px}.stars i{width:62px;height:62px;background:rgba(0,0,0,.14);clip-path:polygon(50% 2%,63% 36%,98% 38%,70% 60%,80% 95%,50% 75%,20% 95%,30% 60%,2% 38%,37% 36%)}.stars i.on{background:linear-gradient(135deg,#ffe98a,#FFC83D 50%,#e79a14);animation:land .42s cubic-bezier(.3,1.7,.5,1) backwards}.stars i:nth-child(2){margin-top:-6px;transform:scale(1.12)}
+.stars i:nth-child(1).on{animation-delay:.15s}.stars i:nth-child(2).on{animation-delay:.4s}.stars i:nth-child(3).on{animation-delay:.65s}
+@keyframes land{from{transform:scale(2.6) rotate(40deg);opacity:0}}
+.gain{font-size:26px;font-weight:900;display:flex;justify-content:center;align-items:center;gap:8px}
+.note{font-size:15px;line-height:1.35}
+.strip{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.07);border-radius:16px;padding:8px 10px;text-align:left;width:100%;font-size:15px;font-weight:800;min-height:56px}.strip canvas{width:40px;height:40px;flex:none}.strip em{margin-left:auto;font-style:normal;background:#17733C;color:#fff;padding:7px 10px;border-radius:12px;font-size:15px}
+.card{background:var(--panel);color:var(--ink);border-radius:24px;padding:14px;margin-bottom:12px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.14);position:relative;width:100%;text-align:left}
+.card canvas{width:72px;height:72px;flex:none}.card b{font-size:18px;display:block;line-height:1.15}.card p{font-size:14px;line-height:1.3;margin-top:3px}.card .t{flex:1;min-width:0}
+.price{min-width:84px;min-height:48px;border-radius:16px;background:#17733C;color:#fff;font-weight:900;font-size:17px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2);padding:4px 10px;flex:none}.price.own{background:#dcd9e6;color:#3a3450;box-shadow:none}.price.blue{background:#1F63C7}
+.card.feat{flex-direction:column;text-align:center;background:linear-gradient(160deg,#fff7d6,#ffdf83);color:#3b2600;border:4px solid #FFC83D}.card.feat canvas{width:112px;height:92px}.card.feat .price{width:100%;font-size:20px;min-height:56px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.grid .card{flex-direction:column;text-align:center;margin:0;gap:6px;padding:14px 10px}.grid .price{width:100%}
+.tag{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#C22F36;color:#fff;font-weight:900;font-size:14px;border-radius:10px;padding:3px 10px;white-space:nowrap}
+.sect{font-size:18px;font-weight:900;margin:8px 4px 14px;color:var(--head,var(--ink))}
+.skin canvas{width:100%;height:92px}.skin.sel{outline:4px solid var(--good)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.days div{background:rgba(0,0,0,.07);border-radius:16px;padding:8px 2px;font-size:14px;font-weight:800;min-height:84px;display:grid;align-content:space-between;justify-items:center;text-align:center}.days div:last-child{grid-column:span 2}.days .now{background:#FFC83D;color:#3b2600}.days .done{opacity:.6}.days canvas{width:34px;height:34px}
+.row{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:800;font-size:17px;text-align:left;width:100%;gap:10px}
+.tog{width:62px;height:34px;border-radius:17px;background:#77728a;position:relative;flex:none}.tog::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .16s}.tog.on{background:#17733C}.tog.on::after{left:31px}
+#mapin{position:relative}#mapin button{position:absolute;width:58px;height:58px;border-radius:50%;background:var(--panel);font-weight:900;font-size:19px;box-shadow:0 5px 0 rgba(0,0,0,.2);color:var(--ink);display:grid;place-items:center}#mapin button.cur{background:var(--main);color:var(--mainInk);width:74px;height:74px;margin:-8px;font-size:24px}#mapin button.cur::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:4px solid var(--main);animation:pulse 1.2s infinite}#mapin button:disabled{opacity:1;background:#8d889c;color:#fff}
+#mapin .st{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:15px;color:#FFC83D;-webkit-text-stroke:.6px #5a3a00;white-space:nowrap;letter-spacing:-1px;margin-top:2px}#mapin svg.path{position:absolute;inset:0;width:100%;height:100%;stroke:rgba(255,255,255,.65);stroke-width:12;stroke-dasharray:2 22}
+.coll{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.coll button,.coll div{background:var(--panel);color:var(--ink);border-radius:18px;padding:8px 4px;text-align:center;font-size:14px;font-weight:800;line-height:1.15;box-shadow:0 4px 0 rgba(0,0,0,.14)}.coll canvas{width:100%;height:88px;display:block}
+#load{z-index:25;align-items:center;justify-content:center;gap:18px;background:linear-gradient(var(--bg1),var(--bg2))}#load canvas{width:180px;height:180px;animation:bob 1.2s infinite}#load .bar{width:200px;height:16px;border-radius:8px;background:rgba(0,0,0,.2);overflow:hidden}#load .bar i{display:block;height:100%;width:0;background:var(--main);border-radius:8px}
+.fly{position:absolute;z-index:33;pointer-events:none;transition:transform .6s cubic-bezier(.5,-.2,.7,1),opacity .6s}
+@media (prefers-reduced-motion:reduce){#home .title span,#play{animation:none}}
+.calm #home .title span,.calm #play{animation:none}
+#hud.capped #boost{visibility:hidden}
+.pop .in>div>canvas{width:104px;height:104px}
+.top h1.long{font-size:19px;white-space:normal;line-height:1.05}.top h1{min-width:0}
+.price{display:inline-flex;align-items:center;justify-content:center;gap:4px}.price .coin.s{vertical-align:0}
+.narrow #hudmid div{font-size:14px;gap:2px;letter-spacing:-.3px}.narrow #hudmid svg{width:15px;height:15px}
+.narrow .card>canvas{width:50px;height:50px}.narrow .card.feat>canvas{width:104px;height:84px}.narrow .skin>canvas{width:100%;height:80px}.narrow .card{gap:9px;padding:12px}.narrow .price{min-width:70px;font-size:16px;padding:4px 6px}
+.narrow #tools{gap:8px}.narrow #tools button{font-size:14px}.narrow #promo canvas{width:44px;height:44px}.narrow #promo i{font-size:14px;line-height:1.1}
+</style>
+</head>
+<body>
+<div id="probe"></div>
+<div id="stage"><div id="app">
+<canvas id="cv" aria-label="Suitcase Jam game board"></canvas>
+<div id="screen" class="hide"></div>
+<div id="hud" class="hide"><div class="top"><button class="ic" id="hudpause" data-f="pause" aria-label="Pause"></button><div id="hudmid"></div><div class="pill"><i class="coin" style="font-style:normal"></i><span class="cn"></span></div></div><div id="tools"></div><div id="boost"></div><div id="cap" class="hide"></div></div>
+<div id="banner" class="hide"><b>TEST AD</b> Banner space</div>
+<div id="result" class="veil hide"></div>
+<div id="pop" class="veil hide"></div>
+<div id="sheet" class="veil hide"></div>
+<div id="adpage" class="veil hide"></div>
+<div id="toast"></div>
+<div id="load" class="scr"></div>
+<div id="dev" class="hide"></div>
+</div></div>
+<script>
+(()=>{
+// ===== CONFIG: every tunable shell number. Product prices, daily rewards and ad spacing live in the supplied shared code below. =====
+const CONFIG={
+  winBase:20,        // coins for a first win
+  perStar:5,         // extra coins per star
+  replayShare:.25,   // share of the coins paid when replaying a finished level
+  continueCost:80,   // coins to continue after failing
+  challengeCoins:75, // daily challenge reward, once a day
+  challengeBase:20,  // daily challenge level = this + (day number modulo challengeSpan)
+  challengeSpan:60,
+  skinPrices:{s2:300,s3:400,s4:600,s5:800,s6:1100,s7:1500}, // coins
+  stripEvery:5,      // shop strip on the win screen every N wins
+  bannerRotate:6,    // seconds between home promo cards
+  interClose:3,      // seconds before a full-screen test ad can be closed
+  rewardSecs:5,      // seconds a reward ad must be watched
+  hints:2,           // free hints per level, on games with a Hint button
+  hintShow:4,        // seconds a hint stays on screen
+  maxParticles:200,  // most particles alive at once
+  winHold:1.7,       // seconds of celebration before the results
+  failHold:.9,       // seconds before the fail panel
+  bannerFrom:4       // first level with banner ads (enforced by createAdRules)
+};
+
+// ===== SHARED CODE (supplied, unchanged) =====
+// ---- SHARED CORE: random, save, shop, ads, promos (no DOM in here) ----
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const BOOSTER_IDS=['b1','b2','b3'];
+const PRODUCTS={
+  remove_ads:{price:'$4.99',usd:4.99,once:true,noAds:true},
+  starter_pack:{price:'$2.99',usd:2.99,once:true,coins:1000,boosters:5,skins:['founder']},
+  double_coins:{price:'$4.99',usd:4.99,once:true,doubles:true},
+  skin_pack:{price:'$3.99',usd:3.99,once:true,skins:['x1','x2','x3']},
+  unlock_all:{price:'$24.99',usd:24.99,once:true,noAds:true,doubles:true,skins:['s2','s3','s4','s5','s6','s7','founder','x1','x2','x3']},
+  coins_small:{price:'$1.99',usd:1.99,coins:500},
+  coins_medium:{price:'$4.99',usd:4.99,coins:1500},
+  coins_large:{price:'$9.99',usd:9.99,coins:3500},
+  coins_huge:{price:'$19.99',usd:19.99,coins:8000},
+  booster_bundle:{price:'$3.99',usd:3.99,boosters:10},
+  booster_crate:{price:'$7.99',usd:7.99,boosters:25}
+};
+function defaultSave(){return{v:1,level:1,coins:100,boosters:{b1:2,b2:2,b3:2},stars:{},skins:['classic'],skin:'classic',
+  owned:[],tx:[],daily:{index:0,last:''},challenge:'',adCoins:{day:'',n:0},
+  settings:{music:true,sfx:true,vibrate:true,symbols:false,reduced:false,consent:null},
+  promo:{starterAt:0,noAdsAt:0},stats:{inters:0},collection:[]}}
+function mergeSave(raw){const base=defaultSave();if(!raw||typeof raw!=='object')return base;
+  const merge=(d,s)=>{for(const k in s){if(s[k]===undefined||s[k]===null)continue;
+    if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])){if(typeof s[k]==='object'&&!Array.isArray(s[k]))merge(d[k],s[k])}
+    else if(d[k]===null||d[k]===undefined||(typeof d[k]===typeof s[k]&&Array.isArray(d[k])===Array.isArray(s[k])))d[k]=s[k]}return d};
+  return merge(base,raw)}
+function createSave(key,storage){let data=defaultSave();
+  try{data=mergeSave(JSON.parse(storage.getItem(key)))}catch(e){}
+  return{get data(){return data},write(){try{storage.setItem(key,JSON.stringify(data));return true}catch(e){return false}},
+    reset(){const keep=data.owned.slice(),tx=data.tx.slice();data=defaultSave();data.owned=keep;data.tx=tx;
+      for(const id of keep)for(const k of PRODUCTS[id].skins||[])if(!data.skins.includes(k))data.skins.push(k);this.write()}}}
+function adsRemoved(d){return d.owned.some(id=>PRODUCTS[id]&&PRODUCTS[id].noAds)}
+// Grants one finished transaction exactly once. Returns true only if something was newly granted.
+function grantPurchase(d,id,txId,isRestore){const p=PRODUCTS[id];if(!p||!txId||d.tx.includes(txId))return false;
+  if(isRestore&&!p.once)return false;
+  if(p.once&&d.owned.includes(id))return false;
+  d.tx.push(txId);if(p.once)d.owned.push(id);
+  for(const k of p.skins||[])if(!d.skins.includes(k))d.skins.push(k);
+  if(!isRestore){d.coins+=p.coins||0;for(const b of BOOSTER_IDS)d.boosters[b]+=p.boosters||0}
+  return true}
+// Refunded or revoked one-time purchase: remove what it unlocked, unless another owned product also gives it
+function revokePurchase(d,id){const p=PRODUCTS[id];if(!p||!p.once||!d.owned.includes(id))return false;d.owned=d.owned.filter(x=>x!==id);
+  for(const k of p.skins||[])if(!d.owned.some(o=>(PRODUCTS[o].skins||[]).includes(k))){d.skins=d.skins.filter(x=>x!==k);if(d.skin===k)d.skin='classic'}return true}
+const coinsFor=(d,n)=>d.owned.some(id=>PRODUCTS[id]&&PRODUCTS[id].doubles)?n*2:n; // use for level rewards
+function spend(d,n){if(!(n>=0)||d.coins<n)return false;d.coins-=n;return true}
+function smallestPackFor(missing){return['coins_small','coins_medium','coins_large','coins_huge'].find(k=>PRODUCTS[k].coins>=missing)||'coins_huge'}
+function bestValuePack(){return['coins_small','coins_medium','coins_large','coins_huge'].sort((a,b)=>PRODUCTS[b].coins/PRODUCTS[b].usd-PRODUCTS[a].coins/PRODUCTS[a].usd)[0]}
+// Purchase flow. provider.buy(id) resolves {status:'success'|'cancelled'|'failed'|'pending',tx}
+function createStore(save,provider){let busy=false;return{
+  isOwned:id=>save.data.owned.includes(id),
+  async purchase(id){if(busy)return{status:'busy'};if(PRODUCTS[id].once&&save.data.owned.includes(id))return{status:'owned'};
+    busy=true;try{const r=await provider.buy(id);if(r.status==='success'){grantPurchase(save.data,id,r.tx,false);save.write()}return r}
+    catch(e){return{status:'failed'}}finally{busy=false}},
+  async restore(){try{let n=0;for(const r of await provider.restore())if(grantPurchase(save.data,r.id,r.tx,true))n++;save.write();return{status:'success',count:n}}
+    catch(e){return{status:'failed',count:0}}}}}
+// Ad timing. All times in ms. Call levelFinished() on every win or fail screen.
+function createAdRules(save,sessionStart){let last=-1e15,since=0;return{
+  levelFinished(){since++},
+  canInterstitial(level,now){return!adsRemoved(save.data)&&level>=5&&since>=2&&now-sessionStart>=60000&&now-last>=90000},
+  interstitialShown(now){last=now;since=0;save.data.stats.inters++},
+  rewardedShown(now){last=now},
+  canBanner(level,state){return!adsRemoved(save.data)&&level>=4&&['HOME','LEVEL_MAP','SHOP','SKINS'].includes(state)},
+  adCoinsLeft(day){const a=save.data.adCoins;return a.day===day?Math.max(0,3-a.n):3},
+  takeAdCoins(day){const a=save.data.adCoins;if(a.day!==day){a.day=day;a.n=0}if(a.n>=3)return false;a.n++;save.data.coins+=25;return true}}}
+// Picks at most one promo for a result screen. ctx={level,won,fails,now,interJustClosed}
+function createPromos(save){let shown=0;const DAY=864e5;return{
+  pick(ctx){const d=save.data;if(ctx.level<5||shown>=1)return null;let p=null;
+    if(ctx.interJustClosed){if(d.stats.inters>=3&&!adsRemoved(d)&&ctx.now-d.promo.noAdsAt>=2*DAY)p='remove_ads'}
+    else if(ctx.won&&ctx.level>=6&&!d.owned.includes('starter_pack')&&ctx.now-d.promo.starterAt>=3*DAY)p='starter_pack';
+    if(!p)return null;shown++;if(p==='remove_ads')d.promo.noAdsAt=ctx.now;else d.promo.starterAt=ctx.now;save.write();return p},
+  bannerList(){const d=save.data;return['starter_pack','remove_ads','double_coins','daily_challenge'].filter(x=>!d.owned.includes(x)&&!(x==='remove_ads'&&adsRemoved(d)))}}}
+const DAILY=[{coins:25},{coins:40},{b1:1},{coins:60},{b2:1},{coins:100},{coins:150,b1:1,b2:1,b3:1}];
+function claimDaily(d,day){if(d.daily.last===day)return null;const r=DAILY[d.daily.index%7];d.daily.index=(d.daily.index+1)%7;d.daily.last=day;
+  d.coins+=r.coins||0;for(const b of BOOSTER_IDS)d.boosters[b]+=r[b]||0;return r}
+
+// ===== LEVELS and SOLVER (supplied, unchanged) =====
+// ---- SUITCASE JAM CORE (tested). Shapes are rows of X; a soft item also has a squashed shape q ----
+const ITEMS={tshirt:{soft:1,s:'XXX/.X.',q:'XXX'},jeans:{soft:1,s:'XX/X./X.',q:'XX/X.'},jumper:{soft:1,s:'XXX/XXX',q:'XX/XX'},towel:{soft:1,s:'XXXX',q:'XXX'},
+  teddy:{soft:1,s:'.X./XXX/.X.',q:'XX/XX'},pillow:{soft:1,s:'XX/XX/X.',q:'XXX'},sunhat:{soft:1,s:'XX/XX',q:'XX'},scarf:{soft:1,s:'XX../.XXX',q:'XX./.XX'},
+  toothbrush:{s:'X'},shoeL:{s:'X./XX'},shoeR:{s:'X./XX'},boot:{s:'X./X./XX',heavy:1},camera:{s:'XX',fragile:1},book:{s:'XX/XX'},laptop:{s:'XXX/XXX'},hairdryer:{s:'XXX/X..'},
+  guidebook:{s:'XX'},snowglobe:{s:'X',fragile:1},umbrella:{s:'XXXX'},snorkel:{s:'X.X/XXX'},pan:{s:'XX../XXXX',heavy:1},trophy:{s:'XXX/.X./.X.',heavy:1},duck:{s:'X'},cactus:{s:'.X/XX/X.',prickly:1},gnome:{s:'XXX',heavy:1},shampoo:{s:'XX',leaky:1}};
+const UNLOCK={fragile:10,leaky:18,prickly:26,pair:35};
+const norm=c=>{const x=Math.min(...c.map(p=>p[0])),y=Math.min(...c.map(p=>p[1]));return c.map(p=>[p[0]-x,p[1]-y])};
+const parse=s=>{const c=[];s.split('/').forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='X')c.push([x,y])}));return c};
+function shapeCells(id,sq,rot){let c=parse(sq&&ITEMS[id].q?ITEMS[id].q:ITEMS[id].s);for(let i=0;i<rot%4;i++)c=c.map(([x,y])=>[-y,x]);return norm(c)} // rot = clockwise quarter turns
+// placed = [{id,x,y,rot,sq}]; x,y is the top-left of the shape's bounding box
+const cellsOf=p=>shapeCells(p.id,p.sq,p.rot).map(([a,b])=>[a+p.x,b+p.y]);
+function ownerGrid(placed,skip){const g=new Map();for(const p of placed)if(p.id!==skip)for(const c of cellsOf(p))g.set(c+'',p.id);return g}
+function canPlace(L,placed,p){const g=ownerGrid(placed,p.id);return cellsOf(p).every(([x,y])=>x>=0&&y>=0&&x<L.W&&y<L.H&&!L.blocked.includes(x+','+y)&&!g.has(x+','+y))}
+const SIDES=[[1,0],[-1,0],[0,1],[0,-1]];
+function brokenRules(L,placed){const g=ownerGrid(placed),out=[],on=k=>L.level>=UNLOCK[k];
+  for(const p of placed){const I=ITEMS[p.id],near=new Set();let wall=false;
+    for(const[x,y]of cellsOf(p))for(const[a,b]of SIDES){const o=g.get((x+a)+','+(y+b));if(o&&o!==p.id)near.add(o);if(x+a<0||y+b<0||x+a>=L.W||y+b>=(L.baseH||L.H))wall=true}
+    if(on('fragile')&&I.fragile)for(const n of near)if(ITEMS[n].heavy)out.push(['fragile',p.id,n]);
+    if(on('prickly')&&I.prickly)for(const n of near)if(ITEMS[n].soft)out.push(['prickly',p.id,n]);
+    if(on('leaky')&&I.leaky&&!wall)out.push(['leaky',p.id,null]);
+    if(on('pair')&&p.id==='shoeL'&&!near.has('shoeR'))out.push(['pair','shoeL','shoeR'])}return out}
+const isWon=(L,placed)=>placed.length===L.items.length&&!brokenRules(L,placed).length&&placed.filter(p=>p.sq).length<=L.tokens;
+function caseParams(L){const e=L>10&&L%5===0&&L%10?L-7:L;if(e<=2)return{W:4,H:4,min:3,max:4,free:5,tokens:0};if(e===3)return{W:4,H:4,min:3,max:4,free:3,tokens:1};
+  if(e<=10)return{W:4,H:5,min:4,max:7,free:3,tokens:1};if(e<=25)return{W:5,H:6,min:7,max:10,free:3,tokens:e<18?1:2};if(e<=50)return{W:6,H:7,min:9,max:14,free:3,tokens:e<38?2:3};
+  return{W:6,H:8,min:11,max:16,free:e<80?3:2,tokens:3}}
+function makeLevel(L){const P=caseParams(L),force={10:'camera',18:'shampoo',26:'cactus'}[L];
+  for(let t=0;t<6000;t++){const r=rng(L*3571+t*65537+7),shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+    const lvl={level:L,W:P.W,H:P.H,blocked:[],items:[],tokens:P.tokens,startRot:{},solution:[]};if(L>25&&r()<.4)lvl.blocked=['0,'+(P.H-1),(P.W-1)+','+(P.H-1)];
+    const open=new Set();for(let y=0;y<P.H;y++)for(let x=0;x<P.W;x++)if(!lvl.blocked.includes(x+','+y))open.add(x+','+y);
+    const placed=[],put=p=>{placed.push(p);cellsOf(p).forEach(c=>open.delete(c+''))};let free=0,tok=0,bad=false;
+    if(L>=35&&(L===35||r()<.35)){put({id:'shoeL',x:0,y:0,rot:0,sq:false});put({id:'shoeR',x:2,y:0,rot:0,sq:false})}
+    let pool=shuffle(Object.keys(ITEMS).filter(id=>!/^shoe/.test(id)&&!(ITEMS[id].prickly&&L<26)&&!(ITEMS[id].leaky&&L<18)));if(force)pool=[force,...pool.filter(i=>i!==force)];
+    while(open.size&&!bad){let cell=null,bn=9;for(const k of open){const[x,y]=k.split(',').map(Number),n=SIDES.filter(([a,b])=>open.has((x+a)+','+(y+b))).length+r()*.5;if(n<bn){bn=n;cell=[x,y]}}
+      let hit=null;for(const id of pool){const sq=tok<P.tokens&&!!ITEMS[id].q;const small=shapeCells(id,sq,0).length===1;if(small&&bn>=1&&r()<.85)continue;
+        for(const rot of shuffle([0,1,2,3])){for(const[a,b]of shapeCells(id,sq,rot)){const p={id,x:cell[0]-a,y:cell[1]-b,rot,sq};if(cellsOf(p).every(c=>open.has(c+''))){hit=p;break}}if(hit)break}if(hit)break}
+      if(!hit){open.delete(cell+'');if(++free>P.free)bad=true;continue}
+      if(hit.sq)tok++;pool=shuffle(pool.filter(i=>i!==hit.id));put(hit);if(placed.length>P.max)bad=true}
+    if(bad||placed.length<P.min||tok!==P.tokens||(force&&!placed.some(p=>p.id===force)))continue;
+    // leave breathing room: take out small hard items until there are enough spare cells
+    const spare=L<3?3:L===3?1:L<=10?3:L<=25?4:L<=60?5:4;for(const p of placed.slice().sort((a,b)=>cellsOf(a).length-cellsOf(b).length)){if(free>=spare)break;if(p.sq||p.id===force||/^shoe/.test(p.id)||placed.length<=P.min)continue;placed.splice(placed.indexOf(p),1);free+=cellsOf(p).length}
+    if(free<spare||free>spare+3)continue;
+    if(brokenRules(lvl,placed).length)continue;lvl.items=shuffle(placed.map(p=>p.id));lvl.items.forEach(i=>lvl.startRot[i]=Math.floor(r()*4));lvl.solution=placed;lvl.freeCells=free;
+    const test=[];if(placed.every(p=>canPlace(lvl,test,p)&&test.push(p))&&isWon(lvl,test)&&(L!==3||lvl.items.reduce((n,i)=>n+shapeCells(i,false,0).length,0)>P.W*P.H-lvl.blocked.length))return lvl}
+  throw Error('no level '+L)}
+// BOOSTERS
+const extraSquash=L=>{L.tokens++};
+function biggerBag(L){if(L.baseH)return false;L.baseH=L.H;L.H++;return true} // one extra row at the bottom, once per level
+function perfectFit(L,placed,locked){const p=L.solution.find(q=>!locked.includes(q.id));if(!p)return null; // places and locks one item, returns the new layout
+  const cs=new Set(cellsOf(p).map(String)),keep=placed.filter(q=>q.id!==p.id&&(locked.includes(q.id)||!cellsOf(q).some(c=>cs.has(c+''))));let left=L.tokens-(p.sq?1:0);locked.push(p.id);
+  const out=[{...p}];for(const q of keep.sort((a,b)=>locked.includes(b.id)-locked.includes(a.id))){if(q.sq&&--left<0)continue;out.push(q)}return out}
+// Dev check: returns the levels that fail. It must return an empty list.
+const ok=(L)=>{const l=makeLevel(L),p=[];for(const q of l.solution){if(!canPlace(l,p,q))return false;p.push(q)}return isWon(l,p)};
+function validateAll(n=100){const bad=[];for(let L=1;L<=n;L++){let good=false;try{good=ok(L)}catch(e){}if(!good)bad.push(L)}return bad}
+
+// ===== RENDER: shared drawing helpers =====
+const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
+const Ease={out:t=>1-Math.pow(1-t,3),in:t=>t*t*t,io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,back:t=>1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2),bounce:t=>{const n=7.56,d=2.75;return t<1/d?n*t*t:t<2/d?n*(t-=1.5/d)*t+.75:t<2.5/d?n*(t-=2.25/d)*t+.9375:n*(t-=2.625/d)*t+.984}};
+const hexRgb=h=>{h=h.replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+const shadeMemo=new Map();
+function shade(h,a){const k=h+a;let v=shadeMemo.get(k);if(v)return v;const c=hexRgb(h),t=a<0?0:255,p=Math.abs(a);v='rgb('+c.map(x=>Math.round(x+(t-x)*p)).join(',')+')';shadeMemo.set(k,v);return v}
+const rgba=(h,a)=>{const c=hexRgb(h);return`rgba(${c[0]},${c[1]},${c[2]},${a})`};
+const Art={
+  rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()},
+  // glossy rounded box, lit from the top left
+  box(c,x,y,w,h,r,col,o={}){if(o.shadow!==0){c.fillStyle='rgba(20,15,40,.18)';Art.rr(c,x+w*.02,y+(o.shadow||4),w,h,r);c.fill()}
+    const g=c.createLinearGradient(x,y,x+w*.35,y+h);g.addColorStop(0,shade(col,.22));g.addColorStop(.45,col);g.addColorStop(1,shade(col,-.2));c.fillStyle=g;Art.rr(c,x,y,w,h,r);c.fill();
+    if(o.line!==0){c.strokeStyle=shade(col,-.38);c.lineWidth=o.line||1.5;c.stroke()}
+    if(o.gloss!==0){c.fillStyle='rgba(255,255,255,.3)';Art.rr(c,x+w*.08,y+h*.07,w*.84,Math.max(1,Math.min(h*.2,7)),r*.6);c.fill()}},
+  ball(c,x,y,r,col,o={}){if(o.shadow!==0){c.fillStyle='rgba(20,15,40,.2)';c.beginPath();c.ellipse(x+r*.08,y+r*.18,r,r,0,0,TAU);c.fill()}
+    const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,shade(col,.45));g.addColorStop(.5,col);g.addColorStop(1,shade(col,-.25));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
+    if(o.line!==0){c.strokeStyle=shade(col,-.4);c.lineWidth=r<2?r*.09:Math.max(1,r*.09);c.stroke()}},
+  poly(c,p){c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath()},
+  star(c,x,y,r,k=.5,n=5){c.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,q=i%2?r*k:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath()},
+  heart(c,x,y,r){c.beginPath();c.moveTo(x,y+r*.9);c.bezierCurveTo(x-r*1.5,y-r*.1,x-r*.75,y-r*1.15,x,y-r*.4);c.bezierCurveTo(x+r*.75,y-r*1.15,x+r*1.5,y-r*.1,x,y+r*.9);c.closePath()},
+  // every colour also has its own symbol, so colour is never the only clue
+  symbol(c,n,x,y,r,col){c.save();c.fillStyle=c.strokeStyle=col;c.lineWidth=r*.42;c.lineCap=c.lineJoin='round';c.beginPath();
+    if(n==='circle')c.arc(x,y,r*.75,0,TAU),c.fill();else if(n==='square')c.rect(x-r*.68,y-r*.68,r*1.36,r*1.36),c.fill();else if(n==='triangle')c.moveTo(x,y-r*.9),c.lineTo(x+r*.88,y+r*.65),c.lineTo(x-r*.88,y+r*.65),c.closePath(),c.fill();
+    else if(n==='star')Art.star(c,x,y,r),c.fill();else if(n==='diamond')c.moveTo(x,y-r),c.lineTo(x+r*.75,y),c.lineTo(x,y+r),c.lineTo(x-r*.75,y),c.closePath(),c.fill();
+    else if(n==='plus')c.moveTo(x-r*.75,y),c.lineTo(x+r*.75,y),c.moveTo(x,y-r*.75),c.lineTo(x,y+r*.75),c.stroke();else if(n==='heart')Art.heart(c,x,y,r*.85),c.fill();
+    else if(n==='wave')c.moveTo(x-r*.9,y+r*.1),c.quadraticCurveTo(x-r*.45,y-r*.9,x,y),c.quadraticCurveTo(x+r*.45,y+r*.9,x+r*.9,y-r*.1),c.stroke();else if(n==='ring')c.arc(x,y,r*.65,0,TAU),c.stroke();
+    else if(n==='cross')c.moveTo(x-r*.6,y-r*.6),c.lineTo(x+r*.6,y+r*.6),c.moveTo(x+r*.6,y-r*.6),c.lineTo(x-r*.6,y+r*.6),c.stroke();
+    else if(n==='moon')c.arc(x-r*.05,y,r*.85,.6,TAU-.6),c.quadraticCurveTo(x-r*.1,y,x+r*.65,y+r*.48),c.fill();
+    else if(n==='leaf')c.moveTo(x-r*.7,y+r*.7),c.quadraticCurveTo(x-r*.9,y-r*.8,x+r*.8,y-r*.8),c.quadraticCurveTo(x+r*.8,y+r*.8,x-r*.7,y+r*.7),c.fill();
+    c.restore()},
+  // mood: happy, worried, squished, sleepy, shocked, excited, chew
+  face(c,x,y,s,mood='happy',o={}){c.save();c.translate(x,y);c.fillStyle=c.strokeStyle=o.col||'#2a1f3d';c.lineWidth=s*.09;c.lineCap='round';const e=s*.27,bl=o.blink;
+    const eye=(sx)=>{c.beginPath();if(mood==='squished'){c.moveTo(sx*e-s*.09,-s*.12);c.lineTo(sx*e+s*.09,-s*.05);c.moveTo(sx*e-s*.09,s*.02);c.lineTo(sx*e+s*.09,-s*.05);if(sx>0){c.beginPath();c.moveTo(e+s*.09,-s*.12);c.lineTo(e-s*.09,-s*.05);c.lineTo(e+s*.09,s*.02)}c.stroke()}
+      else if(mood==='sleepy'||bl){c.arc(sx*e,-s*.08,s*.1,.15*Math.PI,.85*Math.PI);c.stroke()}
+      else{const r=mood==='shocked'||mood==='excited'?s*.14:s*.11;c.ellipse(sx*e,-s*.05,r*.85,r,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(sx*e-r*.25+(o.lx||0)*r*.3,-s*.05-r*.35+(o.ly||0)*r*.3,r*.36,0,TAU);c.fill();c.fillStyle=o.col||'#2a1f3d'}};
+    eye(-1);eye(1);c.beginPath();if(mood==='worried'){c.arc(0,s*.27,s*.1,1.15*Math.PI,1.85*Math.PI);c.stroke()}else if(mood==='shocked'){c.ellipse(0,s*.2,s*.08,s*.11,0,0,TAU);c.fill()}
+    else if(mood==='excited'){c.arc(0,s*.1,s*.16,0,Math.PI);c.closePath();c.fill();c.fillStyle='#ff7a8a';c.beginPath();c.ellipse(0,s*.2,s*.08,s*.05,0,0,TAU);c.fill()}
+    else if(mood==='squished'){c.moveTo(-s*.1,s*.18);c.lineTo(-s*.03,s*.13);c.lineTo(s*.03,s*.18);c.lineTo(s*.1,s*.13);c.stroke()}
+    else if(mood==='sleepy'){c.arc(0,s*.16,s*.04,0,TAU);c.stroke()}else if(mood==='chew'){c.ellipse(0,s*.17,s*.12,s*(.05+.05*Math.abs(Math.sin((o.t||0)*14))),0,0,TAU);c.fill()}
+    else{c.arc(0,s*.06,s*.13,.15*Math.PI,.85*Math.PI);c.stroke()}
+    if(o.cheek!==0&&mood!=='shocked'){c.fillStyle='rgba(255,90,120,.35)';c.beginPath();c.ellipse(-s*.43,s*.1,s*.09,s*.06,0,0,TAU);c.ellipse(s*.43,s*.1,s*.09,s*.06,0,0,TAU);c.fill()}c.restore()},
+  coin(c,x,y,r){Art.ball(c,x,y,r,'#FFC83D');c.strokeStyle='#C98512';c.lineWidth=r*.12;c.beginPath();c.arc(x,y,r*.68,0,TAU);c.stroke();c.fillStyle='#fff3c4';Art.star(c,x,y,r*.45);c.fill()},
+  text(c,s,x,y,size,col,o={}){c.font=`${o.w||800} ${size}px ${FONT}`;c.textAlign=o.align||'center';c.textBaseline='middle';if(o.line){c.lineJoin='round';c.lineWidth=o.lw||size*.22;c.strokeStyle=o.line;c.strokeText(s,x,y)}c.fillStyle=col;c.fillText(s,x,y)},
+  // hue for the three paid skins and the founder set
+  shine(c,x,y,w,h,t,a=.5){const p=(t*.35%1.6)*w*1.6-w*.4;const g=c.createLinearGradient(x+p,y,x+p+w*.35,y+h*.35);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(x,y,w,h)},
+  holo(c,x0,y0,x1,y1,t){const g=c.createLinearGradient(x0,y0,x1,y1);for(let i=0;i<=5;i++)g.addColorStop(i/5,`hsl(${(i*70+t*60)%360},90%,72%)`);return g}
+};
+const FONT='ui-rounded,"SF Pro Rounded","Nunito","Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+// Pooled particles. Never more than CONFIG.maxParticles alive.
+const Fx={list:[],shake:0,
+  add(p){if(save.data.settings.reduced&&this.list.length>30)return;if(this.list.length>=CONFIG.maxParticles)this.list.shift();this.list.push(Object.assign({vx:0,vy:0,g:0,life:.8,t:0,r:4,rot:0,vr:0,col:'#fff',kind:'dot'},p))},
+  burst(x,y,n,o={}){for(let i=0;i<n;i++){const a=o.dir!==undefined?o.dir+(Math.random()-.5)*(o.spread||1):Math.random()*TAU,v=(o.speed||160)*(.35+Math.random()*.75);this.add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:o.g??420,life:(o.life||.7)*(.7+Math.random()*.6),r:(o.r||4)*(.6+Math.random()*.8),vr:(Math.random()-.5)*12,rot:Math.random()*6,col:o.cols?o.cols[i%o.cols.length]:o.col||'#fff',kind:o.kind||'dot'})}},
+  confetti(){const cs=['#FF5D73','#FFC83D','#3EC6FF','#7ED957','#B57BFF','#FF8A3D'];for(let i=0;i<(save.data.settings.reduced?16:90);i++)this.add({x:Math.random()*Lay.w,y:-10-Math.random()*Lay.h*.35,vx:(Math.random()-.5)*60,vy:120+Math.random()*180,g:60,life:2.2+Math.random(),r:4+Math.random()*4,vr:(Math.random()-.5)*14,rot:Math.random()*6,col:cs[i%6],kind:'paper'})},
+  kick(n){if(!save.data.settings.reduced)this.shake=Math.max(this.shake,n)},
+  step(dt){this.shake=Math.max(0,this.shake-dt*22);for(let i=this.list.length-1;i>=0;i--){const p=this.list[i];p.t+=dt;if(p.t>=p.life){this.list[i]=this.list[this.list.length-1];this.list.pop();continue}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt}},
+  draw(c){for(const p of this.list){const k=1-p.t/p.life;c.globalAlpha=Math.min(1,k*1.8);c.fillStyle=p.col;if(p.kind==='dot'){c.beginPath();c.arc(p.x,p.y,p.r*(.4+.6*k),0,TAU);c.fill()}
+    else if(p.kind==='ring'){c.strokeStyle=p.col;c.lineWidth=2.5*k;c.beginPath();c.arc(p.x,p.y,p.r+(1-k)*(p.grow||30),0,TAU);c.stroke()}
+    else if(p.kind==='text'){Art.text(c,p.s,p.x,p.y,p.r,p.col,{line:'rgba(0,0,0,.55)'})}
+    else{c.save();c.translate(p.x,p.y);c.rotate(p.rot);if(p.kind==='paper'){c.scale(1,Math.abs(Math.cos(p.t*7+p.rot))+.15);c.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2)}else if(p.kind==='star'){Art.star(c,0,0,p.r*(.5+.7*k));c.fill()}else if(p.kind==='shard'){c.beginPath();c.moveTo(-p.r,-p.r*.4);c.lineTo(p.r,0);c.lineTo(-p.r*.2,p.r*.8);c.fill()}else if(p.kind==='heart'){Art.heart(c,0,0,p.r);c.fill()}c.restore()}}c.globalAlpha=1},
+  say(x,y,s,col='#fff',r=22){x=clamp(x,s.length*r*.3+6,Lay.w-s.length*r*.3-6);this.add({x,y,vy:-55,life:1.1,r,s,col,kind:'text'})}
+};
+function shadeHex(h,a){const c=hexRgb(h),t=a<0?0:255,p=Math.abs(a);return'#'+c.map(x=>Math.round(x+(t-x)*p).toString(16).padStart(2,'0')).join('')}
+
+// ===== GAME: SUITCASE JAM =====
+const DEST=['Sunny Island','Snowy Peak','Neon City','Coral Bay','Pine Forest','Red Desert','Old Harbour','Lantern Town','Cloud Valley','Moon Beach','Tulip Fields','Volcano View','Ice Lagoon','Castle Hill','Bamboo Grove','Star Canyon','Windmill Coast','Jungle Falls','Marble Square','Aurora Bay'];
+const DCOL=['#FFB02E','#5AA9E6','#8E4FD6','#FF6B5E','#2FA84F','#E08D3C','#3E7CC4','#E8574E','#7CC6F2','#5B5BD6','#F06CA8','#C2402F','#39B5C9','#8a7a5a','#4FA85B','#6a4bb8','#2F9DB5','#219a62','#b08d57','#22a88a'];
+const lineTo=(c,col,w,...p)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()},oval=(c,col,x,y,a,b=a)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,0,0,TAU);c.fill()},rect=(c,col,x,y,w,h,r=.08)=>{c.fillStyle=col;Art.rr(c,x,y,w,h,r);c.fill()};
+// name, colour, face x, face y, face size, details. Units are cells, 0,0 is the top left of the unrotated shape
+const LOOK={
+ tshirt:['T-shirt','#FF7A6B',1.5,1.15,.8,c=>{oval(c,'#fff',1.5,.08,.36,.24);oval(c,'#c94a42',1.5,.06,.25,.15);for(const y of[.5])rect(c,'#FFE08A',.12,y,2.76,.14);lineTo(c,'#c94a42',.05,[.95,.6],[.95,.95]);lineTo(c,'#c94a42',.05,[2.05,.6],[2.05,.95]);rect(c,'#FFE08A',1.1,1.68,.8,.12)}],
+ jeans:['Jeans','#4C7FD0',.5,1.5,.75,c=>{rect(c,'#2f5aa3',.08,.1,1.84,.22);oval(c,'#FFC83D',1,.21,.09);lineTo(c,'#FFD98a',.04,[.2,.45],[.45,.75],[.75,.45]);lineTo(c,'#FFD98a',.04,[1.25,.45],[1.5,.75],[1.8,.45]);rect(c,'#8fb4ee',.1,2.72,.8,.18)}],
+ jumper:['Jumper','#3FA66B',1.5,1.3,.9,c=>{for(const y of[.42,.62])lineTo(c,y<.5?'#fff':'#FFC83D',.09,...Array.from({length:13},(_,i)=>[.18+i*.22,y+(i%2)*.14]));rect(c,'#2a7a4c',1.1,.06,.8,.18);rect(c,'#2a7a4c',.12,1.72,2.76,.18)}],
+ towel:['Beach towel','#35B8D6',2,.5,.75,c=>{for(const x of[.3,.75,3.05,3.5])rect(c,'#fff',x,.08,.2,.84,.02);for(let i=0;i<6;i++){lineTo(c,'#1c8aa6',.05,[.06,.16+i*.14],[.16,.16+i*.14]);lineTo(c,'#1c8aa6',.05,[3.84,.16+i*.14],[3.94,.16+i*.14])}}],
+ teddy:['Teddy','#C98B52',1.5,.55,.85,c=>{oval(c,'#a86c38',1.13,.16,.14);oval(c,'#a86c38',1.87,.16,.14);oval(c,'#F3D3A6',1.5,1.6,.4,.42);oval(c,'#F3D3A6',.3,1.5,.18);oval(c,'#F3D3A6',2.7,1.5,.18);oval(c,'#F3D3A6',1.5,2.65,.28,.17);rect(c,'#E8423F',1.22,1.02,.56,.16);oval(c,'#7a4a22',1.5,.58,.07,.05)}],
+ pillow:['Pillow','#E6DCFF',1,1,.95,c=>{c.setLineDash([.12,.1]);lineTo(c,'#a893e6',.05,[.2,.2],[1.8,.2],[1.8,1.8]);lineTo(c,'#a893e6',.05,[.2,.2],[.2,2.8],[.8,2.8]);c.setLineDash([]);for(const[x,y]of[[.5,.45],[1.5,.45],[.5,2.35]]){c.fillStyle='#b9a6f2';Art.star(c,x,y,.13);c.fill()}}],
+ sunhat:['Sun hat','#F3CF7A',1,1.15,.8,c=>{c.strokeStyle='#d9a94c';c.lineWidth=.05;for(const r of[.82,.68]){c.beginPath();c.arc(1,1,r,0,TAU);c.stroke()}oval(c,'#ffe3a0',1,.98,.55);c.strokeStyle='#E8574E';c.lineWidth=.13;c.beginPath();c.arc(1,.98,.55,Math.PI*1.05,Math.PI*1.95);c.stroke();oval(c,'#fff',1.5,.62,.1);oval(c,'#FFC83D',1.5,.62,.05)}],
+ scarf:['Scarf','#D6457F',2.5,1.5,.75,c=>{for(const x of[.3,.8])rect(c,'#ffd1e3',x,.08,.16,.84,.02);for(const x of[1.4,1.9,3.1])rect(c,'#ffd1e3',x,1.08,.14,.84,.02);for(let i=0;i<5;i++)lineTo(c,'#8f1f4d',.05,[3.82,1.18+i*.16],[3.96,1.18+i*.16])}],
+ toothbrush:['Toothbrush','#7ADBC8',.42,.62,.5,c=>{c.save();c.translate(.5,.5);c.rotate(-.75);rect(c,'#fff',-.08,-.42,.16,.84,.08);rect(c,'#2F7DE1',-.17,-.44,.34,.26,.05);for(let i=0;i<4;i++)rect(c,'#dff3ff',-.15+i*.08,-.52,.05,.12,.02);c.restore()}],
+ shoeL:['Left shoe','#F2B632',.55,1.45,.7,c=>{rect(c,'#fff',.06,1.74,1.88,.2);for(const y of[.35,.6,.85])lineTo(c,'#fff',.07,[.3,y],[.7,y+.1]);oval(c,'#ffd977',1.55,1.42,.22,.14);Art.text(c,'L',.5,.16,.24,'#7a4d00')}],
+ shoeR:['Right shoe','#F2B632',.55,1.45,.7,c=>{rect(c,'#fff',.06,1.74,1.88,.2);for(const y of[.35,.6,.85])lineTo(c,'#fff',.07,[.3,y],[.7,y+.1]);oval(c,'#ffd977',1.55,1.42,.22,.14);Art.text(c,'R',.5,.16,.24,'#7a4d00')}],
+ boot:['Boot','#8a5a3b',.55,1.5,.75,c=>{rect(c,'#3d2718',.05,2.74,1.9,.2);rect(c,'#F3D3A6',.08,.06,.84,.24);for(const y of[.6,.9])lineTo(c,'#FFC83D',.07,[.3,y],[.7,y]);oval(c,'#a9744f',1.55,2.4,.24,.15)}],
+ camera:['Camera','#4a4f63',1.42,.52,.62,c=>{oval(c,'#cfd7e6',.6,.52,.37);oval(c,'#1d2233',.6,.52,.29);oval(c,'#5AA9E6',.6,.52,.17);oval(c,'#fff',.53,.44,.05);rect(c,'#FFE08A',1.15,.09,.32,.14);oval(c,'#E8423F',1.76,.17,.07)}],
+ book:['Book','#8E4FD6',1.1,1.15,.95,c=>{rect(c,'#6b32ad',.06,.06,.24,1.88);rect(c,'#FFE08A',.55,.28,1.1,.3);for(const y of[1.76,1.84])lineTo(c,'#fff',.03,[.35,y],[1.92,y])}],
+ laptop:['Laptop','#9aa6bd',1.5,.72,.9,c=>{rect(c,'#26304a',.18,.14,2.64,1.16);rect(c,'#5AA9E6',.26,.22,2.48,1,.05);for(let y=0;y<2;y++)for(let x=0;x<9;x++)rect(c,'#dfe6f2',.27+x*.28,1.42+y*.17,.22,.12,.03);rect(c,'#dfe6f2',1.1,1.78,.8,.12,.03)}],
+ hairdryer:['Hairdryer','#F06CA8',.62,.5,.75,c=>{rect(c,'#8c2f5d',2.55,.12,.36,.76);for(let i=0;i<3;i++)lineTo(c,'#ffd1e3',.06,[1.25+i*.22,.28],[1.25+i*.22,.72]);rect(c,'#c43f7c',.26,1.1,.48,.72);oval(c,'#fff',.5,1.32,.09)}],
+ guidebook:['Guidebook','#2FA8A0',1.35,.55,.68,c=>{rect(c,'#1c7a74',.06,.06,.16,.88);c.strokeStyle='#fff';c.lineWidth=.05;c.beginPath();c.arc(.62,.5,.26,0,TAU);c.moveTo(.36,.5);c.lineTo(.88,.5);c.ellipse(.62,.5,.11,.26,0,0,TAU);c.stroke()}],
+ snowglobe:['Snow globe','#7aa7e8',.5,.56,.46,c=>{oval(c,'#e4f4ff',.5,.44,.38);rect(c,'#B23A3A',.16,.74,.68,.2);for(const[x,y]of[[.3,.3],[.62,.22],[.75,.42],[.45,.2]])oval(c,'#fff',x,y,.035)}],
+ umbrella:['Umbrella','#5B5BD6',1.7,.5,.75,c=>{for(const x of[.55,1.1,2.35,2.9])lineTo(c,'#9b9bf2',.06,[x,.1],[x+.14,.9]);rect(c,'#F3D3A6',3.2,.4,.55,.2);c.strokeStyle='#8a5a3b';c.lineWidth=.13;c.beginPath();c.arc(3.7,.62,.16,-1.4,1.6);c.stroke()}],
+ snorkel:['Snorkel','#FF9A3D',1.5,1.52,.75,c=>{rect(c,'#2F7DE1',.12,.1,.76,.4);rect(c,'#CFEFFF',2.1,.12,.8,.8);oval(c,'#fff',2.35,.35,.09,.13);lineTo(c,'#d06d14',.06,[.25,.65],[.75,.65]);lineTo(c,'#d06d14',.06,[.25,.82],[.75,.82])}],
+ pan:['Frying pan','#565d70',.95,.85,.9,c=>{oval(c,'#2b3040',.98,.98,.8,.78);oval(c,'#fff',.98,1.05,.55,.5);oval(c,'#FFC83D',.98,1.02,.36,.34);rect(c,'#8a5a3b',2.1,1.3,1.75,.4,.15);oval(c,'#2b3040',3.6,1.5,.08)}],
+ trophy:['Trophy','#F2BE2E',1.5,.52,.85,c=>{c.strokeStyle='#b97a10';c.lineWidth=.1;c.beginPath();c.arc(.55,.45,.25,1.4,5);c.stroke();c.beginPath();c.arc(2.45,.45,.25,-1.9,1.8);c.stroke();rect(c,'#ffe9a8',1.35,1.1,.3,.9);rect(c,'#7a4a22',1.1,2.5,.8,.4);c.fillStyle='#fff3c4';Art.star(c,1.5,1.5,.2);c.fill()}],
+ duck:['Rubber duck','#FFD93D',.5,.42,.5,c=>{oval(c,'#FF9A3D',.5,.6,.15,.075);oval(c,'#ffe98a',.5,.8,.25,.1)}],
+ cactus:['Cactus','#4FB35A',1,1.42,.8,c=>{const r=rng(5);for(let i=0;i<15;i++){const x=.15+r()*1.7,y=.15+r()*2.7;if((x<1&&y<1)||(x>1&&y>2))continue;lineTo(c,'#1f6b2c',.04,[x-.05,y-.05],[x+.05,y+.05]);lineTo(c,'#1f6b2c',.04,[x+.05,y-.05],[x-.05,y+.05])}oval(c,'#FF7FB4',1.5,.17,.17,.12);rect(c,'#E08D3C',.08,2.5,.84,.42)}],
+ gnome:['Garden gnome','#5AA9E6',1.5,.5,.72,c=>{rect(c,'#E8423F',.06,.08,1.02,.84,.2);oval(c,'#fff',.16,.5,.12);oval(c,'#FFDDB8',1.45,.5,.42,.4);rect(c,'#fff',1.82,.14,.42,.72,.2);rect(c,'#7a4a22',2.55,.06,.12,.88,.02);oval(c,'#FFC83D',2.61,.5,.1)}],
+ shampoo:['Shampoo','#9b6be0',.85,.52,.66,c=>{rect(c,'#fff',.2,.62,1.2,.24);rect(c,'#FFC83D',1.62,.22,.32,.56);for(const[x,y,r]of[[.25,.2,.07],[.42,.14,.05],[1.35,.2,.06]])oval(c,'rgba(255,255,255,.8)',x,y,r)}]};
+const blobMemo=new Map();
+function blob(id,sq){const k=id+(sq?1:0);let v=blobMemo.get(k);if(v)return v;const cs=shapeCells(id,sq,0),P=new Path2D(),has=(x,y)=>cs.some(q=>q[0]===x&&q[1]===y),i=.045,r=.27;
+  for(const[x,y]of cs){const l=has(x-1,y),R=has(x+1,y),t=has(x,y-1),b=has(x,y+1),x0=x+(l?0:i),x1=x+1-(R?0:i),y0=y+(t?0:i),y1=y+1-(b?0:i),q=[!l&&!t?r:0,!R&&!t?r:0,!R&&!b?r:0,!l&&!b?r:0];P.moveTo(x0+q[0],y0);P.lineTo(x1-q[1],y0);P.quadraticCurveTo(x1,y0,x1,y0+q[1]);P.lineTo(x1,y1-q[2]);P.quadraticCurveTo(x1,y1,x1-q[2],y1);P.lineTo(x0+q[3],y1);P.quadraticCurveTo(x0,y1,x0,y1-q[3]);P.lineTo(x0,y0+q[0]);P.quadraticCurveTo(x0,y0,x0+q[0],y0);P.closePath()}
+  v={P,cs,w:Math.max(...cs.map(q=>q[0]))+1,h:Math.max(...cs.map(q=>q[1]))+1};blobMemo.set(k,v);return v}
+// Draws an item centred on x,y with cell size s, turned by a
+function drawItem(c,id,sq,a,x,y,s,mood='happy',o={}){const L=LOOK[id],B=blob(id,sq),ca=Math.cos(-a),sa=Math.sin(-a);c.save();c.translate(x,y);c.scale(s,s);
+  if(o.shadow!==0){c.save();c.translate(.03+(o.lift||0)*.12,.09+(o.lift||0)*.35);c.rotate(a);c.translate(-B.w/2,-B.h/2);c.fillStyle=`rgba(20,20,60,${o.lift?.2:.24})`;c.fill(B.P);c.restore()}
+  c.rotate(a);c.translate(-B.w/2,-B.h/2);c.strokeStyle=shade(L[1],-.42);c.lineWidth=.1;c.lineJoin='round';c.stroke(B.P);
+  const R=Math.max(B.w,B.h)*.7,gx=-.7*ca+.7*sa,gy=-.7*sa-.7*ca,g=c.createLinearGradient(B.w/2+gx*R,B.h/2+gy*R,B.w/2-gx*R,B.h/2-gy*R);g.addColorStop(0,shade(L[1],.32));g.addColorStop(.5,L[1]);g.addColorStop(1,shade(L[1],-.18));c.fillStyle=g;c.fill(B.P);
+  c.save();c.clip(B.P);if(!sq)L[5](c);else for(let i=0;i<B.w+B.h;i++)lineTo(c,shade(L[1],i%2?.35:-.18),.06,[i-.6,0],[i-1.4,B.h]);c.lineWidth=.1;c.strokeStyle='rgba(255,255,255,.28)';c.translate(.03,.03);c.stroke(B.P);c.restore();
+  let fx=L[2],fy=L[3];if(sq){const q=B.cs[Math.floor(B.cs.length/2)];fx=q[0]+.5;fy=q[1]+.5}c.translate(fx,fy);c.rotate(-a);Art.face(c,0,0,L[4]*(sq?.95:1),sq&&mood==='happy'?'squished':mood,{blink:(Clock.ui+id.length*.7)%4<.12});c.restore()}
+const RULE={fragile:['Fragile: not beside heavy things','#5AA9E6'],heavy:['Heavy: not beside fragile things','#4a4f63'],leaky:['Leaky: must touch a suitcase wall','#2F9DB5'],prickly:['Prickly: not beside soft things','#2FA84F'],pair:['A pair: both shoes must touch','#E8574E'],soft:['Soft: not beside the cactus','#C06ad0']};
+function ruleOf(id){const L=Lv.level,I=ITEMS[id];if(I.fragile&&L>=10)return'fragile';if(I.heavy&&L>=10)return'heavy';if(I.leaky&&L>=18)return'leaky';if(I.prickly&&L>=26)return'prickly';if(/^shoe/.test(id)&&L>=35)return'pair';return null}
+function ruleIcon(c,k,x,y,r){oval(c,'#fff',x,y,r*1.12);oval(c,RULE[k][1],x,y,r*.95);const w='#fff';if(k==='fragile'){c.fillStyle=w;c.beginPath();c.moveTo(x-r*.4,y-r*.55);c.lineTo(x+r*.4,y-r*.55);c.quadraticCurveTo(x+r*.35,y+r*.1,x,y+r*.12);c.quadraticCurveTo(x-r*.35,y+r*.1,x-r*.4,y-r*.55);c.fill();lineTo(c,w,r*.15,[x,y+r*.1],[x,y+r*.55]);lineTo(c,w,r*.15,[x-r*.28,y+r*.58],[x+r*.28,y+r*.58])}
+  else if(k==='heavy'){c.fillStyle=w;c.beginPath();c.moveTo(x-r*.35,y-r*.2);c.lineTo(x+r*.35,y-r*.2);c.lineTo(x+r*.55,y+r*.5);c.lineTo(x-r*.55,y+r*.5);c.fill();c.strokeStyle=w;c.lineWidth=r*.15;c.beginPath();c.arc(x,y-r*.35,r*.18,0,TAU);c.stroke()}
+  else if(k==='leaky'){c.fillStyle=w;c.beginPath();c.moveTo(x,y-r*.65);c.quadraticCurveTo(x+r*.65,y+r*.2,x,y+r*.6);c.quadraticCurveTo(x-r*.65,y+r*.2,x,y-r*.65);c.fill()}else if(k==='prickly'){c.fillStyle=w;Art.star(c,x,y,r*.68,.4,8);c.fill()}
+  else{c.strokeStyle=w;c.lineWidth=r*.18;c.beginPath();c.arc(x-r*.22,y,r*.32,0,TAU);c.stroke();c.beginPath();c.arc(x+r*.22,y,r*.32,0,TAU);c.stroke()}}
+const CASE={classic:'#FF6B5E',s2:'#9a5f34',s3:'#5b6b8f',s4:'#3FA66B',s5:'#8f9bb3',s6:'#a86c2f',s7:'#a9d4f5',founder:'#2b2145',x1:'#F2BE2E',x2:'#232a5c',x3:'#b9a6f2'};
+// open = looking down into it. Otherwise it is the closed case from the front
+function drawCase(c,x,y,w,h,id,rim,open,t=Clock.ui){const col=CASE[id]||CASE.classic,r=Math.min(24,w*.09);if(open){Art.box(c,x+w*.36,y-13,w*.28,20,9,shadeHex(col,-.3),{gloss:0})}
+  else{c.strokeStyle=shadeHex(col,-.35);c.lineWidth=w*.045;c.beginPath();c.moveTo(x+w*.38,y+4);c.lineTo(x+w*.38,y-h*.13);c.lineTo(x+w*.62,y-h*.13);c.lineTo(x+w*.62,y+4);c.lineJoin='round';c.stroke()}
+  Art.box(c,x,y,w,h,r,col,{shadow:9,line:2.5});c.save();Art.rr(c,x,y,w,h,r);c.clip();const n=6;
+  if(id==='classic'){c.fillStyle='rgba(255,255,255,.2)';for(let i=1;i<n;i++)c.fillRect(x+i*w/n-2,y,4,h)}else if(id==='s2'){c.fillStyle='#5b3414';c.fillRect(x+w*.17,y,w*.055,h);c.fillRect(x+w*.775,y,w*.055,h);c.setLineDash([6,5]);c.strokeStyle='#f0cf9a';c.lineWidth=2;c.strokeRect(x+5,y+5,w-10,h-10);c.setLineDash([])}
+  else if(id==='s3'||id==='x2'){const q=rng(9);for(let i=0;i<34;i++){c.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.5+i));oval(c,i%5?'#fff':'#FFE15A',x+q()*w,y+q()*h,1+q()*1.8)}c.globalAlpha=1}
+  else if(id==='s4'){for(let i=0;i<7;i++){c.fillStyle='#1f6b3c';c.beginPath();const X=x+(i+.5)*w/7;c.moveTo(X-6,y);for(let k=0;k<=8;k++)c.lineTo(X-6+(k%2)*8,y+k*h/8);for(let k=8;k>=0;k--)c.lineTo(X+5+(k%2)*8,y+k*h/8);c.fill()}}
+  else if(id==='s5'){for(const X of[x+9,x+w-9])for(let i=0;i<7;i++)oval(c,'#5b6780',X,y+(i+.5)*h/7,3);oval(c,t%1<.5?'#FF5D5D':'#7d1f1e',x+w/2,y+7,4)}else if(id==='s6'){c.fillStyle='#F2BE2E';c.fillRect(x,y+h*.16,w,7);c.fillRect(x,y+h*.84,w,7);for(let i=0;i<9;i++)oval(c,'#8a5b0f',x+(i+.5)*w/9,y+h*.16+3.5,2)}
+  else if(id==='s7'){for(let i=0;i<9;i++)oval(c,'rgba(255,255,255,.75)',x+(i*.37%1)*w,y+(i*.61%1)*h,w*.1,w*.055)}else if(id==='founder'){c.strokeStyle='#FFD75A';c.lineWidth=4;Art.rr(c,x+5,y+5,w-10,h-10,r*.7);c.stroke();c.fillStyle='#FFD75A';for(const X of[x+w*.08,x+w*.92])for(const Y of[y+h*.08,y+h*.92]){Art.star(c,X,Y,8);c.fill()}}
+  else if(id==='x3'){c.globalAlpha=.75;c.fillStyle=Art.holo(c,x,y,x+w,y+h,t);c.fillRect(x,y,w,h);c.globalAlpha=1}if(id==='x1')Art.shine(c,x,y,w,h,t,.7);c.restore();
+  if(open){c.fillStyle='#d9b98a';Art.rr(c,x+rim-6,y+rim-6,w-rim*2+12,h-rim*2+12,12);c.fill()}else{Art.box(c,x+w*.16,y+h*.0,w*.1,h*.14,4,'#F2BE2E');Art.box(c,x+w*.74,y+h*.0,w*.1,h*.14,4,'#F2BE2E')}}
+function sticker(c,i,x,y,r){c.save();c.translate(x,y);oval(c,'rgba(20,20,60,.25)',r*.05,r*.1,r*1.03);oval(c,'#fff',0,0,r*1.03);oval(c,DCOL[i],0,0,r*.92);c.beginPath();c.arc(0,0,r*.84,0,TAU);c.clip();c.fillStyle=shade(DCOL[i],.55);c.fillRect(-r,-r,r*2,r*1.2);const k=i%5,w='#fff',g=shade(DCOL[i],-.35);
+  if(k===0){oval(c,'#FFE15A',-r*.35,-r*.35,r*.24);lineTo(c,g,r*.09,[r*.2,r*.5],[r*.3,-r*.15]);for(const a of[-2.6,-1.9,-1.1,-.4])lineTo(c,'#2FA84F',r*.1,[r*.3,-r*.18],[r*.3+Math.cos(a)*r*.38,-r*.18+Math.sin(a)*r*.26])}
+  else if(k===1){c.fillStyle=g;c.beginPath();c.moveTo(-r*.8,r*.4);c.lineTo(-r*.2,-r*.55);c.lineTo(r*.4,r*.4);c.fill();c.beginPath();c.moveTo(0,r*.4);c.lineTo(r*.45,-r*.2);c.lineTo(r*.9,r*.4);c.fill();c.fillStyle=w;c.beginPath();c.moveTo(-r*.37,-r*.28);c.lineTo(-r*.2,-r*.55);c.lineTo(-r*.03,-r*.28);c.lineTo(-r*.2,-r*.18);c.fill()}
+  else if(k===2){for(let j=0;j<5;j++){const H=r*(.5+((j*37)%5)*.13);c.fillStyle=g;c.fillRect(-r*.7+j*r*.28,r*.4-H,r*.24,H);c.fillStyle='#FFE15A';for(let q=0;q<3;q++)c.fillRect(-r*.64+j*r*.28,r*.4-H+r*.09+q*r*.16,r*.1,r*.07)}}
+  else if(k===3){c.fillStyle=g;c.fillRect(-r*.35,-r*.25,r*.7,r*.7);for(let j=0;j<3;j++)c.fillRect(-r*.35+j*r*.26,-r*.42,r*.17,r*.2);c.fillStyle=w;c.beginPath();c.arc(0,r*.25,r*.14,Math.PI,0);c.lineTo(r*.14,r*.45);c.lineTo(-r*.14,r*.45);c.fill()}
+  else{for(const[X,H]of[[-r*.4,r*.6],[r*.05,r*.85],[r*.45,r*.55]]){c.fillStyle='#2c7a4a';c.beginPath();c.moveTo(X,r*.4-H);c.lineTo(X+r*.25,r*.42);c.lineTo(X-r*.25,r*.42);c.fill()}}
+  c.fillStyle=shade(DCOL[i],-.12);c.fillRect(-r,r*.38,r*2,r);c.restore()}
+function bedroomBg(c,w,h){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8EDBFF');g.addColorStop(1,'#EAF9FF');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.55)';for(const[x,y,s]of[[.15,.16,1],[.75,.11,1.3],[.5,.24,.8]]){for(const[a,b,r]of[[-22,0,16],[0,-8,22],[22,0,17],[0,6,20]]){c.beginPath();c.arc(w*x+a*s,h*y+b*s,r*s,0,TAU);c.fill()}}c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<9;i++)c.fillRect(i*w/8-8,0,14,h)}
+let Lv=null,st=null; // st: placed list, free items, locks, history
+const GAME={key:'suitcasejam_save_v1',title:'SUITCASE JAM',winTitle:'All packed!',contText:'Add 30 seconds',tools:['undo','restart','hint'],
+  tutorial:['Drag everything into the suitcase','Tap an item to turn it','Double-tap soft things to squash them'],
+  skins:['Coral Classic','Leather Trunk','Space Case','Watermelon','Robot','Treasure Chest','Cloud','Founder'],skinNoun:'Suitcases.',noHint:'No hint from here. Try undoing a move.',
+  boosters:[{name:'Extra Squash',price:80,desc:'One more squash token for this level.',icon(c,s){drawItem(c,'pillow',true,0,s*.5,s*.42,s*.28,'squished',{shadow:0});lineTo(c,'#E8423F',s*.08,[s*.5,s*.66],[s*.5,s*.94]);lineTo(c,'#E8423F',s*.08,[s*.38,s*.78],[s*.5,s*.66],[s*.62,s*.78])}},
+    {name:'Perfect Fit',price:120,desc:'Puts one item in exactly the right place and locks it.',icon(c,s){Art.box(c,s*.14,s*.14,s*.72,s*.72,s*.14,'#FFF1D6');drawItem(c,'shoeL',false,0,s*.5,s*.5,s*.27,'happy',{shadow:0});Art.text(c,'✓',s*.75,s*.28,s*.4,'#17733C',{line:'#fff'})}},
+    {name:'Bigger Bag',price:150,max:1,desc:'Adds one more row to the suitcase.',icon(c,s){drawCase(c,s*.14,s*.24,s*.72,s*.42,'classic',4,false,0);lineTo(c,'#1F2D4D',s*.07,[s*.5,s*.72],[s*.5,s*.95]);lineTo(c,'#1F2D4D',s*.07,[s*.38,s*.84],[s*.5,s*.95],[s*.62,s*.84])}}],
+  music:{bpm:112,root:65,chords:[0,0,3,4,0,5,3,4,3,4,2,5,3,4,0,0],mel:['4-4-2-4-','7---4---','5-5-3-5-','8---6---','4-4-2-4-','7-9-7-5-','5-4-3-2-','4---1---','5-7-5-3-','4-6-4-1-','4-6-9-6-','7---5---','5-7-8-7-','6-4-3-1-','2-4-2-1-','0-------'],lead:'triangle'},
+  sounds:{flump:(T,N)=>{N(.16,{f:420,q:.7,vol:.5});T(170,.12,{to:90,vol:.25})},knock:(T,N)=>{T(240,.08,{to:150,type:'triangle',vol:.4});N(.04,{f:1500,vol:.25})},squeak:T=>{T(700,.09,{to:1300,type:'square',vol:.07});T(1300,.12,{to:620,at:.09,type:'square',vol:.07})},creak:(T,N)=>{T(95,.18,{to:130,type:'sawtooth',vol:.09});N(.1,{f:500,q:6,vol:.2})},latch:(T,N)=>{N(.04,{f:2600,vol:.6});T(880,.07,{type:'square',vol:.1,at:.02});T(1320,.12,{vol:.12,at:.04})},zip:(T,N)=>N(.4,{f:900,to:3800,q:3,vol:.35}),wheels:(T,N)=>{for(let i=0;i<8;i++)N(.05,{at:i*.07,f:300+i*30,q:2,vol:.35})},plonk:T=>T(150,.2,{to:60,vol:.5})},
+  collection:{name:'World Map',short:'Map',count:20,how:'one sticker for each new destination',label:i=>DEST[i],draw(c,i,w,h,on){if(!on)c.globalAlpha=.22;sticker(c,i,w/2,h/2,Math.min(w,h)*.42)},award(L){const i=(L-1)%20;if(save.data.collection.includes(i))return null;save.data.collection.push(i);return i}},
+  progress(){if(!Lv)return'';const n=`Packed ${st.placed.length}/${Lv.items.length}`;return st.time!=null?`${n} · ${Lay.w<360?'':'Taxi '}${Math.max(0,Math.ceil(st.time))}s`:Lay.w<360?n:`${n} · ${DEST[(Lv.level-1)%20]}`},
+  load(L){Lv=structuredClone(makeLevel(L));st={placed:[],bed:{},locked:[],hist:[],moves:0,v:{},drag:null,tap:null,phase:'pack',ring:0,t:0,time:L%10===0?60+8*Lv.items.length:null,hold:null,shakeId:null,happy:{}};for(const id of Lv.items)st.bed[id]={rot:Lv.startRot[id],sq:false};this.S=st},
+  newThings(){const o=[],h=i=>Lv.items.includes(i),L=Lv.level;if(L%10===0)o.push(['taxi','Taxi’s here! Pack before time runs out']);if(L===10)o.push(['fragile','Keep fragile things away from heavy ones']);else if(L>10&&Lv.items.some(i=>ITEMS[i].fragile))o.push(['fragile','Keep fragile things away from heavy ones']);if(L>=18&&h('shampoo'))o.push(['leaky','Leaky shampoo must touch a wall']);if(L>=26&&h('cactus'))o.push(['prickly','Keep the cactus away from soft things']);if(L>=35&&h('shoeL'))o.push(['pair','The two shoes must touch']);return o},
+  layout(r){this.r=r;if(!Lv)return;const top=r.y+20,ch=(r.h-20)*.645;this.rim=16;this.cell=Math.min((r.w-32-this.rim*2)/Lv.W,(ch-this.rim*2)/Lv.H,72);const w=this.cell*Lv.W,h=this.cell*Lv.H;this.gx=r.x+(r.w-w)/2;this.gy=top+this.rim+(ch-this.rim*2-h)/2;this.bedY=top+ch+30;this.bedH=r.y+r.h-this.bedY-2;View.s=this.cell;View.x=this.gx;View.y=this.gy;this.bedLay()},
+  // Unpacked things shrink until they all fit on the bed
+  bedLay(){const ids=Lv.items.filter(i=>!st.placed.some(p=>p.id===i)),W=this.r.w-36,H=this.bedH-14;let k=this.cell*.78,pos=null;const dims=ids.map(i=>{const b=st.bed[i],cs=shapeCells(i,b.sq,b.rot);return[i,Math.max(...cs.map(q=>q[0]))+1,Math.max(...cs.map(q=>q[1]))+1]});
+    for(;k>7;k*=.95){let x=0,y=0,rh=0;const rows=[[]];pos={};let ok=true;for(const[i,a,b]of dims){const w=Math.max(a*k,34)+9,h=b*k+8;if(x+w>W){x=0;y+=rh;rh=0;rows.push([])}if(w>W){ok=false;break}pos[i]={x:x+w/2,y,h,row:rows.length-1};rows[rows.length-1].push(i);x+=w;rh=Math.max(rh,h);rows[rows.length-1].w=x;rows[rows.length-1].h=rh}if(!ok||y+rh>H)continue;const tot=y+rh;for(const i in pos){const p=pos[i],R=rows[p.row];p.x+=this.r.x+18+(W-R.w)/2;p.y=this.bedY+7+(H-tot)/2+p.y+R.h/2}break}this.bk=k;this.bpos=pos||{}},
+  snap(){st.hist.push(JSON.stringify({p:st.placed,b:st.bed,m:st.moves}));if(st.hist.length>200)st.hist.shift()},
+  undo(){if(st.phase!=='pack'||st.drag||!st.hist.length)return false;const h=JSON.parse(st.hist.pop());const locked=st.locked;st.placed=h.p;st.bed=h.b;st.moves=h.m;for(const id of locked){const q=Lv.solution.find(p=>p.id===id);if(!st.placed.some(p=>p.id===id&&p.x===q.x&&p.y===q.y)){st.placed=st.placed.filter(p=>p.id!==id);const m=new Set(cellsOf(q).map(String));for(const p of st.placed.filter(p=>cellsOf(p).some(c=>m.has(c+''))))st.bed[p.id]={rot:p.rot,sq:p.sq};st.placed=st.placed.filter(p=>!cellsOf(p).some(c=>m.has(c+'')));st.placed.push({...q})}}while(this.tokens()<0){const p=st.placed.find(p=>p.sq&&!locked.includes(p.id));if(!p)break;st.placed=st.placed.filter(q=>q!==p);st.bed[p.id]={rot:p.rot,sq:false}}this.bedLay();return true},
+  tokens(){return Lv.tokens-st.placed.filter(p=>p.sq).length-Lv.items.filter(i=>!st.placed.some(p=>p.id===i)&&st.bed[i].sq).length},
+  get(id){return st.placed.find(p=>p.id===id)},
+  stateOf(id){return this.get(id)||st.bed[id]},
+  hit(x,y){const g=[(x-this.gx)/this.cell,(y-this.gy)/this.cell];if(g[0]>=0&&g[1]>=0&&g[0]<Lv.W&&g[1]<Lv.H)return ownerGrid(st.placed).get(Math.floor(g[0])+','+Math.floor(g[1]))||null;let b=null,bd=1e9;for(const i in this.bpos){if(this.get(i))continue;const p=this.bpos[i],q=st.bed[i],cs=shapeCells(i,q.sq,q.rot),w=(Math.max(...cs.map(a=>a[0]))+1)*this.bk,h=(Math.max(...cs.map(a=>a[1]))+1)*this.bk,dx=Math.max(0,Math.abs(x-p.x)-w/2),dy=Math.max(0,Math.abs(y-p.y)-h/2),d=Math.hypot(dx,dy);if(d<22&&d<bd){bd=d;b=i}}return b},
+  down(x,y){if(st.phase==='squeeze'){st.press=true;Snd.play('plonk');return}if(st.phase!=='pack')return;if(isWon(Lv,st.placed)&&!st.tap&&y>this.bedY){st.phase='lid';st.t=0;Snd.play('zip');return}
+    const id=this.hit(x,y);if(!id)return;if(st.locked.includes(id)){st.shake={id,t:.4};toast('This one is locked in place',1200);return}
+    st.drag={id,sx:x,sy:y,x,y,on:false,t:0}},
+  move(x,y){const d=st.drag;if(!d)return;d.x=x;d.y=y;if(!d.on&&Math.hypot(x-d.sx,y-d.sy)>9){d.on=true;Snd.play('pick');buzz(8);if(st.tap){st.tap=null}}if(d.on)this.aim()},
+  aim(){const d=st.drag,s=this.stateOf(d.id),cs=shapeCells(d.id,s.sq,s.rot),w=Math.max(...cs.map(a=>a[0]))+1,h=Math.max(...cs.map(a=>a[1]))+1,fx=(d.x-this.gx)/this.cell-w/2,fy=(d.y-60-this.gy)/this.cell-h/2;d.t0=null;d.bad=null;let bd=9;for(let a=Math.floor(fx)-1;a<=Math.ceil(fx)+1;a++)for(let b=Math.floor(fy)-1;b<=Math.ceil(fy)+1;b++){const q=Math.hypot(a-fx,b-fy);if(q>=bd||q>.6*1.25)continue;const p={id:d.id,x:a,y:b,rot:s.rot,sq:s.sq};if(canPlace(Lv,st.placed,p)){bd=q;d.t0=p}}
+    if(!d.t0){const a=Math.round(fx),b=Math.round(fy);if(a>-w&&b>-h&&a<Lv.W&&b<Lv.H)d.bad=cs.map(([p,q])=>[p+a,q+b])}},
+  up(x,y){if(st.phase==='squeeze'){st.press=false;return}const d=st.drag;st.drag=null;if(!d)return;if(!d.on){if(d.held)return;this.tapItem(d.id);return}st.drag=d;d.x=x;d.y=y;this.aim();st.drag=null;const cur=this.get(d.id);
+    if(d.t0){if(cur&&cur.x===d.t0.x&&cur.y===d.t0.y)return;this.snap();st.placed=st.placed.filter(p=>p.id!==d.id);st.placed.push(d.t0);st.moves++;st.happy[d.id]=1.2;Snd.play(ITEMS[d.id].soft?'flump':'knock');buzz(14);this.after()}
+    else if(cur&&y-60>this.gy+this.cell*Lv.H+4){this.snap();st.placed=st.placed.filter(p=>p.id!==d.id);st.bed[d.id]={rot:cur.rot,sq:cur.sq};Snd.play('flump');this.after()}else Snd.play('bad')},
+  cancel(){if(st){st.drag=null;st.press=false}},
+  tapItem(id){if(!ITEMS[id].q){this.rotate(id);return}if(st.tap&&st.tap.id===id){st.tap=null;this.squash(id)}else{if(st.tap)this.rotate(st.tap.id);st.tap={id,t:.22}}},
+  tryTurn(p){for(const[a,b]of[[0,0],[-1,0],[0,-1],[-1,-1]]){const q={...p,x:p.x+a,y:p.y+b};if(canPlace(Lv,st.placed,q))return q}return null},
+  put(q){st.placed=st.placed.map(p=>p.id===q.id?q:p)},
+  rotate(id){const p=this.get(id);if(p){const q=this.tryTurn({...p,rot:(p.rot+1)%4});if(!q){st.shake={id,t:.4};Snd.play('bad');return}this.snap();this.put(q)}else{this.snap();const b=st.bed[id];st.bed[id]={...b,rot:(b.rot+1)%4}}Snd.play('pick');this.after()},
+  squash(id){const s=this.stateOf(id),p=this.get(id);if(!s.sq&&this.tokens()<1){toast(Lv.tokens?'No squashes left':'No squashing on this level',1300);Snd.play('bad');st.shake={id,t:.4};return}if(p){const q=this.tryTurn({...p,sq:!p.sq});if(!q){st.shake={id,t:.4};toast(p.sq?'No room to puff back up':'No room to squash there',1300);Snd.play('bad');return}this.snap();this.put(q)}else{this.snap();st.bed[id]={...st.bed[id],sq:!s.sq}}Snd.play('squeak');buzz(20);this.after()},
+  after(){this.bedLay();Screens.hud()},
+  step(dt){if(!st)return;st.t+=dt;for(const k in st.happy)if((st.happy[k]-=dt)<=0)delete st.happy[k];if(st.shake&&(st.shake.t-=dt)<=0)st.shake=null;if(st.tap&&(st.tap.t-=dt)<=0){const id=st.tap.id;st.tap=null;this.rotate(id)}
+    const d=st.drag;if(d&&!d.on){d.t+=dt;if(d.t>.45&&!d.held){d.held=true;const k=ruleOf(d.id);toast(`<b>${LOOK[d.id][0]}</b><br>${k?RULE[k][0]:ITEMS[d.id].soft?'Soft: double-tap to squash':'Tap to turn'}`,2200)}}
+    if(st.time!=null&&st.phase==='pack'&&State.now==='PLAYING'&&!Run.done){const a=Math.ceil(st.time);st.time-=dt;if(Math.ceil(st.time)!==a)Screens.hud();if(st.time<=0){st.time=0;st.drag=null;Run.fail({title:'Taxi’s gone!',reason:'Time ran out before the lid was shut.'})}}
+    for(const id of Lv.items){const p=this.get(id),b=p||st.bed[id];let tx,ty,ts;if(d&&d.on&&d.id===id){tx=d.x;ty=d.y-60;ts=this.cell}else if(p){const cs=shapeCells(id,p.sq,p.rot);tx=this.gx+(p.x+(Math.max(...cs.map(a=>a[0]))+1)/2)*this.cell;ty=this.gy+(p.y+(Math.max(...cs.map(a=>a[1]))+1)/2)*this.cell;ts=this.cell}else{const q=this.bpos[id]||{x:0,y:0};tx=q.x;ty=q.y;ts=this.bk}
+      let v=st.v[id];if(!v)v=st.v[id]={x:tx,y:ty+60,s:ts*.5,a:b.rot*Math.PI/2,vs:0};const k=1-Math.pow(.0000001,dt);v.x+=(tx-v.x)*k;v.y+=(ty-v.y)*k;v.s+=(ts-v.s)*k;let da=b.rot*Math.PI/2-v.a;da=((da+Math.PI)%TAU+TAU)%TAU-Math.PI;v.a+=da*k}
+    if(st.phase==='lid'&&st.t>.55){st.phase='squeeze';st.t=0;st.ring=0;st.snap=0}
+    if(st.phase==='squeeze'){const was=st.ring;if(st.press){st.ring=Math.min(1,st.ring+dt/1.2);if(Math.floor(st.ring*6)>Math.floor(was*6))Snd.play('creak')}else st.ring=Math.max(0,st.ring-dt*.18);if(st.ring>=1){st.phase='latch';st.t=0;st.snap=0}}
+    if(st.phase==='latch'){if(st.snap<1&&st.t>.1){st.snap=1;Snd.play('latch');buzz(25);Fx.kick(4)}if(st.snap<2&&st.t>.4){st.snap=2;Snd.play('latch');buzz(25);Fx.kick(5);st.phase='done';st.t=0;const n=Lv.items.length,s=1+(Object.values(Run.used).every(u=>!u)?1:0)+(st.moves<=2*n?1:0);Run.win({stars:s,time:2.1,detail:`${DEST[(Lv.level-1)%20]} · ${st.moves} placements`})}}
+    if(st.phase==='done'&&!st.rolled&&st.t>1.05){st.rolled=true;Snd.play('wheels')}},
+  draw(c){if(!st)return;const sk=Run.skin(),{cell:s,gx,gy,rim}=this,W=s*Lv.W,H=s*Lv.H;if(['squeeze','latch','done'].includes(st.phase))return this.drawSqueeze(c,sk);
+    // lid, lying open behind
+    drawCase(c,gx-rim,gy-rim,W+rim*2,H+rim*2,sk,rim,true);c.fillStyle='#FFF1D6';Art.rr(c,gx-2,gy-2,W+4,H+4,8);c.fill();
+    for(let y=0;y<Lv.H;y++)for(let x=0;x<Lv.W;x++){const b=Lv.blocked.includes(x+','+y);c.fillStyle=b?'#b9a27c':(x+y)%2?'#f6e2bd':'#fbeccd';Art.rr(c,gx+x*s+1.5,gy+y*s+1.5,s-3,s-3,6);c.fill();if(b){oval(c,'#5a4a34',gx+(x+.5)*s,gy+(y+.5)*s,s*.3);oval(c,'#8b7a62',gx+(x+.5)*s,gy+(y+.5)*s,s*.13)}}
+    const d=st.drag;if(d&&d.on){const cs=d.t0?cellsOf(d.t0):d.bad;if(cs)for(const[x,y]of cs)if(x>=0&&y>=0&&x<Lv.W&&y<Lv.H){c.fillStyle=d.t0?'rgba(46,175,98,.55)':'rgba(229,72,77,.5)';Art.rr(c,gx+x*s+2,gy+y*s+2,s-4,s-4,6);c.fill();Art.text(c,d.t0?'✓':'×',gx+(x+.5)*s,gy+(y+.5)*s,s*.4,'#fff')}}
+    if(Run.hintT>0&&this.hintP){c.strokeStyle='#1F63C7';c.lineWidth=4;c.setLineDash([8,6]);for(const[x,y]of cellsOf(this.hintP)){Art.rr(c,gx+x*s+4,gy+y*s+4,s-8,s-8,6);c.stroke()}c.setLineDash([])}
+    // squash tokens and bed
+    if(Lv.tokens){const n=this.tokens(),y=this.bedY-14;Art.text(c,'Squashes',this.r.w/2-Lv.tokens*13-6,y,15,'#1F2D4D',{align:'right'});for(let i=0;i<Lv.tokens;i++){oval(c,i<n?'#17733C':'rgba(31,45,77,.25)',this.r.w/2+8+i*26-Lv.tokens*13+12,y,11);lineTo(c,'#fff',3,[this.r.w/2+20+i*26-Lv.tokens*13-5,y-3],[this.r.w/2+20+i*26-Lv.tokens*13,y+3],[this.r.w/2+20+i*26-Lv.tokens*13+5,y-3])}}
+    drawCached(c,'bed',this.r.x,this.bedY-3,this.r.w,this.bedH+6,(q,w,h)=>{Art.box(q,8,3,w-16,h-8,20,'#fff',{gloss:0,line:1});q.save();Art.rr(q,8,3,w-16,h-8,20);q.clip();for(let i=0;i<w/26;i++){q.fillStyle=i%2?'#cfeaff':'#e6f5ff';q.fillRect(i*26,0,26,h)}q.fillStyle='rgba(31,45,77,.1)';q.fillRect(0,0,w,7);q.restore()});
+    const mood=id=>{if(d&&d.on&&d.id===id)return'worried';if(broke.has(id))return'worried';if(st.happy[id])return'excited';return'happy'},br=brokenRules(Lv,st.placed).filter(q=>!q[2]||this.get(q[2])),broke=new Set(br.flat());const list=Lv.items.slice().sort((a,b)=>(d&&d.id===a?1:0)-(d&&d.id===b?1:0));
+    const line=()=>{for(const[k,a,b]of br){const p=st.v[a],q=b&&st.v[b];c.strokeStyle=`rgba(229,30,40,${.65+.35*Math.sin(Clock.ui*8)})`;c.lineWidth=6;c.beginPath();if(q){c.moveTo(p.x,p.y);c.lineTo(q.x,q.y)}else c.arc(p.x,p.y,s*.75,0,TAU);c.stroke();ruleIcon(c,k,q?(p.x+q.x)/2:p.x,q?(p.y+q.y)/2:p.y-s*.6,13)}};
+    list.forEach(id=>{const v=st.v[id];if(!v)return;const b=this.stateOf(id),on=d&&d.on&&d.id===id,sh=st.shake&&st.shake.id===id?Math.sin(st.shake.t*55)*5*st.shake.t/.4:0,k=st.happy[id]?1+.07*Math.sin((1.2-st.happy[id])*18)*st.happy[id]:1;if(on)line();drawItem(c,id,b.sq,v.a,v.x+sh,v.y,v.s*k,mood(id),{lift:on?1:0});const rk=ruleOf(id);if(rk&&v.s>14){const cs=shapeCells(id,b.sq,b.rot),w=Math.max(...cs.map(a=>a[0]))+1,h=Math.max(...cs.map(a=>a[1]))+1,q=cs[cs.length-1];ruleIcon(c,rk,v.x+(q[0]+.8-w/2)*v.s,v.y+(q[1]+.78-h/2)*v.s,Math.max(8,v.s*.17))}
+      if(st.locked.includes(id)){Art.box(c,v.x-9,v.y+v.s*.12,18,14,4,'#F2BE2E',{shadow:1,gloss:0});c.strokeStyle='#5a6478';c.lineWidth=3;c.beginPath();c.arc(v.x,v.y+v.s*.12,6,Math.PI,0);c.stroke()}});
+    if(!(d&&d.on))line();
+    if(isWon(Lv,st.placed)&&st.phase==='pack'){const p=1+.03*Math.sin(Clock.ui*6),w=Math.min(300,this.r.w-60)*p,h=66*p,y=this.bedY+this.bedH/2;Art.box(c,this.r.w/2-w/2,y-h/2,w,h,24,'#FFC72C',{shadow:7});Art.text(c,'Close the lid!',this.r.w/2,y+1,25,'#1F2D4D')}
+    if(st.phase==='lid'){const k=Ease.in(Math.min(1,st.t/.55));c.save();c.translate(0,gy-rim);c.scale(1,k);drawCase(c,gx-rim,0,W+rim*2,H+rim*2,sk,rim,false);c.restore()}},
+  drawSqueeze(c,sk){const r=this.r,w=Math.min(r.w*.74,r.h*.62),h=w*.66,x0=r.w/2,done=st.phase==='done',t=st.t,k=done?1:st.ring,roll=done&&t>1.05?Ease.in(Math.min(1,(t-1.05)/.9)):0,base=r.y+r.h*.74,j=st.press?Math.sin(Clock.ui*50)*2.5*k:0,bul=(1-k)*.16*(1+.06*Math.sin(Clock.ui*7));
+    oval(c,'rgba(20,30,70,.2)',x0+roll*r.w,base+8,w*.55,14);c.save();c.translate(x0+roll*r.w*1.1+j,base-(roll?Math.abs(Math.sin(t*16))*4:0));if(roll)c.rotate(.05);
+    // clothes poking out
+    if(!done)for(let i=0;i<5;i++){const q=Math.max(0,Math.sin(Clock.ui*3+i*1.7))*(1-k);c.save();c.translate((i-2)*w*.19,-h*.52);oval(c,['#FF9A3D','#3EC6FF','#7ED957','#F06CA8','#FFE15A'][i],0,-q*6,w*.07,h*(.1+.1*q));c.restore()}
+    c.save();c.scale(1+bul*.35,1);drawCase(c,-w/2,-h*.5,w,h*.5,sk,8,false);c.restore();c.save();c.translate(0,-h*.5);c.scale(1+bul*.4,1+bul*2.4);c.rotate((1-k)*.05*Math.sin(Clock.ui*5));drawCase(c,-w/2,-h*.36,w,h*.37,sk,8,false);c.restore();
+    for(let i=0;i<2;i++){const X=(i?1:-1)*w*.28,on=st.snap>i||done;Art.box(c,X-13,on?-h*.6:-h*.5,26,on?h*.2:h*.12,5,on?'#FFD75A':'#b9c3d6')}oval(c,'#2b3040',-w*.36,2,9);oval(c,'#2b3040',w*.36,2,9);
+    if(done&&t>.35){const q=Math.min(1,(t-.35)/.22),e=Ease.back(q);c.save();c.translate(0,-h*.24);c.rotate(-.18);sticker(c,(Lv.level-1)%20,0,0,h*.23*(2.2-1.2*e));c.restore();if(!st.slap&&q>=1){st.slap=1;Snd.play('knock')}}
+    // the helper who sits on the lid
+    if(!done||t<.5){const up=done?Ease.out(t/.5)*r.h*.7:0,sit=st.press||st.phase==='latch',y=-h*(.86+bul*.9)-(sit?0:46+8*Math.sin(Clock.ui*4))-up,sq=sit?.9:1.04;c.save();c.translate(0,y);c.scale(1/sq,sq);lineTo(c,'#3E7CC4',20,[-22,14],[-46,42]);lineTo(c,'#3E7CC4',20,[22,14],[46,42]);oval(c,'#7a4a22',-50,48,15,10);oval(c,'#7a4a22',50,48,15,10);Art.box(c,-40,-44,80,64,28,'#FF9A3D');lineTo(c,'#FFDDB8',13,[-36,-24],[-58,sit?-2:-44]);lineTo(c,'#FFDDB8',13,[36,-24],[58,sit?-2:-44]);Art.ball(c,0,-70,34,'#FFDDB8');c.fillStyle='#5b3414';c.beginPath();c.arc(0,-78,34,Math.PI*1.02,-.06);c.quadraticCurveTo(0,-92,-33,-76);c.fill();Art.face(c,0,-64,48,sit?(k>.6?'squished':'worried'):'excited');c.restore()}
+    c.restore();
+    if(!done){const y=r.y+r.h*.86;c.lineWidth=13;c.strokeStyle='rgba(31,45,77,.18)';c.beginPath();c.arc(x0,y,28,0,TAU);c.stroke();c.strokeStyle='#17733C';c.lineCap='round';c.beginPath();c.arc(x0,y,28,-Math.PI/2,-Math.PI/2+TAU*Math.max(.001,k));c.stroke();Art.text(c,k>=1?'SNAP!':st.press?'Keep going!':'Press and hold to sit!',x0,r.y+26,24,'#1F2D4D')}},
+  useBooster(i){if(st.phase!=='pack')return'Not right now';if(i===0){extraSquash(Lv);return true}if(i===1){const n=perfectFit(Lv,st.placed,st.locked);if(!n)return'Everything is already in place';for(const p of st.placed)if(!n.some(q=>q.id===p.id))st.bed[p.id]={rot:p.rot,sq:false};st.placed=n;const id=st.locked[st.locked.length-1];st.happy[id]=1.2;let g=0;while(this.tokens()<0&&g++<20){const q=Lv.items.find(k=>!this.get(k)&&st.bed[k].sq);if(!q)break;st.bed[q].sq=false}st.hist=[];this.bedLay();return true}if(!biggerBag(Lv))return'The bag is already bigger';bgCache.clear();this.layout(this.r);return true},
+  cont(){st.time=30},
+  // Next step of the proven solution, also used by hints and the ghost hand
+  plan(){const sol=Lv.solution,same=p=>{const q=this.get(p.id);return q&&q.x===p.x&&q.y===p.y&&q.rot===p.rot&&!!q.sq===!!p.sq};const todo=sol.filter(p=>!same(p));if(!todo.length)return null;const free=todo.find(p=>canPlace(Lv,st.placed,p));if(free)return{p:free};const g=ownerGrid(st.placed,todo[0].id);for(const p of todo)for(const q of cellsOf(p)){const o=g.get(q+'');if(o&&!st.locked.includes(o))return{out:o}}return null},
+  hint(){const p=this.plan();if(!p||st.phase!=='pack')return false;this.hintP=p.p||null;return true},
+  guide(){if(st.phase==='squeeze'){return{type:'hold',x:this.r.w/2,y:this.r.y+this.r.h*.5}}if(st.phase!=='pack'||st.tap)return null;if(isWon(Lv,st.placed))return{type:'tap',x:this.r.w/2,y:this.bedY+this.bedH/2};const n=this.plan();if(!n)return null;const at=id=>{const p=this.get(id),b=p||st.bed[id],cs=shapeCells(id,b.sq,b.rot),q=cs.reduce((a,z)=>Math.hypot(z[0]-1,z[1]-1)<Math.hypot(a[0]-1,a[1]-1)?z:a);if(p)return[this.gx+(p.x+q[0]+.5)*this.cell,this.gy+(p.y+q[1]+.5)*this.cell];const w=Math.max(...cs.map(a=>a[0]))+1,h=Math.max(...cs.map(a=>a[1]))+1,o=this.bpos[id];return[o.x+(q[0]+.5-w/2)*this.bk,o.y+(q[1]+.5-h/2)*this.bk]};
+    if(n.out){const[x,y]=at(n.out);return{type:'drag',x,y,x2:this.r.w/2,y2:this.r.y+this.r.h-4}}const p=n.p,b=this.stateOf(p.id),[x,y]=at(p.id);if(!!b.sq!==!!p.sq&&(b.sq||this.tokens()>0))return{type:'dbl',x,y};if(b.rot!==p.rot)return{type:'tap',x,y,wait:22};const cs=shapeCells(p.id,p.sq,p.rot),w=Math.max(...cs.map(a=>a[0]))+1,h=Math.max(...cs.map(a=>a[1]))+1;return{type:'drag',x,y,x2:this.gx+(p.x+w/2)*this.cell,y2:this.gy+(p.y+h/2)*this.cell+60}},
+  bg(c,w,h){drawCached(c,'bg',0,0,w,h,bedroomBg)},
+  scene(c,r,t){const w=Math.min(r.w*.7,r.h*1.15),h=w*.4,x=r.w/2,y=r.y+r.h*.93;c.save();c.translate(x,y);oval(c,'rgba(20,30,70,.18)',0,4,w*.56,12);const col=CASE[save.data.skin]||CASE.classic;Art.box(c,-w/2,-h*1.95,w,h*1.2,22,col,{line:2.5});Art.box(c,-w/2+10,-h*1.95+10,w-20,h*1.2,14,'#FFF1D6',{shadow:0,gloss:0});
+    ['teddy','duck','cactus','tshirt','camera'].forEach((id,i)=>{const q=Math.abs(Math.sin(t*2.1+i*1.1));drawItem(c,id,false,Math.sin(t*1.5+i)*.12,[-.34,-.13,.05,.24,.4][i]*w,-h*1.12-q*h*.2,w*[.115,.15,.105,.105,.13][i],q>.6?'excited':'happy')});drawCase(c,-w/2,-h,w,h,save.data.skin,8,false);c.restore()},
+  drawSkin(c,id,w,h,t){const W=Math.min(w*.72,h*1.05),H=W*.62;drawCase(c,w/2-W/2,h/2-H*.4,W,H,id,6,false,t)},
+  icon(c,s){const g=c.createLinearGradient(0,0,0,s);g.addColorStop(0,'#8EDBFF');g.addColorStop(1,'#2FA8E0');c.fillStyle=g;c.fillRect(0,0,s,s);drawItem(c,'duck',false,-.2,s*.33,s*.34,s*.26,'excited');drawItem(c,'cactus',false,.15,s*.67,s*.32,s*.13,'happy');drawCase(c,s*.14,s*.44,s*.72,s*.4,'classic',8,false,0);Art.face(c,s*.5,s*.68,s*.3,'squished')}
+};
+
+// ===== SAVE =====
+const memoryStore=(()=>{const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)}}})();
+const storage=(()=>{try{const t='__t';localStorage.setItem(t,'1');localStorage.removeItem(t);return localStorage}catch(e){return memoryStore}})();
+const save=createSave(GAME.key,storage);
+const firstRun=(()=>{try{return!storage.getItem(GAME.key)}catch(e){return true}})();
+if(firstRun)try{save.data.settings.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+for(const k of['seen','fails','mags'])if(!save.data[k]||typeof save.data[k]!=='object')save.data[k]={};
+const dayStr=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dayNumber=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const Count=e=>{const s=save.data.stats;s[e]=(s[e]||0)+1}; // local analytics stub: replace with a real, consented service later
+
+// ===== AUDIO: everything is made with the Web Audio API =====
+const Snd={ac:null,mus:null,sfx:null,next:0,step:0,adMute:false,
+  start(){if(!this.ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{this.ac=new AC()}catch(e){return}const c=this.ac;this.out=c.createDynamicsCompressor();this.out.connect(c.destination);
+      this.mus=c.createGain();this.sfx=c.createGain();this.mus.connect(this.out);this.sfx.connect(this.out);const n=c.sampleRate;this.nb=c.createBuffer(1,n,n);const d=this.nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;this.next=c.currentTime+.1}
+    this.refresh()},
+  refresh(){if(!this.ac)return;const quiet=document.hidden||this.adMute;if(quiet)this.ac.suspend().catch(()=>{});else if(this.ac.state!=='running')this.ac.resume().catch(()=>{});
+    const s=save.data.settings,t=this.ac.currentTime;this.mus.gain.setTargetAtTime(s.music&&!Pop.cur&&!Sheet.open?.16:0,t,.08);this.sfx.gain.setTargetAtTime(s.sfx?.55:0,t,.02)},
+  ready(){return this.ac&&this.ac.state==='running'&&save.data.settings.sfx},
+  tone(f,d=.12,o={}){if(!this.ready())return;const c=this.ac,t=c.currentTime+(o.at||0),v=o.fix?1:1+(Math.random()-.5)*.12,g=c.createGain(),q=c.createOscillator();q.type=o.type||'sine';q.frequency.setValueAtTime(f*v,t);if(o.to)q.frequency.exponentialRampToValueAtTime(Math.max(20,o.to*v),t+d);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.3,t+(o.a||.006));g.gain.exponentialRampToValueAtTime(.0008,t+d);q.connect(g);g.connect(o.bus||this.sfx);q.start(t);q.stop(t+d+.03)},
+  noise(d=.12,o={}){if(!this.ready())return;const c=this.ac,t=c.currentTime+(o.at||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.nb;s.loop=true;f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1200,t);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);f.Q.value=o.q||1;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.3,t+(o.a||.004));g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f);f.connect(g);g.connect(this.sfx);s.start(t,Math.random()*.5);s.stop(t+d+.03)},
+  play(n,a){const T=(f,d,o)=>this.tone(f,d,o),N=(d,o)=>this.noise(d,o);if(GAME.sounds&&GAME.sounds[n])return GAME.sounds[n](T,N,a);
+    if(n==='tap')T(520,.07,{to:760,vol:.2});else if(n==='pick')T(420,.09,{to:640,type:'triangle',vol:.28});else if(n==='good')T(660,.1,{type:'triangle'}),T(990,.12,{at:.05,type:'triangle',vol:.22});
+    else if(n==='bad')T(200,.14,{to:140,type:'square',vol:.12});else if(n==='combo')T(520*Math.pow(1.122,Math.min(a||0,14)),.18,{type:'triangle',fix:1}),T(1040*Math.pow(1.122,Math.min(a||0,14)),.12,{vol:.12,fix:1});
+    else if(n==='coin')T(1180,.07,{type:'square',vol:.07}),T(1570,.16,{at:.05,type:'square',vol:.07});else if(n==='star')T([784,988,1318][a||0],.32,{type:'triangle',fix:1,vol:.32}),T([1568,1976,2636][a||0],.3,{vol:.12,fix:1});
+    else if(n==='win')[523,659,784,1047,1319].forEach((f,i)=>T(f,.34,{at:i*.09,type:'triangle',fix:1,vol:.28}));else if(n==='fail')[392,349,294].forEach((f,i)=>T(f,.26,{at:i*.13,type:'triangle',fix:1,vol:.22}));else if(n==='pop')T(300,.12,{to:720,vol:.22})},
+  // 16-bar tune from GAME.music: {bpm, root (midi), chords[16], mel[16]} where mel uses scale steps 0-9 and '-'
+  tick(){const m=GAME.music;if(!this.ac||this.ac.state!=='running'||!save.data.settings.music)return;const c=this.ac,e=30/m.bpm;if(this.next<c.currentTime-.3)this.next=c.currentTime+.05;const sc=m.minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],hz=(s,o)=>440*Math.pow(2,(m.root+o*12+Math.floor(s/7)*12+sc[((s%7)+7)%7]-69)/12);
+    while(this.next<c.currentTime+.25){const bar=Math.floor(this.step/8)%16,b=this.step%8,ch=m.chords[bar],k=m.mel[bar][b],at=this.next-c.currentTime,n=(f,d,v,type)=>{const g=c.createGain(),q=c.createOscillator();q.type=type;q.frequency.value=f;const t=this.next;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);q.connect(g);g.connect(this.mus);q.start(t);q.stop(t+d+.05)};
+      if(k!=='-')n(hz(+k,1),e*1.9,.5,m.lead||'triangle');if(b===0||b===5)n(hz(ch,-1),e*2.6,.6,'sine');if(b%2)n(hz(ch+[0,2,4,2][b>>1],0),e*.9,.2,m.pad||'triangle');this.next+=e;this.step++}}
+};
+const buzz=ms=>{try{if(save.data.settings.vibrate&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
+
+// ===== UI: small helpers =====
+const $=id=>document.getElementById(id);
+const IC={gear:'<circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/>',shop:'<path d="M4 9h16l-1.300 11H5.300z"/><path d="M8.500 11V7a3.500 3.500 0 0 1 7 0v4"/>',map:'<path d="M5 19c6 0 2-7 8-7s2-7 7-7"/><circle cx="5" cy="19" r="2"/><circle cx="20" cy="5" r="2"/>',home:'<path d="M3.500 11.500 12 4l8.500 7.500"/><path d="M6 10v10h12V10"/>',brush:'<path d="M20 4 10 14"/><path d="M9 13c-3 0-4 2-4 4s-1 2-2 2c1 2 8 3 8-2 0-2-1-4-2-4z"/>',gift:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/><path d="M12 7C9 7 7 5.500 8 4s4 0 4 3c0-3 3-4.500 4-3s-1 3-4 3"/>',pause:'<path d="M8.500 5v14M15.500 5v14" stroke-width="4"/>',undo:'<path d="M9 6 4 11l5 5"/><path d="M4 11h9a6 6 0 0 1 0 10h-2"/>',restart:'<path d="M19 12a7 7 0 1 1-2-5"/><path d="M18 3v5h-5"/>',hint:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 11c.500.500.500 1 .500 1.500h6c0-.500 0-1 .500-1.500A6 6 0 0 0 12 3z"/>',x:'<path d="M6 6l12 12M18 6 6 18" stroke-width="3"/>',back:'<path d="M14 5l-7 7 7 7" stroke-width="3"/>',play:'<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>',shelf:'<path d="M4 4v16M20 4v16M4 11h16M4 19h16"/><circle cx="9" cy="8" r="2"/><path d="M13 16h4v3h-4z"/>',lock:'<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>'};
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const HEART='<svg viewBox="0 0 24 24"><path fill="#E5484D" stroke="#7d1820" stroke-width="1.500" d="M12 21C3 14 2 9 4 6s6-3 8 1c2-4 6-4 8-1s1 8-8 15z"/></svg>';
+// Buttons made with bind() work once by default, so nothing can be paid or charged twice by a double tap
+const Fn=new Map();let fnId=0;
+const bind=(fn,many)=>{const id='f'+(++fnId);Fn.set(id,{fn,many});return`data-f="${id}"`};
+const btn=(label,fn,cls='',many)=>`<button class="btn ${cls}" ${bind(fn,many)}>${label}</button>`;
+const coinTag=n=>`<i class="coin s" style="font-style:normal"></i>${n.toLocaleString('en')}`;
+let toastN=0;const toast=(s,ms=1900)=>{const n=++toastN;$('toast').innerHTML=`<div role="status">${s}</div>`;setTimeout(()=>{if(n===toastN)$('toast').innerHTML=''},ms)};
+function paintArts(root){for(const cv of root.querySelectorAll('canvas[data-art]')){const w=cv.clientWidth||+cv.dataset.w||72,h=cv.clientHeight||+cv.dataset.h||72,d=Math.min(2,window.devicePixelRatio||1);if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.save();drawArt(c,cv.dataset.art,w,h);c.restore()}}
+const artCv=(a,w,h)=>`<canvas data-art="${a}" data-w="${w||72}" data-h="${h||72}" aria-hidden="true"></canvas>`;
+function drawArt(c,a,w,h){const[k,v]=a.split(':'),s=Math.min(w,h),x=w/2,y=h/2,t=Clock.ui;
+  if(k==='skin')return GAME.drawSkin(c,v,w,h,t);if(k==='boost')return GAME.boosters[+v].icon(c,s,t);if(k==='coll')return GAME.collection.draw(c,+v,w,h,hasColl(+v),t);if(k==='logo')return GAME.icon(c,s,t);
+  const coins=(n,sp)=>{for(let i=0;i<n;i++){const row=Math.floor((Math.sqrt(8*i+1)-1)/2),q=i-row*(row+1)/2;Art.coin(c,x+(q-row/2)*s*sp,y-s*.24+row*s*sp*.62,s*.17)}};
+  if(k==='coins_small'||k==='coins')coins(3,.3);else if(k==='coins_medium')coins(6,.27);else if(k==='coins_large')coins(10,.22);
+  else if(k==='coins_huge'){Art.box(c,x-s*.36,y-s*.02,s*.72,s*.4,s*.08,'#9a5a2b');Art.box(c,x-s*.06,y+s*.06,s*.12,s*.14,3,'#FFC83D');for(let i=0;i<7;i++)Art.coin(c,x+(i-3)*s*.105,y-s*(.08+(i%2)*.09),s*.13)}
+  else if(k==='remove_ads'||k==='noads'){Art.box(c,x-s*.34,y-s*.26,s*.68,s*.5,s*.09,'#5AA9E6');Art.text(c,'AD',x,y,s*.26,'#fff');c.strokeStyle='#E5484D';c.lineWidth=s*.09;c.beginPath();c.arc(x,y,s*.41,0,TAU);c.moveTo(x-s*.29,y-s*.29);c.lineTo(x+s*.29,y+s*.29);c.stroke()}
+  else if(k==='double_coins'){Art.coin(c,x-s*.12,y+s*.08,s*.3);Art.coin(c,x+s*.16,y-s*.06,s*.3);Art.text(c,'x2',x+s*.2,y+s*.26,s*.3,'#fff',{line:'#17733C'})}
+  else if(k==='booster_bundle'||k==='booster_crate'){if(k==='booster_crate')Art.box(c,x-s*.4,y+s*.02,s*.8,s*.36,s*.06,'#b9793f');for(let i=0;i<3;i++){c.save();c.translate(x-s*.42+i*s*.27,y-s*.32+(i%2)*s*.06);GAME.boosters[i].icon(c,s*.36,t);c.restore()}Art.text(c,k==='booster_crate'?'x25':'x10',x,y+s*.22,s*.26,'#fff',{line:'#2a2438'})}
+  else if(k==='skin_pack'){['x1','x2','x3'].forEach((id,i)=>{c.save();c.translate(x-s*.5+i*s*.28,y-s*.24+(i%2)*s*.1);GAME.drawSkin(c,id,s*.45,s*.45,t);c.restore()})}
+  else if(k==='starter_pack'){Art.box(c,x-s*.3,y-s*.04,s*.6,s*.42,s*.06,'#E5484D');Art.box(c,x-s*.06,y-s*.04,s*.12,s*.42,1,'#FFE08A',{shadow:0});c.save();c.translate(x-s*.24,y-s*.46);GAME.drawSkin(c,'founder',s*.48,s*.48,t);c.restore();Art.coin(c,x-s*.36,y+s*.32,s*.13);Art.coin(c,x+s*.36,y+s*.32,s*.13)}
+  else if(k==='unlock_all'){Art.box(c,x-s*.27,y-s*.02,s*.54,s*.42,s*.08,'#FFC83D');c.strokeStyle='#8d7a9c';c.lineWidth=s*.09;c.beginPath();c.arc(x+s*.1,y-s*.06,s*.17,Math.PI,-.2);c.stroke();c.fillStyle='#5a3a00';c.beginPath();c.arc(x,y+s*.15,s*.07,0,TAU);c.fill();c.fillRect(x-s*.025,y+s*.15,s*.05,s*.14);c.fillStyle='#fff';for(const[a,b,r]of[[-.38,-.3,.09],[.4,-.36,.07],[-.4,.28,.06]]){Art.star(c,x+a*s,y+b*s,r*s,.4,4);c.fill()}}
+  else if(k==='gift'||k==='daily_challenge'){if(k==='gift'){Art.box(c,x-s*.32,y-s*.1,s*.64,s*.44,s*.06,'#7A5CFF');Art.box(c,x-s*.07,y-s*.1,s*.14,s*.44,1,'#FFC83D',{shadow:0});c.strokeStyle='#FFC83D';c.lineWidth=s*.07;c.beginPath();c.ellipse(x-s*.13,y-s*.2,s*.13,s*.09,.5,0,TAU);c.stroke();c.beginPath();c.ellipse(x+s*.13,y-s*.2,s*.13,s*.09,-.5,0,TAU);c.stroke()}
+    else{Art.box(c,x-s*.34,y-s*.3,s*.68,s*.64,s*.1,'#fff');Art.box(c,x-s*.34,y-s*.3,s*.68,s*.2,s*.08,'#E5484D',{shadow:0});c.fillStyle='#FFC83D';Art.star(c,x,y+s*.13,s*.2);c.fill()}}
+  else if(k==='adcoin'){Art.box(c,x-s*.36,y-s*.26,s*.72,s*.48,s*.08,'#3b3456');c.fillStyle='#fff';c.beginPath();c.moveTo(x-s*.1,y-s*.16);c.lineTo(x+s*.15,y-s*.02);c.lineTo(x-s*.1,y+s*.12);c.fill();Art.coin(c,x+s*.3,y+s*.2,s*.16)}
+}
+// Screen size. lw x lh are logical pixels: 320 to about 480 wide, whatever the device
+const Lay={w:390,h:844,u:1,dpr:1,sat:0,sab:0,bh:84};
+const Clock={ui:0,game:0};
+function layout(){const vw=window.innerWidth||390,vh=window.innerHeight||844,wide=vw/vh>.72,fw=wide?vh*.6:vw,u=Math.max(fw<320?fw/320:1,Math.min(fw/390,vh/760)),pr=getComputedStyle($('probe'));
+  Lay.u=u;Lay.w=Math.round(fw/u);Lay.h=Math.round(vh/u);Lay.sat=(parseFloat(pr.paddingTop)||0)/u;Lay.sab=(parseFloat(pr.paddingBottom)||0)/u;Lay.short=Lay.h<700;Lay.bh=Lay.short?66:84;Lay.dpr=Math.min(2,window.devicePixelRatio||1);
+  const a=$('app');a.style.width=Lay.w+'px';a.style.height=Lay.h+'px';a.style.transform=`translate(${(vw-fw)/2}px,0) scale(${u})`;a.classList.toggle('short',Lay.short);a.classList.toggle('narrow',Lay.w<360);$('stage').classList.toggle('wide',wide);
+  const r=document.documentElement.style;r.setProperty('--sat',Lay.sat+'px');r.setProperty('--sab',Lay.sab+'px');r.setProperty('--bh',Lay.bh+'px');
+  const cv=$('cv');cv.width=Math.round(Lay.w*u*Lay.dpr);cv.height=Math.round(Lay.h*u*Lay.dpr);cv.style.width=Lay.w+'px';cv.style.height=Lay.h+'px';
+  const top=Lay.sat+72,tools=GAME.tools?56:0;Lay.play={x:0,y:top,w:Lay.w,h:Lay.h-top-12-Lay.bh-tools-12-Lay.sab};bgCache.clear();if(Run.level)GAME.layout(Lay.play);if(State.now==='HOME')Home.measure()}
+// Cached pictures for anything that does not change from frame to frame
+const bgCache=new Map();
+function cached(key,w,h,draw){let v=bgCache.get(key);if(!v){const s=Lay.u*Lay.dpr;v=document.createElement('canvas');v.width=Math.max(1,Math.ceil(w*s));v.height=Math.max(1,Math.ceil(h*s));const c=v.getContext('2d');c.scale(s,s);draw(c,w,h);bgCache.set(key,v);if(bgCache.size>140)bgCache.delete(bgCache.keys().next().value)}return v}
+const drawCached=(c,key,x,y,w,h,draw)=>c.drawImage(cached(key,w,h,draw),x,y,w,h);
+// The one mapping between the puzzle board and the screen
+const View={s:1,x:0,y:0,fit(bw,bh,r){this.s=Math.min(r.w/bw,r.h/bh);this.x=r.x+(r.w-bw*this.s)/2;this.y=r.y+(r.h-bh*this.s)/2}};
+const toScreen=(x,y)=>({x:View.x+x*View.s,y:View.y+y*View.s}),toBoard=(x,y)=>({x:(x-View.x)/View.s,y:(y-View.y)/View.s});
+
+// ===== State machine =====
+const TABS=['HOME','SHOP','LEVEL_MAP','SKINS','DAILY'],FLOW={LOADING:['HOME'],HOME:['PLAYING','LEVEL_MAP','SHOP','SKINS','DAILY','SETTINGS','COLLECTION'],PLAYING:['PAUSED','WIN','FAIL'],PAUSED:['PLAYING','HOME','SHOP'],WIN:['PLAYING','HOME','SHOP'],FAIL:['PLAYING','HOME','SHOP'],SHOP:['HOME','LEVEL_MAP','SKINS','DAILY','WIN','FAIL','PAUSED'],LEVEL_MAP:['HOME','SHOP','SKINS','DAILY','PLAYING'],SKINS:['HOME','SHOP','LEVEL_MAP','DAILY','PLAYING'],DAILY:['HOME','SHOP','LEVEL_MAP','SKINS','PLAYING'],SETTINGS:['HOME'],COLLECTION:['HOME']};
+const State={now:'LOADING',shopFrom:'HOME',
+  go(s){if(s===this.now||!FLOW[this.now].includes(s))return false;if(s==='SHOP')this.shopFrom=['WIN','FAIL','PAUSED'].includes(this.now)?this.now:'HOME';this.now=s;Screens.show();return true}};
+const frozen=()=>!!(Pop.cur||Sheet.open||Ads.showing||document.hidden);
+
+// ===== Pop-ups: one at a time, the rest wait in a queue =====
+const Pop={cur:null,q:[],
+  open(o){if(this.cur){this.q.push(o);return}this.cur=o;const v=$('pop');v.innerHTML=`<div class="pop" role="dialog" aria-modal="true"><button class="x" aria-label="Close" ${bind(()=>this.close(),true)}>${icon('x')}</button><h2>${o.title}</h2><div class="in">${o.body||''}</div></div>`;v.classList.remove('hide');paintArts(v);Snd.play('pop');Snd.refresh();Input.cancel();guardBack()},
+  close(silent){const o=this.cur;if(!o)return;this.cur=null;$('pop').classList.add('hide');$('pop').innerHTML='';if(!silent&&o.onClose)o.onClose();if(!this.cur&&this.q.length)this.open(this.q.shift());Snd.refresh()},
+  clear(){this.q=[];this.close(true)}};
+// Hardware Back and Escape close whatever is on top
+let backArmed=false;const guardBack=()=>{if(backArmed)return;try{history.pushState({g:1},'');backArmed=true}catch(e){}};
+function goBack(){if(Ads.showing){Ads.backPressed();return}if(Sheet.open){Sheet.finish({status:'cancelled'});return}if(Pop.cur){Pop.close();return}
+  if(State.now==='PLAYING')UI.pause();else if(State.now==='SHOP')UI.leaveShop();else if(['LEVEL_MAP','SKINS','DAILY','SETTINGS','COLLECTION'].includes(State.now))State.go('HOME');else if(['WIN','FAIL'].includes(State.now)&&Run.shown)UI.home()}
+
+// ===== STORE =====
+const NAMES={remove_ads:'Remove Ads',starter_pack:'Starter Pack',double_coins:'Double Coins',skin_pack:'Skin Pack',unlock_all:'Unlock Everything',coins_small:'500 coins',coins_medium:'1,500 coins',coins_large:'3,500 coins',coins_huge:'8,000 coins',booster_bundle:'Booster Bundle',booster_crate:'Booster Crate'};
+const WHAT={remove_ads:'Removes banners and full-screen ads for good. Optional reward ads stay available.',starter_pack:'1,000 coins, 5 of each booster and the Founder set.',double_coins:'Level rewards are doubled forever.',skin_pack:'3 exclusive sets: Gold Rush, Midnight and Hologram.',unlock_all:'No banners or full-screen ads, double coins and every set.',coins_small:'A handy handful',coins_medium:'A full pocket',coins_large:'A big sack',coins_huge:'A treasure chest',booster_bundle:'10 of each booster',booster_crate:'25 of each booster'};
+// The sheet stands in for the Google or Apple payment sheet. It never asks for card details.
+const Sheet={open:false,done:null,
+  ask(id){return new Promise(res=>{this.open=true;this.done=res;const v=$('sheet');v.innerHTML=`<div class="pop" role="dialog" aria-modal="true"><button class="x" aria-label="Cancel" ${bind(()=>this.finish({status:'cancelled'}))}>${icon('x')}</button><h2>${NAMES[id]}</h2><div class="in"><b style="background:#ffe08a;color:#3b2600;padding:8px;border-radius:12px">TEST PURCHASE - no money is charged</b><p class="note">${WHAT[id]}<br><b>${PRODUCTS[id].price}</b> (test price)</p>${btn('Succeed',()=>this.finish({status:'success',tx:newTx()}),'good')}${btn('Cancel',()=>this.finish({status:'cancelled'}),'alt')}${btn('Fail',()=>this.finish({status:'failed'}),'alt')}${btn('Pending',()=>this.finish({status:'pending'}),'alt')}</div></div>`;v.classList.remove('hide');Snd.refresh();Input.cancel();guardBack()})},
+  finish(r){if(!this.open)return;this.open=false;const d=this.done;this.done=null;$('sheet').classList.add('hide');$('sheet').innerHTML='';Snd.refresh();d(r)}};
+let txN=0;const newTx=()=>`TEST-${Date.now().toString(36)}-${(++txN).toString(36)}-${Math.random().toString(36).slice(2,10)}`;
+const MockStoreProvider={ // remembers one-time test purchases like a store account would, so Restore can be tested
+  key:GAME.key+'_teststore',forced:null,list(){try{return JSON.parse(storage.getItem(this.key))||[]}catch(e){return[]}},put(l){try{storage.setItem(this.key,JSON.stringify(l))}catch(e){}},
+  async buy(id){const f=this.forced;this.forced=null;if(f==='offline')throw Error('offline');const r=f?{status:f,tx:newTx()}:await Sheet.ask(id);if(r.status==='success'&&PRODUCTS[id].once)this.put([...this.list().filter(x=>x.id!==id),{id,tx:r.tx}]);return r},
+  async restore(){return this.list()}};
+/* NATIVE STORE PROVIDER (connect this for the app-store build, then pass it to createStore instead of MockStoreProvider)
+const NativeStoreProvider={
+  // Google Play Billing (Android) and Apple StoreKit (iOS) both connect here through one Capacitor purchases plugin.
+  async buy(id){ const r=await Purchases.purchase({productId:id});
+    // Map the plugin's answer to {status:'success'|'cancelled'|'failed'|'pending', tx:<store transaction or purchase token>}
+    // Repeatable products (coins, boosters): grant and save first, record the token, THEN consume it.
+    // One-time products: grant, save, THEN acknowledge (Google refunds purchases that are not acknowledged within 3 days).
+  },
+  async restore(){ return (await Purchases.getActivePurchases()).map(p=>({id:p.productId,tx:p.token})); }
+  // Refunds: when the store reports a one-time product as revoked, call revokePurchase(save.data,id) and save.write().
+  // Prices: show only the price text the store returns. Hide any product the store does not return.
+}; */
+const store=createStore(save,MockStoreProvider);
+const included=id=>store.isOwned('unlock_all')&&['remove_ads','double_coins','skin_pack'].includes(id);
+async function buy(id){if(!PRODUCTS[id]||Sheet.open)return;if(included(id)){toast('Already included');return}Count('tap_'+id);toast('Opening store…',900);const before=save.data.coins,r=await store.purchase(id);
+  if(r.status==='success'){Count('buy_'+id);Snd.play('win');toast(`${NAMES[id]} added. Thank you!`);if(save.data.coins>before)UI.flyCoins()}
+  else if(r.status==='owned')toast('You already own this');else if(r.status==='pending')toast('Payment pending. You will get it once it completes.',2600);else if(r.status==='failed')toast('Purchase didn’t go through. Nothing was charged.',2600);else if(r.status==='cancelled')toast('Purchase cancelled');
+  UI.refresh();return r}
+async function restore(quiet){const r=await store.restore();if(!quiet)toast(r.status==='failed'?'Could not reach the store. Try again later.':r.count?`Restored ${r.count} purchase${r.count>1?'s':''}`:'Nothing new to restore');UI.refresh()}
+
+// ===== ADS =====
+const rules=createAdRules(save,Date.now());
+const Ads={showing:null,started:false,noFill:false,
+  // Consent runs first. In the app build, show Google's consent form (UMP) here and, on iOS, Apple's App Tracking Transparency request.
+  // This game is treated as general audience. Aiming it at children changes the ad and purchase rules, so check them first.
+  init(){if(this.started||save.data.settings.consent===null)return;this.started=true},
+  isReady(){return!this.noFill&&this.started},
+  showBanner(){const on=this.isReady()&&rules.canBanner(save.data.level,State.now);$('banner').classList.toggle('hide',!on);return on},hideBanner(){$('banner').classList.add('hide')},
+  page(kind,place){return new Promise(res=>{const rew=kind==='rewarded';let left=rew?CONFIG.rewardSecs:CONFIG.interClose,over=false;Count('ad_'+place);const v=$('adpage');
+      const end=ok=>{if(over)return;over=true;clearInterval(iv);this.showing=null;v.classList.add('hide');v.innerHTML='';Snd.adMute=false;Snd.refresh();res(ok)};
+      const draw=()=>{v.innerHTML=`<div style="display:grid;gap:18px;justify-items:center;text-align:center;padding:24px;width:100%"><b style="background:#ffe08a;color:#3b2600;border-radius:10px;padding:6px 14px;font-size:20px">TEST AD</b><p style="font-size:18px;font-weight:800">${rew?'Pretend video ad':'Pretend full-screen ad'}</p><p style="font-size:44px;font-weight:900;height:60px">${left>0?left:'✓'}</p>${left>0?(rew?btn('Close early (no reward)',()=>end(false),'alt'):`<p class="note">You can close this in ${left} s</p>`):btn(rew?'Collect reward':'Close',()=>end(true),'good')}</div>`};
+      this.showing={kind,back:()=>{if(rew)end(left<=0);else if(left<=0)end(true)}};v.classList.remove('hide');Snd.adMute=true;Snd.refresh();Input.cancel();guardBack();draw();const iv=setInterval(()=>{if(document.hidden)return;left--;draw();if(left<=0)clearInterval(iv)},1000)})},
+  backPressed(){this.showing&&this.showing.back()},
+  async showInterstitial(place){if(!this.isReady())return false;await this.page('interstitial',place);rules.interstitialShown(Date.now());save.write();return true},
+  // Resolves true exactly once, and only when the ad reports the reward was earned
+  async showRewarded(place){if(save.data.settings.consent===null)await askConsent();if(this.showing)return false;if(!this.isReady()){toast('No ad available right now');return false}const ok=await this.page('rewarded',place);rules.rewardedShown(Date.now());if(!ok)toast('Closed early, so no reward this time');return ok}};
+/* NATIVE AD PROVIDER (connect an ad SDK such as AdMob through its Capacitor plugin)
+   init(): run the consent form first, then AdMob.initialize().
+   While building, use Google's official TEST unit IDs from developers.google.com/admob (Android: banner ca-app-pub-3940256099942544/6300978111,
+   full-screen ca-app-pub-3940256099942544/1033173712, rewarded ca-app-pub-3940256099942544/5224354917). Put your own IDs in only for the store build.
+   showRewarded() must resolve true only from the SDK's "reward earned" event. */
+function askConsent(){return new Promise(res=>{const set=v=>{save.data.settings.consent=v;save.write();Pop.close(true);Ads.init();UI.refresh();res(v)};
+  Pop.open({title:'Your privacy',body:`<p class="note">This game can show ads. May our ad partners use your device data to make them more relevant? The game works the same either way.</p>${btn('Accept',()=>set(true),'good')}${btn('Decline',()=>set(false),'good')}<p class="note">You can change this in Settings. (Test version: no data is collected.)</p>`,onClose:()=>{if(save.data.settings.consent===null)save.data.settings.consent=false;save.write();Ads.init();res(false)}})})}
+
+// ===== PROMOS =====
+const promos=createPromos(save);
+function promoPop(id){Count('view_'+id);if(id==='remove_ads')Pop.open({title:'Prefer no ads?',body:`${artCv('remove_ads')&&'<div style="display:grid;place-items:center">'+artCv('remove_ads',90,90)+'</div>'}<p class="note"><b>Remove them for good.</b><br>${WHAT.remove_ads}</p>${btn('Get it · '+PRODUCTS.remove_ads.price,()=>{Pop.close();buy(id)},'good')}${btn('No thanks',()=>Pop.close(),'alt')}`});
+  else Pop.open({title:'Starter Pack',body:`<div style="display:grid;place-items:center">${artCv('starter_pack',110,110)}</div><p class="note">${WHAT.starter_pack}<br>One-time purchase.</p>${btn('Get it · '+PRODUCTS.starter_pack.price,()=>{Pop.close();buy('starter_pack')},'good')}${btn('No thanks',()=>Pop.close(),'alt')}`})}
+function needCoins(cost,after){const miss=cost-save.data.coins,p=smallestPackFor(miss),left=rules.adCoinsLeft(dayStr());Pop.open({title:'Not enough coins',body:`<p class="gain">${coinTag(miss)} more needed</p><button class="strip" ${bind(()=>{Pop.close();buy(p)})}>${artCv(p,40,40)}<span>${NAMES[p]}</span><em>${PRODUCTS[p].price}</em></button>${left?btn(`Watch ad: +25 coins (${left} left)`,async()=>{Pop.close();await adCoins()},'alt'):''}`,onClose:after})}
+async function adCoins(){const d=dayStr();if(!rules.adCoinsLeft(d)){toast('That’s all 3 for today');return}if(await Ads.showRewarded('rew_coins')&&rules.takeAdCoins(d)){save.write();Snd.play('coin');toast('+25 coins');UI.flyCoins()}UI.refresh()}
+
+// ===== GAME: one attempt at one level. The rules themselves are in the GAME object =====
+const Run={level:0,daily:false,done:false,continued:false,id:0,shown:false,used:{},hints:0,hintT:0,timers:[],trial:null,coins:0,fails:0,armed:-1,
+  start(level,o={}){Pop.clear();this.id++;this.level=level;this.daily=!!o.daily;this.done=this.shown=this.continued=this.doubled=false;this.used={b1:0,b2:0,b3:0};this.hints=CONFIG.hints;this.hintT=0;this.timers=[];this.armed=-1;this.prevCoins=save.data.coins;Fx.list.length=0;Fx.shake=0;Clock.game=0;Input.cancel();
+    this.tutorial=!this.daily&&level<=3;if(State.now==='PLAYING')Screens.show();else if(!State.go('PLAYING'))return;GAME.load(level);GAME.layout(Lay.play);Screens.cap('');
+    const f=this.daily?0:save.data.fails[level]||0;if(this.tutorial)Screens.cap(GAME.tutorial[level-1],true);else{const s=GAME.newThings?GAME.newThings():[];for(const[k,t]of s)if(!save.data.seen[k]){save.data.seen[k]=1;Screens.cap(t);break}if(f>=2&&GAME.hint)this.after(.8,()=>{if(!this.done)this.showHint(true)})}
+    Screens.hud();Count('level_start')},
+  after(s,fn){this.timers.push({t:s,fn,id:this.id})}, // game-time timers: paused with the game and dropped when the level changes
+  tick(dt){for(let i=0;i<this.timers.length;i++){const m=this.timers[i];m.t-=dt;if(m.t<=0){this.timers.splice(i--,1);if(m.id===this.id)m.fn()}}},
+  skin(){return this.trial||save.data.skin},
+  showHint(free){if(this.done||State.now!=='PLAYING')return;if(!free&&this.hints<=0){toast('No hints left on this level');return}const r=GAME.hint?GAME.hint():true;if(r===false){toast(GAME.noHint||'No hint from here. Try undoing.');return}if(!free)this.hints--;this.hintT=CONFIG.hintShow;Snd.play('good');Screens.hud()},
+  boost(i){if(State.now!=='PLAYING'||this.done||this.tutorial)return;const b=BOOSTER_IDS[i];if(this.armed===i){this.armed=-1;GAME.disarm&&GAME.disarm();Screens.hud();return}if(this.armed>=0){this.armed=-1;GAME.disarm&&GAME.disarm()}
+    if(save.data.boosters[b]<1)return UI.outOf(i);const mx=GAME.boosters[i].max;if(mx&&this.used[b]>=mx){toast(`Only ${mx} per level`);return}const r=GAME.useBooster(i);if(r==='arm'){this.armed=i;Screens.hud();toast(GAME.boosters[i].arm)}else if(r===true)this.charge(i);else if(typeof r==='string'){Snd.play('bad');toast(r,2400)}},
+  charge(i){const b=BOOSTER_IDS[i];save.data.boosters[b]--;this.used[b]++;this.armed=-1;Count('use_'+b);save.write();Snd.play('good');buzz(20);Screens.hud()},
+  // The level is saved before anything is celebrated, so closing the app never loses a win
+  win(o={}){if(this.done||State.now!=='PLAYING')return false;this.done=true;const d=save.data,L=this.level,stars=clamp(o.stars||1,1,3);this.stars=stars;this.detail=o.detail||'';let n;
+    if(this.daily){n=d.challenge===dayStr()?0:CONFIG.challengeCoins;d.challenge=dayStr()}else{const first=!d.stars[L];n=coinsFor(d,CONFIG.winBase+CONFIG.perStar*stars);if(!first)n=Math.floor(n*CONFIG.replayShare);d.stars[L]=Math.max(d.stars[L]||0,stars);if(L>=d.level)d.level=L+1;delete d.fails[L];GAME.collection.award&&(this.newColl=GAME.collection.award(L))}
+    this.bonus=this.daily?0:o.bonus||0;this.coins=n+this.bonus;d.coins+=this.coins;d.stats.wins=(d.stats.wins||0)+1;this.trial=null;save.write();State.go('WIN');Snd.play('win');buzz([30,40,60]);if(!o.quiet)Fx.confetti();if(!o.hold)this.after(o.time||CONFIG.winHold,()=>this.results());return true},
+  fail(o={}){if(this.done||State.now!=='PLAYING')return false;this.done=true;this.failInfo=o;const d=save.data;if(!this.daily&&!o.soft)d.fails[this.level]=(d.fails[this.level]||0)+1;this.fails=d.fails[this.level]||0;save.write();State.go('FAIL');Snd.play('fail');buzz(80);this.after(o.time||CONFIG.failHold,()=>this.results());return true},
+  async results(){if(this.shown)return;const id=this.id,won=State.now==='WIN',soft=!won&&this.failInfo.soft;let inter=false;this.shown=true;
+    if(!soft&&!this.tutorial){rules.levelFinished();if(rules.canInterstitial(this.level,Date.now())&&Ads.isReady())inter=await Ads.showInterstitial('inter_round_end')}
+    if(id!==this.id)return;Screens.show();if(won){UI.flyCoins();for(let i=0;i<this.stars;i++)setTimeout(()=>{if(id===this.id)Snd.play('star',i)},200+i*250)}
+    if(save.data.settings.consent===null&&this.level>=4)await askConsent();if(id!==this.id||soft)return;
+    const p=promos.pick({level:this.level,won,fails:this.fails,now:Date.now(),interJustClosed:inter});if(p)setTimeout(()=>{if(id===this.id&&['WIN','FAIL'].includes(State.now))promoPop(p)},won?1100:300)},
+  resume(){this.done=this.shown=false;State.go('PLAYING');Screens.hud()},
+  async cont(ad){if(this.continued)return;if(ad){if(!await Ads.showRewarded('rew_continue')){Screens.show();return}}else{if(save.data.coins<CONFIG.continueCost){needCoins(CONFIG.continueCost,()=>Screens.show());return}spend(save.data,CONFIG.continueCost);save.write()}this.continued=true;GAME.cont();this.resume()},
+  async skip(){if(!await Ads.showRewarded('rew_skip')){Screens.show();return}save.data.level=Math.max(save.data.level,this.level+1);delete save.data.fails[this.level];save.write();this.start(this.level+1)}
+};
+const hasColl=i=>GAME.collection.has?GAME.collection.has(i):save.data.collection.includes(i);
+
+// ===== UI: screens =====
+const Home={i:0,t:0,measure(){const e=$('scene');if(e&&e.offsetHeight){const h=$('home');this.r={x:0,y:e.offsetTop,w:Lay.w,h:e.offsetHeight}}}};
+const claimable=()=>save.data.daily.last!==dayStr();
+const UI={
+  coins:save.data.coins,
+  nav(on){const b=(s,i,t,dot)=>`<button class="${on===s?'on':''} ${dot?'dot':''}" ${bind(()=>State.go(s)||0,true)} aria-label="${t}">${icon(i)}${t}</button>`;return`<div class="nav">${b('SHOP','shop','Shop')}${b('LEVEL_MAP','map','Levels')}${b('HOME','home','Home')}${b('SKINS','brush','Skins')}${b('DAILY','gift','Daily',claimable())}</div>`},
+  coinPill(plus=true){return`<button class="pill" aria-label="Coins. Open shop" ${bind(()=>{if(State.now==='SHOP'){Screens.toCoins()}else if(State.go('SHOP'))Screens.toCoins()},true)}><i class="coin" style="font-style:normal"></i><span class="cn">${Math.round(this.coins).toLocaleString('en')}</span>${plus?'<span class="plus">+</span>':''}</button>`},
+  top(t,back){return`<div class="top">${back?`<button class="ic" aria-label="Back" ${bind(back,true)}>${icon('back')}</button>`:`<span style="width:48px"></span>`}<h1 class="${t.length>9||Lay.w<360&&t.length>7?'long':''}">${t}</h1>${this.coinPill()}</div>`},
+  leaveShop(){const f=State.shopFrom;State.go(f==='HOME'?'HOME':f);if(f==='PAUSED')this.pausePanel()},
+  home(){Pop.clear();Run.level&&Run.timers.splice(0);Run.trial=Run.trial;if(State.now==='PLAYING')State.go('PAUSED');State.go('HOME')},
+  playNext(){Run.start(save.data.level)},
+  refresh(){if(!['PLAYING','LOADING'].includes(State.now)&&!(['WIN','FAIL'].includes(State.now)&&!Run.shown))Screens.show(true);else Screens.hud()},
+  flyCoins(){Snd.play('coin');const a=$('app');for(let i=0;i<(save.data.settings.reduced?2:8);i++){const e=document.createElement('i');e.className='coin fly';const x=Lay.w/2+(Math.random()-.5)*120,y=Lay.h*.5+(Math.random()-.5)*60;e.style.cssText=`left:${x}px;top:${y}px`;a.append(e);setTimeout(()=>{e.style.transform=`translate(${Lay.w-70-x}px,${Lay.sat+22-y}px)`;e.style.opacity='.4'},30+i*45);setTimeout(()=>e.remove(),760+i*45)}},
+  pause(){if(State.now!=='PLAYING'||Run.done)return;State.go('PAUSED');this.pausePanel()},
+  pausePanel(){const T=(k,t)=>`<div class="row">${t}${this.tog(k)}</div>`;Pop.open({title:'Paused',body:`${btn('Resume',()=>Pop.close(),'main')}${btn('Restart',()=>{Pop.close(true);Run.start(Run.level,{daily:Run.daily})},'alt')}${btn('Home',()=>{Pop.close(true);State.go('HOME')},'alt')}${T('sfx','Sound')}${T('music','Music')}${T('vibrate','Vibration')}`,onClose:()=>{State.go('PLAYING')}})},
+  tog(k){return`<button class="tog ${save.data.settings[k]?'on':''}" role="switch" aria-checked="${!!save.data.settings[k]}" aria-label="${k}" style="outline-offset:6px" data-tog="${k}"><span style="position:absolute;inset:-7px"></span></button>`},
+  toggle(k,el){const s=save.data.settings;s[k]=!s[k];save.write();document.querySelectorAll(`[data-tog="${k}"]`).forEach(e=>{e.classList.toggle('on',s[k]);e.setAttribute('aria-checked',s[k])});Snd.refresh();Snd.play('tap');if(k==='vibrate')buzz(20);$('app').classList.toggle('calm',s.reduced);bgCache.clear();GAME.onSettings&&GAME.onSettings()},
+  outOf(i){const b=BOOSTER_IDS[i],B=GAME.boosters[i];State.go('PAUSED');Count('view_empty_'+b);const back=()=>State.go('PLAYING'),got=n=>{save.data.boosters[b]+=n;save.write();toast(`+${n} ${B.name}`);Snd.play('coin')};
+    Pop.open({title:B.name,body:`<div style="display:grid;place-items:center">${artCv('boost:'+i,72,72)}</div><p class="note">${B.desc}</p>${btn(`Buy one · ${coinTag(B.price)}`,()=>{if(spend(save.data,B.price)){got(1);Pop.close()}else{Pop.close(true);needCoins(B.price,back)}},'good')}${btn('Watch ad: get one',async()=>{Pop.close(true);if(await Ads.showRewarded('rew_booster'))got(1);back()},'alt')}<button class="strip" ${bind(async()=>{Pop.close(true);await buy('booster_bundle');back()})}>${artCv('booster_bundle',40,40)}<span>10 of each booster</span><em>${PRODUCTS.booster_bundle.price}</em></button>${btn('Open shop',()=>{Pop.close(true);State.go('SHOP')},'txt')}`,onClose:back})},
+  info(t,b){Pop.open({title:t,body:`<p class="note" style="text-align:left">${b}</p>`})},
+  async trySkin(id){if(await Ads.showRewarded('rew_skin')){Run.trial=id;save.write();Run.start(save.data.level);toast(`Trying ${skinName(id)} for one level`)}},
+  equip(id){save.data.skin=id;save.write();Snd.play('good');Screens.show(true)},
+  buySkin(id){const p=CONFIG.skinPrices[id];if(save.data.skins.includes(id))return this.equip(id);if(!spend(save.data,p))return needCoins(p,()=>Screens.show(true));save.data.skins.push(id);Count('skin_'+id);toast(`${skinName(id)} unlocked!`);this.equip(id)},
+  async claim(double){const day=dayStr();if(!claimable())return;const r=DAILY[save.data.daily.index%7];if(double&&!await Ads.showRewarded('rew_daily')){Screens.show(true);return}const got=claimDaily(save.data,day);if(!got)return;if(double)save.data.coins+=got.coins||0;save.write();toast('Collected: '+rewardText(got,double));this.flyCoins();Screens.show(true)}
+};
+const skinName=id=>({x1:'Gold Rush',x2:'Midnight',x3:'Hologram'})[id]||GAME.skins[{classic:0,s2:1,s3:2,s4:3,s5:4,s6:5,s7:6,founder:7}[id]];
+const rewardText=(r,d)=>[r.coins&&`${r.coins*(d?2:1)} coins`,...BOOSTER_IDS.map((b,i)=>r[b]&&`${r[b]} ${GAME.boosters[i].name}`)].filter(Boolean).join(', ');
+const Screens={live:'',
+  cap(t,stay){const e=$('cap');this.capText=t;this.capN=(this.capN||0)+1;const n=this.capN;e.textContent=t;e.classList.toggle('hide',!t);$('hud').classList.toggle('capped',!!t);if(t&&!stay)Run.after(4.5,()=>{if(n===this.capN)this.cap('')})},
+  hud(){const on=['PLAYING','PAUSED','WIN','FAIL'].includes(State.now)&&!Run.shown;$('hud').classList.toggle('hide',!on);if(!on)return;$('hudmid').innerHTML=`${Run.daily?'Daily challenge':'Level '+Run.level}<div>${GAME.progress()}</div>`;
+    $('boost').classList.toggle('hide',Run.tutorial);const sig=[...BOOSTER_IDS.map(b=>save.data.boosters[b]),Run.armed,Lay.bh,Run.id].join();if(this.bsig!==sig){this.bsig=sig;$('boost').innerHTML=GAME.boosters.map((b,i)=>{const n=save.data.boosters[BOOSTER_IDS[i]];return`<button class="${Run.armed===i?'armed':''}" aria-label="${b.name}, ${n} left" ${bind(()=>Run.boost(i),true)}>${artCv('boost:'+i,44,44)}${Run.armed===i?'Cancel':b.short||b.name}<span class="q ${n?'':'zero'}">${n||'+'}</span></button>`}).join('');paintArts($('boost'))}
+    const T=$('tools');T.classList.toggle('hide',!GAME.tools);if(GAME.tools){const s=GAME.tools.map(t=>t==='hint'?'hint'+Run.hints:t).join();if(T.dataset.s!==s){T.dataset.s=s;T.innerHTML=GAME.tools.map(t=>`<button ${bind({undo:()=>{if(State.now==='PLAYING'&&!Run.done)GAME.undo()?Snd.play('pick'):Snd.play('bad');Screens.hud()},restart:()=>{if(State.now==='PLAYING'&&!Run.done)Run.start(Run.level,{daily:Run.daily})},hint:()=>Run.showHint()}[t],true)}>${icon(t)}${t==='hint'?`Hint ${Run.hints}`:t[0].toUpperCase()+t.slice(1)}</button>`).join('')}}},
+  toCoins(){setTimeout(()=>{const e=$('coinpacks'),b=document.querySelector('#screen .body');if(e&&b)b.scrollTop=e.offsetTop-20},30)},
+  show(keep){const s=State.now,R=$('screen'),old=keep&&R.querySelector('.body')?R.querySelector('.body').scrollTop:0;R.className='hide';R.innerHTML='';$('result').classList.add('hide');$('result').innerHTML='';
+    if(!['PLAYING','PAUSED','WIN','FAIL'].includes(s))Fx.list.length=0;const F={HOME:'homeS',LEVEL_MAP:'mapS',SHOP:'shopS',SKINS:'skinsS',DAILY:'dailyS',SETTINGS:'settingsS',COLLECTION:'collS'}[s];
+    if(F){R.className='scr '+(s==='HOME'?'':'solid');R.id='screen';R.innerHTML=this[F]();paintArts(R);if(s==='HOME'){Home.measure()}else guardBack();if(s==='LEVEL_MAP'&&!keep){const c=R.querySelector('.cur');if(c)R.querySelector('.body').scrollTop=c.offsetTop-Lay.h*.32}else if(keep&&R.querySelector('.body'))R.querySelector('.body').scrollTop=old}
+    else guardBack();
+    if((s==='WIN'||s==='FAIL')&&Run.shown){const v=$('result');v.innerHTML=s==='WIN'?this.winP():this.failP();v.classList.remove('hide');paintArts(v)}
+    document.querySelectorAll('.cn').forEach(e=>e.textContent=Math.round(UI.coins).toLocaleString('en'));this.hud();Ads.showBanner();Snd.refresh()},
+  gap(){return`<div class="adgap ${Ads.isReady()&&rules.canBanner(save.data.level,State.now)?'':'off'}"></div>`},
+  promoCard(){const l=promos.bannerList();if(!l.length)return'';const id=l[Home.i%l.length];if(id==='daily_challenge'){const done=save.data.challenge===dayStr();return`<button id="promo" ${bind(()=>State.go('DAILY'),true)}>${artCv('daily_challenge',54,54)}<span><b>Daily challenge</b><i>${done?'Done today. New one tomorrow.':'One special level for 75 coins'}</i></span></button>`}
+    return`<button id="promo" ${bind(()=>buyCard(id),true)}>${artCv(id,54,54)}<span><b>${NAMES[id]}</b><i>${{starter_pack:'1,000 coins, 5 of each booster, Founder set',remove_ads:'No banners or full-screen ads',double_coins:'Level rewards doubled forever'}[id]}</i></span><em>${PRODUCTS[id].price}</em></button>`},
+  homeS(){const words=GAME.title.split(' ');return`<div id="home" style="display:contents"><div class="top"><button class="ic" aria-label="Settings" ${bind(()=>State.go('SETTINGS'),true)}>${icon('gear')}</button>${UI.coinPill()}</div><div class="title"><div>${words.map((w,i)=>`<span style="animation-delay:${i*.25}s">${w}</span>`).join(' ')}</div></div><div id="scene"><button class="ic" aria-label="${GAME.collection.name}" ${bind(()=>State.go('COLLECTION'),true)}>${icon('shelf')}${GAME.collection.short}</button></div><button id="play" class="btn main" ${bind(()=>UI.playNext())}>PLAY<small>Level ${save.data.level}</small></button><div id="promoslot">${this.promoCard()}</div>${this.gap()}${UI.nav('HOME')}</div>`},
+  mapS(){const n=Math.max(40,save.data.level+15),W=Lay.w-32,pos=i=>({x:W/2+Math.sin(i*.9)*(W/2-48),y:60+i*92});let h='',p='';for(let i=0;i<n;i++){const L=i+1,q=pos(i),st=save.data.stars[L]||0,lock=L>save.data.level;p+=(i?'L':'M')+q.x.toFixed(0)+' '+q.y.toFixed(0);h+=`<button class="${L===save.data.level?'cur':''}" ${lock?'disabled':''} aria-label="Level ${L}${lock?', locked':st?', '+st+' stars':''}" style="left:${q.x-29}px;top:${q.y-29}px" ${bind(()=>Run.start(L))}>${lock?icon('lock'):L}${st?`<span class="st">${'★'.repeat(st)}</span>`:''}</button>`}
+    return`${UI.top('Levels',()=>State.go('HOME'))}<div class="body"><div id="mapin" style="height:${n*92+40}px"><svg class="path"><path d="${p}"/></svg>${h}</div></div>${this.gap()}${UI.nav('LEVEL_MAP')}`},
+  price(id){const own=store.isOwned(id),inc=!own&&included(id);return own||inc?`<button class="price own" disabled>${own?'Owned':'Included'}</button>`:`<button class="price" ${bind(()=>buy(id),true)}>${PRODUCTS[id].price}</button>`},
+  card(id){return`<div class="card" id="p_${id}">${artCv(id)}<div class="t"><b>${NAMES[id]}</b><p>${WHAT[id]}</p></div>${this.price(id)}</div>`},
+  shopS(){const f=store.isOwned('starter_pack')?'unlock_all':'starter_pack',best=bestValuePack(),left=rules.adCoinsLeft(dayStr()),G=id=>`<div class="card" id="p_${id}">${id===best?'<span class="tag">Best value</span>':''}${artCv(id)}<b>${NAMES[id]}</b><p>${WHAT[id]}</p>${this.price(id)}</div>`;Count('view_shop');
+    return`${UI.top('Shop',()=>UI.leaveShop())}<div class="body"><div class="card feat">${artCv(f,112,92)}<div><b style="font-size:22px">${NAMES[f]}</b><p style="font-size:16px">${WHAT[f]}</p></div>${this.price(f)}</div>${this.card('remove_ads')}${this.card('double_coins')}<h2 class="sect" id="coinpacks">Coins</h2><div class="grid">${['coins_small','coins_medium','coins_large','coins_huge'].map(G).join('')}</div><h2 class="sect">Boosters and extras</h2><div class="grid">${G('booster_bundle')}${G('booster_crate')}</div>${this.card('skin_pack')}${this.card('unlock_all')}
+      <h2 class="sect">Free</h2><div class="card">${artCv('adcoin')}<div class="t"><b>Watch ad for 25 coins</b><p>${left} of 3 left today</p></div><button class="price blue" ${left?'':'disabled'} ${bind(()=>adCoins(),true)}>Watch</button></div><div class="card">${artCv('gift')}<div class="t"><b>Daily gift</b><p>${claimable()?'Ready to collect':'Collected today'}</p></div><button class="price blue" ${bind(()=>{if(State.shopFrom==='HOME')State.go('DAILY');else toast('Find it on the Home screen')},true)}>Open</button></div>${btn('Restore Purchases',()=>restore(),'alt',true)}</div>${State.shopFrom==='HOME'?this.gap()+UI.nav('SHOP'):''}`},
+  skinsS(){const ids=['classic','s2','s3','s4','s5','s6','s7','founder','x1','x2','x3'];return`${UI.top('Skins',()=>State.go('HOME'))}<div class="body"><p class="sect" style="font-size:16px">${GAME.skinNoun} Looks only: they never change the puzzle.</p><div class="grid">${ids.map(id=>{const own=save.data.skins.includes(id),sel=save.data.skin===id,pk=id[0]==='x'?'skin_pack':'starter_pack';let b;if(sel)b='<button class="price own" disabled>In use</button>';else if(own)b=`<button class="price blue" ${bind(()=>UI.equip(id))}>Use</button>`;else b=(CONFIG.skinPrices[id]?`<button class="price" ${bind(()=>UI.buySkin(id))}>${coinTag(CONFIG.skinPrices[id])}</button>`:`<button class="price" style="font-size:15px" ${bind(()=>buyCard(pk),true)}>${NAMES[pk]}</button>`)+`<button class="btn txt" style="min-height:48px;font-size:14px;padding:2px" ${bind(()=>UI.trySkin(id),true)}>Try for one level (ad)</button>`;return`<div class="card skin ${sel?'sel':''}">${artCv('skin:'+id,130,92)}<b>${skinName(id)}</b>${b}</div>`}).join('')}</div></div>${this.gap()}${UI.nav('SKINS')}`},
+  dailyS(){const i=save.data.daily.index%7,can=claimable(),done=save.data.challenge===dayStr(),lv=CONFIG.challengeBase+dayNumber()%CONFIG.challengeSpan;return`${UI.top('Daily',()=>State.go('HOME'))}<div class="body"><div class="card" style="flex-direction:column;align-items:stretch"><b style="text-align:center">Daily gift</b><p style="text-align:center">Miss a day? Your place is kept.</p><div class="days">${DAILY.map((r,k)=>`<div class="${k===i&&can?'now':k<i?'done':''}">Day ${k+1}${artCv(r.coins?(k===6?'coins_huge':'coins'):'boost:'+BOOSTER_IDS.findIndex(b=>r[b]),34,34)}<span>${k<i?'✓':k===6?'150 + 3':r.coins||'1 free'}</span></div>`).join('')}</div>${can?btn('Collect '+rewardText(DAILY[i]),()=>UI.claim(false),'good')+(DAILY[i].coins?btn('Watch ad: double the coins',()=>UI.claim(true),'alt'):''):'<p style="text-align:center;font-weight:800">Come back tomorrow for the next one.</p>'}</div>
+      <div class="card">${artCv('daily_challenge')}<div class="t"><b>Daily challenge</b><p>${done?'Finished! New level tomorrow.':`A special level (difficulty ${lv}) for 75 coins. It doesn’t change your own level.`}</p></div><button class="price blue" ${bind(()=>Run.start(lv,{daily:true}))}>${done?'Replay':'Play'}</button></div></div><div class="adgap off"></div>${UI.nav('DAILY')}`},
+  settingsS(){const T=(k,t)=>`<div class="row">${t}${UI.tog(k)}</div>`,B=(t,f)=>btn(t,f,'alt',true);return`${UI.top('Settings',()=>State.go('HOME'))}<div class="body"><div class="card" style="display:block">${T('music','Music')}${T('sfx','Effects')}${T('vibrate','Vibration')}${T('symbols','Colour-blind symbols')}${T('reduced','Reduced motion')}</div><div style="display:grid;gap:10px">${B('Restore Purchases',()=>restore())}${B('Privacy Choices',()=>askConsent())}
+      ${B('Privacy Policy',()=>UI.info('Privacy Policy','<b>Placeholder.</b> This test version keeps your progress on this device only and sends nothing anywhere. Add the link to your real privacy policy here before a store launch.'))}${B('Terms',()=>UI.info('Terms','<b>Placeholder.</b> Add the link to your real terms here before a store launch.'))}${B('Support',()=>UI.info('Support','<b>Placeholder.</b> Add your support email address here before a store launch.'))}
+      ${btn('Reset Progress',()=>Pop.open({title:'Reset progress?',body:`<p class="note">This clears your levels, stars and coins. Anything bought stays yours.</p>${btn('Keep playing',()=>Pop.close(),'main')}${btn('Yes, reset',()=>{Pop.close();Pop.open({title:'Really sure?',body:`<p class="note">This can’t be undone.</p>${btn('Reset everything',()=>{save.reset();for(const k of['seen','fails','mags'])save.data[k]={};save.write();UI.coins=save.data.coins;Pop.close();toast('Progress reset');Screens.show()},'bad')}${btn('Cancel',()=>Pop.close(),'alt')}`})},'alt')}`}),'bad',true)}<p class="note" style="text-align:center;font-weight:800;color:var(--head,var(--ink))">${GAME.title} · version 1.0.0 (test build)</p></div></div>`},
+  collS(){const C=GAME.collection,n=C.count,have=[...Array(n).keys()].filter(hasColl).length;return`${UI.top(C.name,()=>State.go('HOME'))}<div class="body"><p class="sect" style="font-size:16px">${have} of ${n} · ${C.how}</p><div class="coll">${[...Array(n).keys()].map(i=>`<div>${artCv('coll:'+i,100,88)}${hasColl(i)?C.label(i):'???'}</div>`).join('')}</div></div>`},
+  winP(){const strip=save.data.stats.wins%CONFIG.stripEvery===0&&!Run.tutorial,id=['double_coins','skin_pack','starter_pack','booster_bundle'].find(x=>!store.isOwned(x)&&!included(x)),nc=Run.newColl;Run.newColl=null;if(nc!==null&&nc!==undefined)Run.lastColl=nc;else if(!Run.collKeep)Run.lastColl=null;
+    return`<div class="pop"><h2 style="margin:2px 0 8px">${Run.daily?'Challenge done!':GAME.winTitle||'Level complete!'}</h2><div class="in"><div class="stars" aria-label="${Run.stars} stars">${[1,2,3].map(i=>`<i class="${i<=Run.stars?'on':''}"></i>`).join('')}</div>${Run.detail?`<p class="note">${Run.detail}</p>`:''}${Run.lastColl!=null?`<div class="strip" style="justify-content:center">${artCv('coll:'+Run.lastColl,40,40)}<span>New: ${GAME.collection.label(Run.lastColl)}</span></div>`:''}<p class="gain">${coinTag(Run.coins)}</p>${Run.bonus?`<p class="note">Includes ${Run.bonus} bonus coins</p>`:''}
+      ${btn(Run.daily?'Home':'Next',()=>Run.daily?UI.home():Run.start(Run.level+1),'main')}${Run.doubled||!Run.coins||Run.tutorial?'':btn('Watch ad: double coins',async()=>{if(await Ads.showRewarded('rew_double')&&!Run.doubled){Run.doubled=true;save.data.coins+=Run.coins;save.write();UI.flyCoins();toast(`+${Run.coins} coins`)}Screens.show()},'alt')}${(GAME.resultExtra?GAME.resultExtra():[]).map(([t,f])=>btn(t,f,'alt',true)).join('')}${strip&&id?`<button class="strip" ${bind(()=>buy(id),true)}>${artCv(id,40,40)}<span>${NAMES[id]}</span><em>${PRODUCTS[id].price}</em></button>`:''}${Run.daily?'':btn('Home',()=>UI.home(),'txt')}</div></div>`},
+  failP(){const o=Run.failInfo,f=Run.fails,tip=f>=3&&!o.soft?f%3:-1,C=CONFIG.continueCost;return`<div class="pop">${o.close?`<button class="x" aria-label="Close" ${bind(()=>{o.close();Run.resume()})}>${icon('x')}</button>`:''}<h2 style="${o.close?'':'margin:2px 0 8px'}">${o.title||'So close!'}</h2><div class="in"><p class="note">${o.reason||''}</p>${(o.extra||[]).map(([t,fn])=>btn(t,()=>{fn();Run.resume()},'main')).join('')}
+      ${Run.continued||o.noCont?'':`<p style="font-weight:900">${GAME.contText}</p>${btn('Continue · watch ad',()=>Run.cont(true),'good')}${btn(`Continue · ${coinTag(C)}`,()=>Run.cont(false),'good')}`}${btn(o.soft?'Restart':'Try again',()=>Run.start(Run.level,{daily:Run.daily}),o.extra?'alt':'main')}${tip>=0?`<div class="strip">${artCv('boost:'+tip,40,40)}<span>Tip: ${GAME.boosters[tip].name} can help here. You have ${save.data.boosters[BOOSTER_IDS[tip]]}.</span></div>`:''}${f>=3&&!Run.daily&&!o.soft?btn('Skip level · watch ad',()=>Run.skip(),'alt'):''}${btn('Home',()=>UI.home(),'txt')}</div></div>`}
+};
+function buyCard(id){if(State.now!=='SHOP')State.go('SHOP');Count('view_'+id);setTimeout(()=>{const e=$('p_'+id)||document.querySelector('.feat'),b=document.querySelector('#screen .body');if(b&&e)b.scrollTop=id==='starter_pack'?0:e.offsetTop-20},30)}
+
+// ===== INPUT: listeners are added once, at boot =====
+const Input={id:null,cancel(){if(this.id!==null){this.id=null;GAME.cancel&&GAME.cancel()}},
+  pos(e){const r=$('cv').getBoundingClientRect();return[(e.clientX-r.left)/r.width*Lay.w,(e.clientY-r.top)/r.height*Lay.h]},
+  init(){const cv=$('cv');
+    window.addEventListener('pointerdown',()=>Snd.start(),true);
+    cv.addEventListener('pointerdown',e=>{e.preventDefault();if(this.id!==null||frozen())return;const p=this.pos(e);if(GAME.free&&GAME.free(p))return;if(State.now==='HOME'&&GAME.homeDown){if(GAME.homeDown(...p,Home.r)){this.id=e.pointerId;this.home=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}}return}
+      if(State.now==='WIN'&&!Run.shown&&GAME.skipWin){GAME.skipWin();return}if(State.now!=='PLAYING'||Run.done)return;this.id=e.pointerId;this.home=false;try{cv.setPointerCapture(e.pointerId)}catch(_){}Run.hintT=Math.min(Run.hintT,.3);GAME.down(...p)});
+    cv.addEventListener('pointermove',e=>{if(e.pointerId!==this.id)return;const p=this.pos(e);this.home?GAME.homeMove(...p,Home.r):GAME.move(...p)});
+    const up=(e,ok)=>{if(e.pointerId!==this.id)return;this.id=null;const p=this.pos(e);if(this.home){GAME.homeUp&&GAME.homeUp();return}if(ok&&State.now==='PLAYING'&&!frozen())GAME.up(...p);else GAME.cancel&&GAME.cancel()};
+    cv.addEventListener('pointerup',e=>up(e,true));cv.addEventListener('pointercancel',e=>up(e,false));cv.addEventListener('lostpointercapture',e=>{if(e.pointerId===this.id)up(e,false)});
+    $('app').addEventListener('click',e=>{const t=e.target.closest('[data-tog]');if(t){UI.toggle(t.dataset.tog,t);return}const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const h=Fn.get(b.dataset.f);if(!h)return;if(!h.many){Fn.delete(b.dataset.f);b.disabled=true}Snd.play('tap');buzz(8);h.fn()});
+    document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault());document.addEventListener('gesturestart',e=>e.preventDefault());
+    document.addEventListener('touchmove',e=>{if(!e.target.closest('.body,.in,#dev'))e.preventDefault()},{passive:false});
+    window.addEventListener('resize',()=>{this.cancel();layout();if(State.now!=='LOADING'&&!['PLAYING','PAUSED','WIN','FAIL'].includes(State.now))Screens.show(true);else Screens.hud()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){this.cancel();save.write()}Snd.refresh()});
+    window.addEventListener('keydown',e=>{if(e.key==='Escape')goBack()});window.addEventListener('popstate',()=>{backArmed=false;const was=State.now;goBack();if(State.now!=='HOME'||Pop.cur||was==='PLAYING')guardBack()})}
+};
+
+// ===== Main loop: started once, by boot() =====
+let lastT=0,acc=0,guideT=0,guideV=null,artT=0;const HAND=(c,x,y,p)=>{c.save();c.translate(x,y);c.scale(1-p*.1,1-p*.1);c.rotate(-.35);c.fillStyle='rgba(0,0,0,.25)';Art.rr(c,-7,5,17,34,9);c.fill();Art.box(c,-9,0,18,32,9,'#ffe3c8',{shadow:0,line:2});Art.box(c,-15,22,33,30,12,'#ffe3c8',{shadow:0,line:2,gloss:0});c.restore()};
+function drawGuide(c){const g=guideV;if(!g)return;const t=(Clock.ui%1.9)/1.9;c.save();c.globalAlpha=t>.88?(1-t)/.12:Math.min(1,t/.08);if(g.type==='drag'){const k=Ease.io(clamp((t-.18)/.55,0,1)),x=lerp(g.x,g.x2,k),y=lerp(g.y,g.y2,k);if(g.line){c.strokeStyle='#fff';c.lineWidth=4;c.setLineDash([9,8]);c.beginPath();c.moveTo(g.x,g.y);c.lineTo(x,y);c.stroke();c.setLineDash([])}HAND(c,x,y,t>.15?1:0)}
+  else{const p=Math.max(0,Math.sin(t*TAU*(g.type==='dbl'?3:2)));c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(g.x,g.y,14+p*12,0,TAU);c.stroke();HAND(c,g.x,g.y,p)}c.restore()}
+function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.033,Math.max(0,(ts-lastT)/1000||0));lastT=ts;if(document.hidden)return;Clock.ui+=dt;Snd.tick();
+  const s=State.now,live=['PLAYING','WIN','FAIL'].includes(s)&&!frozen();if(live){acc+=dt;while(acc>=1/60){acc-=1/60;Clock.game+=1/60;Run.tick(1/60);if(['PLAYING','WIN','FAIL'].includes(State.now))GAME.step(1/60);Fx.step(1/60)}}else if(s==='HOME')Fx.step(dt);
+  if(Run.hintT>0&&live)Run.hintT-=dt;
+  if(Math.abs(UI.coins-save.data.coins)>.5){UI.coins+=(save.data.coins-UI.coins)*Math.min(1,dt*7);if(Math.abs(UI.coins-save.data.coins)<1)UI.coins=save.data.coins;const n=Math.round(UI.coins).toLocaleString('en');document.querySelectorAll('.cn').forEach(e=>{if(e.textContent!==n)e.textContent=n})}
+  const c=ctx,k=Lay.u*Lay.dpr;
+  if(['HOME','PLAYING','PAUSED','WIN','FAIL','LOADING'].includes(s)){c.setTransform(k,0,0,k,0,0);c.globalAlpha=1;
+    if(s==='HOME'||s==='LOADING'){GAME.bg(c,Lay.w,Lay.h,'home');if(s==='HOME'&&Home.r){c.save();GAME.scene(c,Home.r,Clock.ui);c.restore()}}
+    else{GAME.bg(c,Lay.w,Lay.h,'play');c.save();if(Fx.shake>0)c.translate((Math.random()-.5)*Fx.shake,(Math.random()-.5)*Fx.shake);GAME.draw(c);c.restore();
+      if(s==='PLAYING'&&!Run.done&&Input.id===null&&(Run.tutorial||Run.hintT>0)){guideT-=dt;if(guideT<=0){guideT=.25;guideV=GAME.guide?GAME.guide(!Run.tutorial):null}drawGuide(c)}else guideT=0}
+    Fx.draw(c)}
+  if(s==='HOME'&&!frozen()){Home.t+=dt;if(Home.t>CONFIG.bannerRotate){Home.t=0;Home.i++;const e=$('promoslot');if(e){e.innerHTML=Screens.promoCard();paintArts(e)}}}
+  if(s==='SKINS'&&(artT+=dt)>.06){artT=0;const b=$('screen');b&&paintSkins(b)}
+}
+function paintSkins(b){const H=Lay.h;for(const cv of b.querySelectorAll('canvas[data-art^="skin"]')){const r=cv.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight){const d=Math.min(2,window.devicePixelRatio||1),w=cv.width/d,h=cv.height/d,c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.save();drawArt(c,cv.dataset.art,w,h);c.restore()}}}
+let ctx=null;
+
+// ===== DEBUG: only with ?dev=1 =====
+function devPanel(){if(!/[?&]dev=1/.test(location.search))return;const d=$('dev');d.classList.remove('hide');const B=(t,f)=>`<button ${bind(f,true)}>${t}</button>`,sim=s=>()=>{MockStoreProvider.forced=s;toast('Next purchase: '+s)};
+  d.innerHTML=B('▾ dev panel',()=>{const e=$('devin');e.classList.toggle('hide')})+`<div id="devin" class="hide">`+[['Jump to level…',()=>{const n=parseInt(prompt('Level'));if(n>0){save.data.level=Math.max(save.data.level,n);save.write();if(State.now==='PLAYING')Run.start(n);else{State.go('HOME');Run.start(n)}}}],['Win',()=>Run.win({stars:3})],['Lose',()=>Run.fail({reason:'Dev lose'})],['+1000 coins',()=>{save.data.coins+=1000;save.write();UI.refresh()}],['Reset save',()=>{save.reset();location.reload()}],['Ad: full-screen',()=>Ads.page('interstitial','dev')],['Ad: rewarded',()=>Ads.showRewarded('dev').then(r=>toast('Earned: '+r))],['Ad: no fill on/off',()=>{Ads.noFill=!Ads.noFill;toast('No fill: '+Ads.noFill);UI.refresh()}],['Promo: starter',()=>promoPop('starter_pack')],['Promo: remove ads',()=>promoPop('remove_ads')],['Next buy: success',sim('success')],['Next buy: cancelled',sim('cancelled')],['Next buy: failed',sim('failed')],['Next buy: pending',sim('pending')],['Next buy: offline',sim('offline')],['Refund Remove Ads',()=>{MockStoreProvider.put(MockStoreProvider.list().filter(x=>x.id!=='remove_ads'));toast('Refunded: '+revokePurchase(save.data,'remove_ads'));save.write();UI.refresh()}],['Validate levels 1-100',()=>{$('devout').textContent='Running…';setTimeout(()=>{const bad=validateAll();let t='';for(let i=1;i<=100;i++)t+=`${i} ${bad.includes(i)?'FAIL':'pass'}${i%3?'  ':'\n'}`;$('devout').textContent=(bad.length?'FAILED: '+bad:'All 100 passed')+'\n'+t},30)}]].map(x=>B(...x)).join('')+'<pre id="devout"></pre></div>';
+  window.__T={save,State,Run,GAME,Ads,Pop,Sheet,store,rules,promos,Lay,UI,Screens,MockStoreProvider,Fx,Snd,grantPurchase,claimDaily,View,buy,Input}}
+
+// ===== BOOT =====
+function boot(){ctx=$('cv').getContext('2d');$('app').classList.toggle('calm',save.data.settings.reduced);Input.init();$('hudpause').innerHTML=icon('pause');Fn.set('pause',{fn:()=>UI.pause(),many:true});layout();
+  $('load').innerHTML=`${artCv('logo',180,180)}<b style="font-size:30px;font-weight:900;color:var(--head,var(--ink))">${GAME.title}</b><div class="bar"><i id="bar"></i></div>`;paintArts($('load'));Ads.init();devPanel();requestAnimationFrame(frame);
+  const go=()=>{restore(true);const t0=performance.now(),iv=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/900);$('bar').style.width=p*100+'%';if(p>=1){clearInterval(iv);$('load').classList.add('hide');State.go('HOME')}},40)};
+  if(GAME.preload)GAME.preload(go);else go();
+  if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+boot();
+})();
+</script>
+</body>
+</html>
