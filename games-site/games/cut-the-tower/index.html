@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Cut the Tower</title>
+<meta name="claude:search" content="A paper-craft physics puzzle game. Players swipe once to slice a tower of cake, ice or wood so the pieces slide into a box, then watch a replay. Similar to slicing and physics puzzle games.">
 <meta name="description" content="One swipe, one slice. Topple the tower into the box.">
 <meta name="theme-color" content="#FFD3B0">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -460,7 +461,7 @@ const GAME={key:'cuttower_save_v1',title:'CUT THE TOWER',winTitle:'Clean cut!',c
   frameAt(c,k){const f=v.rep.f[clamp(Math.floor(k),0,v.rep.f.length-1)],z=1+.13*Ease.io(Math.min(1,k/v.rep.f.length)),bx=sim.def.box.x;c.save();c.translate(lerp(195,bx,.45),330);c.scale(z,z);c.translate(-lerp(195,bx,.45),-330);this.world(c,f,{rep:true,mood:k>=v.rep.f.length-1?'excited':'happy'});c.restore()},
   drawReplay(c){const h=34;c.save();c.translate(View.x,View.y);c.scale(View.s,View.s);this.frameAt(c,v.rep.t);c.restore();const r=this.r;c.fillStyle='#17131f';c.fillRect(0,Lay.play.y-8,Lay.w,h);c.fillRect(0,r.y+r.h-h+8,Lay.w,h);Art.text(c,'ONE-CUT REPLAY',Lay.w/2,Lay.play.y+9,17,'#fff');Art.text(c,'Tap to skip',Lay.w/2,r.y+r.h-9,15,'#fff')},
   // Save clip: only offered where the browser can record a canvas. The clip never shows ads or the shop
-  canClip(){return typeof MediaRecorder!=='undefined'&&!!HTMLCanvasElement.prototype.captureStream&&v&&v.rec.length>=20},
+  canClip(){return window.top===window&&typeof MediaRecorder!=='undefined'&&!!HTMLCanvasElement.prototype.captureStream&&v&&v.rec.length>=20},
   resultExtra(){return this.canClip()?[['Save clip',()=>this.saveClip()]]:[]},
   async saveClip(){if(v.clipping)return;v.clipping=true;toast('Recording your replay…',2500);const cv=document.createElement('canvas');cv.width=540;cv.height=860;const c=cv.getContext('2d'),paint=k=>{c.setTransform(540/390,0,0,540/390,0,0);c.drawImage(cached('sky'+Math.round(View.y+600*View.s),Lay.w,Lay.h,skyBg),0,0,390,621);v.rep={f:v.rec,t:k};this.frameAt(c,k);v.rep=null;Art.text(c,'CUT THE TOWER',378,24,17,'#F0433A',{line:'#fff',lw:5,align:'right'})};
     try{paint(0);const st=cv.captureStream(30),types=['video/mp4','video/webm;codecs=vp9','video/webm'],type=types.find(q=>MediaRecorder.isTypeSupported(q)),m=new MediaRecorder(st,type?{mimeType:type,videoBitsPerSecond:4e6}:{}),parts=[];m.ondataavailable=e=>e.data.size&&parts.push(e.data);const done=new Promise(r=>m.onstop=r),id=Run.id;m.start();const n=v.rec.length,t0=performance.now();await new Promise(r=>{const f=()=>{if(id!==Run.id)return r();const k=(performance.now()-t0)/1000*30;paint(Math.min(k,n-1));k<n+18?requestAnimationFrame(f):r()};f()});m.stop();await done;v.clipping=false;if(id!==Run.id)return;const ty=(m.mimeType||'video/webm').split(';')[0],name='cut-the-tower-replay.'+(ty.includes('mp4')?'mp4':'webm'),file=new File([new Blob(parts,{type:ty})],name,{type:ty});
