@@ -26,7 +26,7 @@ export function startCut(c: Client, o: { sandbox?: boolean; signature?: Signatur
   e.assist = s.assist; e.perks = { speed: lvl('speed'), cool: lvl('cool'), steady: lvl('steady'), scoop: lvl('scoop'), zero: lvl('zero'), clipperTier: shop.clippers };
   const total = o.sandbox ? 0 : o.seconds ?? Math.round(c.patience * (1 + lvl('patience') * .12 + shop.chair * .1) * (s.event === 'rush' ? .72 : 1)); started = 0;
   const tut = !useEco.getState().tutorial && !o.sandbox && !o.seconds; e.guard = 4; e.lever = 0; sim({ tool: 'clipper', guard: 4, lever: 0, shear: 4, blade: 'taper', product: e.product, view: 'front', score: null, heat: 0, left: total, total, redness: 0 });
-  ui({ screen: 'cut', client: c, result: null, sandbox: !!o.sandbox, tut: tut ? 0 : -1, next: s.next.filter(n => n.id !== c.id), panel: null, heatmap: false, confirm: false }); (window as unknown as { __engine: Engine }).__engine = e;
+  ui({ screen: 'cut', client: c, result: null, sandbox: !!o.sandbox, tut: tut ? 0 : -1, next: s.next.filter(n => n.id !== c.id), panel: null, menu: null, heatmap: false, confirm: false, recent: ['clipper', 'trimmer', 'shears'] }); (window as unknown as { __engine: Engine }).__engine = e;
 }
 /** Runs once per animation frame, on top of the fixed-step engine. */
 export function tick(dt: number) {
@@ -41,7 +41,7 @@ export function rescore() { const e = engine; if (!e || useUI.getState().screen 
 export const TUT = ['Welcome! He wants a #2 buzz cut. The #2 guard is already on. Hold and stroke the clippers up over his hair.', 'Nice. Flick upwards as you let go to feather the edge. Now turn the head with the side arrows and do the sides and back.', 'Open View and pick Top. Keep going until Length is over 80%. Tap your score to see it.', 'Open Tool, pick Trimmer, and run it along the white dotted hairline to clean up the fuzz.', 'Last step: open Tool, pick Duster, and brush the loose hair off the cape, then tap Finish.'];
 function tutorial(t: number, e: Engine) { const s = useSim.getState().score; if (!s) return; if (t === 0 && e.changed() > 1.2) ui({ tut: 1 }); else if (t === 1 && e.changed() > 6) ui({ tut: 2 }); else if (t === 2 && s.length > .8) ui({ tut: 3 }); else if (t === 3 && s.lineup > .8) ui({ tut: 4 }) }
 
-export function setTool(t: ToolId) { if (!engine) return; const L = useEco.getState().level; if (TOOL[t].level > L && !useUI.getState().sandbox) { toast(`${TOOL[t].name} unlocks at level ${TOOL[t].level}`); return } if (engine.down) engine.release(); engine.tool = t; sound.click(); sim({ tool: t }) }
+export function setTool(t: ToolId) { if (!engine) return; const L = useEco.getState().level; if (TOOL[t].level > L && !useUI.getState().sandbox) { toast(`${TOOL[t].name} unlocks at level ${TOOL[t].level}`); return } if (engine.down) engine.release(); engine.tool = t; sound.click(); sim({ tool: t }); const r = useUI.getState().recent; if (!r.includes(t)) ui({ recent: [...r.slice(1), t] }) }
 export function setGuard(i: number) { if (!engine) return; if (engine.tool === 'shears') { i = Math.min(SHEAR_MM.length - 1, Math.max(0, i)); engine.shear = i; sim({ shear: i }) } else { i = Math.min(GUARDS.length - 1, Math.max(0, i)); engine.guard = i; sim({ guard: i }) } sound.click(); navigator.vibrate?.(8) }
 export function setLever(v: number) { if (!engine) return; const was = engine.lever, n = snapLever(v); engine.lever = n; if (n !== was && n % .25 === 0) { sound.click(); navigator.vibrate?.(6) } sim({ lever: n }) }
 export function setBlade(b: 'taper' | 'fade') { if (!engine) return; const B = BLADES.find(x => x.id === b)!; if (B.level > useEco.getState().level && !useUI.getState().sandbox) { toast(`${B.name} unlocks at level ${B.level}`); return } engine.blade = b; sound.click(); sim({ blade: b }) }
@@ -73,6 +73,10 @@ export function leaveResult() {
   let { event, eventLeft } = u; if (event === 'rush' && !u.result?.sandbox && --eventLeft <= 0) { event = 'none'; toast('Rush hour’s over.') } else if (event === 'none' && !u.sandbox && L >= 3 && Math.random() < .2) { if (Math.random() < .55) { event = 'rush'; eventLeft = 3; toast('Saturday rush: next 3 clients tip 1.5×, but won’t wait as long.') } else { event = 'inspector'; toast('An inspector’s watching. Finish the next cut clean, with no nicks.') } }
   engine = null; ui({ screen: 'shop', client: null, result: null, sandbox: false, event, eventLeft, battle: null }); fillQueue();
 }
+/** Walk away from a cut: no pay, no penalty beyond the lost combo. */
+export function abandon() { const u = useUI.getState(); sound.tool('', false, 0, 0); if (!u.sandbox) useEco.setState({ combo: 0 }); engine = null; ui({ screen: 'shop', client: null, result: null, sandbox: false, battle: null, confirm: false, menu: null, tut: -1 }); fillQueue() }
+/** Back button: closes the top-most thing. Returns false when there is nothing left to close. */
+export function goBack() { const u = useUI.getState(); if (u.result) leaveResult(); else if (u.confirm) ui({ confirm: false }); else if (u.menu) ui({ menu: null }); else if (u.screen === 'cut') ui({ confirm: true }); else if (u.panel) ui({ panel: null }); else return false; return true }
 export function startBattle() { ui({ battle: { round: 1, wins: [0, 0] } }); battleRound() }
 function battleRound() { const L = useEco.getState().level; startCut(makeClient(uid++, L), { seconds: 210 }) }
 export function freeCut(sig?: Signature) { const c = makeClient(uid++, 20, { styleId: any(STYLES).id }), style: StyleSpec = c.style; startCut({ ...c, dialogue: 'Do whatever you like. I trust you.', specs: sig ? c.specs : [`Guide shown: ${style.name}`, 'No timer, every tool unlocked'] }, { sandbox: true, signature: sig }) }
