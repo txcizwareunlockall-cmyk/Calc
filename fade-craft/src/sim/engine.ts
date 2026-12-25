@@ -48,8 +48,8 @@ export class Engine {
   cutMm() { return this.tool === 'clipper' ? guardMm(GUARDS[this.guard], this.lever) - (this.blade === 'fade' && this.guard < 2 ? .1 : 0) : this.tool === 'trimmer' ? .1 : this.tool === 'shears' ? SHEAR_MM[this.shear] : 0 }
   pointer(x: number, y: number, dt: number) {
     if (dt > 0) { const q = Math.min(1, dt * 18); this.vx += ((x - this.x) / dt - this.vx) * q; this.vy += ((y - this.y) / dt - this.vy) * q }
-    const d = Math.hypot(x - this.x, y - this.y), n = this.down ? Math.min(14, Math.ceil(d / .035)) : 1, x0 = this.x, y0 = this.y;
-    for (let i = 1; i <= n; i++) { this.x = x0 + (x - x0) * i / n; this.y = y0 + (y - y0) * i / n; if (this.down) this.apply(dt / n) }
+    const d = Math.hypot(x - this.x, y - this.y), n = this.down ? Math.min(80, Math.max(1, Math.ceil(d / Math.min(.035, TOOL[this.tool].h * .8)))) : 1, x0 = this.x, y0 = this.y;
+    for (let i = 1; i <= n; i++) { this.x = x0 + (x - x0) * i / n; this.y = y0 + (y - y0) * i / n; if (this.down) this.apply(dt / n, d / n) }
   }
   press() { this.down = true; this.dwell = 0; this.flick = 0; this.snip = 0; this.lastUp = 0; this.vx = this.vy = 0 }
   release() {
@@ -67,41 +67,42 @@ export class Engine {
     return d;
   }
   /** One small slice of tool contact. Every tool changes the cells under it in its own way. */
-  private apply(dt: number) {
-    const t = TOOL[this.tool], P = this.perks, sp = Math.hypot(this.vx, this.vy), soft0 = this.blade === 'taper' ? 2.6 : 1; let cut = 0, hit = 0, shaved = false, nick = false;
+  private apply(dt: number, ds = 0) {
+    const t = TOOL[this.tool], P = this.perks, sp = Math.hypot(this.vx, this.vy), soft0 = this.blade === 'taper' ? 2.6 : 1; const pass = ds / (t.h * 2), work = dt + ds * .6; let cut = 0, hit = 0, shaved = false, nick = false;
     if (sp < .12) this.dwell += dt; else this.dwell = Math.max(0, this.dwell - dt * 3);
     if (this.vy > .5) this.flick = Math.min(1, this.flick + dt * 5); else this.flick = Math.max(0, this.flick - dt * 6);
     const snipping = this.tool === 'shears' || this.tool === 'thinning';
-    if (snipping) { this.snip -= dt; if (this.snip > 0) return; this.snip = .15 / (1 + P.speed * .15); this.snipT = 0; this.events.push('snip') }
+    if (snipping) { this.snip -= dt + ds / (t.w * (this.tool === 'thinning' ? 1.8 : .7)) * .15; if (this.snip > 0) return; this.snip = .15 / (1 + P.speed * .15); this.snipT = 0; this.events.push('snip') }
     const B = this.box, bw = t.w + .07, bh = t.h + .07; this.box = B ? [Math.min(B[0], this.x - bw), Math.max(B[1], this.x + bw), Math.min(B[2], this.y - bh), Math.max(B[3], this.y + bh)] : [this.x - bw, this.x + bw, this.y - bh, this.y + bh];
     const hot = Math.max(0, this.heat - .75) * 4, mm = this.cutMm();
     for (let k = 0; k < N; k++) {
       if (this.face[k] < .08) continue; const dx = (this.sx[k] - this.x) / t.w, dy = (this.sy[k] - this.y) / t.h;
       if (t.round ? dx * dx + dy * dy > 1 : dx > 1 || dx < -1 || dy > 1 || dy < -1) continue;
       hit++; const l = this.len[k], want = this.target[k], hair = this.masks.hair[k], edge = Math.max(Math.abs(dx), Math.abs(dy));
+      // Cutting depends on how much blade has passed over a hair (pass), not only on time, so a fast stroke clears its whole path.
       // Edge tools are held away from hair that should stay, more firmly with Steady hands.
       const spare = this.assist && hair && want > 1.5 && l > want * .7 && (this.tool === 'trimmer' || this.tool === 'razor' || this.tool === 'foil') && edge > .62 - P.steady * .16;
       switch (this.tool) {
         case 'clipper': {
           const lead = Math.max(0, dy), feather = soft0 * lead * lead * Math.exp(-this.dwell * 4) + this.flick * (1.4 + P.scoop * .5) * lead, to = mm + feather;
-          if (l > to) { const grain = this.vy > -.05 ? 1 : .5, rate = 15 * (1 + P.speed * .2 + P.clipperTier * .22) * grain * (this.wet[k] > .4 ? .55 : 1) * (1 - hot * .6), n = to + (l - to) * Math.exp(-rate * dt * 2.2); cut += this.cut(k, n < to + .06 ? to : n) }
+          if (l > to) { const grain = this.vy > -.05 ? 1 : .5, rate = 15 * (1 + P.speed * .2 + P.clipperTier * .22) * grain * (this.wet[k] > .4 ? .55 : 1) * (1 - hot * .6), n = to + (l - to) * Math.exp(-rate * dt * 2.2 - pass * 9 * (grain < 1 ? .85 : 1) * (this.wet[k] > .4 ? .7 : 1) * (1 - hot * .4)); cut += this.cut(k, n < to + .06 ? to : n) }
           if (hot > .2 && l < 2) { this.red[k] = Math.min(1, this.red[k] + dt * .5); this.dirty = true } break;
         }
-        case 'trimmer': if (!spare && l > .1) { const n = l * Math.exp(-dt * 26 * (1 + P.zero * .3)); cut += this.cut(k, n < .14 ? .1 : n) } break;
-        case 'foil': if (l <= 1.1 && !spare) { if (l > 0) cut += this.cut(k, Math.max(0, l - dt * 4)); this.red[k] = Math.min(1, this.red[k] + dt * (sp < .15 ? .55 : .05)); this.dirty = true } break;
+        case 'trimmer': if (!spare && l > .1) { const n = l * Math.exp(-dt * 26 * (1 + P.zero * .3) - pass * 7); cut += this.cut(k, n < .16 ? .1 : n) } break;
+        case 'foil': if (l <= 1.1 && !spare) { if (l > 0) cut += this.cut(k, Math.max(0, l - dt * 4 - pass * 1.6)); this.red[k] = Math.min(1, this.red[k] + dt * (sp < .15 ? .55 : .05)); this.dirty = true } break;
         case 'razor': {
-          if (spare) break; const wetShave = this.foam[k] > .15; if (l > 3.5 && !wetShave) break; if (l > 0) { cut += this.cut(k, l < .3 ? 0 : l * Math.exp(-dt * 30 * (1 + P.zero * .3))); shaved = true }
+          if (spare) break; const wetShave = this.foam[k] > .15; if (l > 3.5 && !wetShave) break; if (l > 0) { cut += this.cut(k, l < .3 ? 0 : l * Math.exp(-dt * 30 * (1 + P.zero * .3) - pass * 7)); shaved = true }
           if (wetShave) this.foam[k] = Math.max(0, this.foam[k] - dt * 1.5); else this.red[k] = Math.min(1, this.red[k] + dt * .9);
           if (!nick && l < 4 && this.rnd() < dt * (wetShave ? Math.max(0, sp - 1.8) * .02 : .035 + sp * .03) * (1 - P.zero * .22) * 1.4) { nick = true; this.nicks.push({ x: 0, k }) } this.dirty = true; break;
         }
-        case 'shears': if (l > mm) cut += this.cut(k, Math.max(mm, l - (this.wet[k] > .4 ? 15 : 11) * (1 - .3 * edge))); break;
+        case 'shears': if (l > mm) cut += this.cut(k, Math.max(mm, l - Math.max(this.wet[k] > .4 ? 15 : 11, (l - mm) * .7) * (1 - .3 * edge))); break;
         case 'thinning': if (l > 4) { this.density[k] = Math.max(.35, this.density[k] * .85); cut += .4; this.touch(k); this.dirtyHair = true } break;
-        case 'comb': if (l > 3 && sp > .1) { const want2 = this.combAngle(k), d = Math.atan2(Math.sin(want2 - this.angle[k]), Math.cos(want2 - this.angle[k])); this.angle[k] += d * Math.min(1, dt * 9); this.dirtyHair = true } break;
-        case 'spray': this.wet[k] = Math.min(1, this.wet[k] + dt * 1.6); this.lift[k] = Math.max(0, this.lift[k] - dt); this.touch(k); break;
-        case 'dryer': this.wet[k] = Math.max(0, this.wet[k] - dt * 1.3); if (this.wet[k] < .2) this.lift[k] = Math.min(1, this.lift[k] + dt * .8); this.touch(k); break;
-        case 'product': if (l > 5) { this.hold[k] = Math.min(1, this.hold[k] + dt * 1.8); this.touch(k) } break;
-        case 'foam': this.foam[k] = Math.min(1, this.foam[k] + dt * 5); this.dirty = true; break;
-        case 'towel': this.red[k] = Math.max(0, this.red[k] - dt * .55); this.foam[k] = Math.max(0, this.foam[k] - dt * 3); this.dirty = true; break;
+        case 'comb': if (l > 3 && sp > .1) { const want2 = this.combAngle(k), d = Math.atan2(Math.sin(want2 - this.angle[k]), Math.cos(want2 - this.angle[k])); this.angle[k] += d * Math.min(1, work * 9); this.dirtyHair = true } break;
+        case 'spray': this.wet[k] = Math.min(1, this.wet[k] + work * 1.6); this.lift[k] = Math.max(0, this.lift[k] - dt); this.touch(k); break;
+        case 'dryer': this.wet[k] = Math.max(0, this.wet[k] - work * 1.3); if (this.wet[k] < .2) this.lift[k] = Math.min(1, this.lift[k] + dt * .8); this.touch(k); break;
+        case 'product': if (l > 5) { this.hold[k] = Math.min(1, this.hold[k] + work * 1.8); this.touch(k) } break;
+        case 'foam': this.foam[k] = Math.min(1, this.foam[k] + work * 5); this.dirty = true; break;
+        case 'towel': this.red[k] = Math.max(0, this.red[k] - work * .55); this.foam[k] = Math.max(0, this.foam[k] - dt * 3); this.dirty = true; break;
       }
     }
     if (this.tool === 'duster') { const n = this.specks.length; this.specks = this.specks.filter(s => ((s.x - this.x) / t.w) ** 2 + ((s.y - this.y) / t.h) ** 2 > 1); if (n && !this.specks.length) this.pop('Cape’s clean', true) }

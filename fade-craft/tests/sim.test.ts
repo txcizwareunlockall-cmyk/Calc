@@ -32,6 +32,14 @@ describe('guards and lever', () => {
 describe('tools', () => {
   const at = (tool: ToolId, set: (e: Engine) => void = () => {}) => { const e = new Engine(makeClient(1, 20, { seed: 11, styleId: 'mid' })); e.setView('left'); for (let i = 0; i < 90; i++) e.step(dt); e.tool = tool; set(e); let k = -1, b = 9; for (let i = 0; i < N; i++) if (e.face[i] > .5) { const d = Math.hypot(e.sx[i] - .35, e.sy[i] - .1); if (d < b) { b = d; k = i } } e.x = e.sx[k]; e.y = e.sy[k]; e.press(); return { e, k, go: (n: number) => { for (let i = 0; i < n; i++) e.pointer(e.sx[k], e.sy[k] + .0001 * i, dt) } } };
   it('clippers stop at the guard', () => { const { e, k, go } = at('clipper', e => { e.guard = 2; e.lever = 0 }); go(60); expect(e.len[k]).toBeGreaterThan(2.95); expect(e.len[k]).toBeLessThan(3.3) });
+  // 'across' checks the flat part of the blade: its top edge leaves hair up to about 1.5 mm longer on purpose, to blend fades.
+  it('one very fast stroke clears its whole path, in any direction', () => {
+    for (const [name, x0, y0, x1, y1] of [['up', .3, -.2, .3, .75], ['down', .3, .75, .3, -.2], ['across', -.3, .45, .6, .45]] as const) {
+      const e = new Engine(makeClient(1, 20, { seed: 11, styleId: 'mid' })); e.setView('left'); for (let i = 0; i < 90; i++) e.step(dt); e.tool = 'clipper'; e.guard = 2; e.lever = 0; e.x = x0; e.y = y0; e.press(); e.pointer(x1, y1, dt); e.pointer(x1, y1, dt); let worst = 0, n = 0;
+      for (let k = 0; k < N; k++) if (e.face[k] > .3 && e.masks.hair[k] === 1 && (name === 'across' ? e.sy[k] > .395 && e.sy[k] < .465 && e.sx[k] > -.2 && e.sx[k] < .5 : Math.abs(e.sx[k] - .3) < .13 && e.sy[k] > -.1 && e.sy[k] < .65)) { n++; worst = Math.max(worst, e.len[k]) }
+      expect(n, name).toBeGreaterThan(20); expect(worst, name).toBeLessThan(3.6);
+    }
+  });
   it('foil ignores long hair, clears stubble, and reddens skin when held', () => { const { e, k, go } = at('foil'); const was = e.len[k]; go(30); expect(e.len[k]).toBe(was); e.len[k] = .5; e.target.fill(0); go(60); expect(e.len[k]).toBe(0); expect(e.red[k]).toBeGreaterThan(.4) });
   it('dry razor nicks more than a lathered one', () => { const run = (foam: boolean) => { const { e, k, go } = at('razor'); e.target.fill(0); for (let s = 0; s < 8; s++) { e.len.fill(.5); if (foam) e.foam.fill(1); go(30) } void k; return e.nicks.length }; expect(run(false)).toBeGreaterThan(run(true)); expect(run(true)).toBe(0) });
   it('thinning drops density, not length', () => { const { e, k, go } = at('thinning'); const l = e.len[k], d = e.density[k]; go(2); expect(e.len[k]).toBe(l); expect(e.density[k]).toBeCloseTo(d * .85) });
