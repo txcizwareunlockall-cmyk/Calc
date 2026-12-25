@@ -1,9 +1,9 @@
-import type { BladeId, Client, HairCell, ProductId, Score, ToolId, ViewId } from '../types';
+import type { BladeId, Client, DyeId, HairCell, ProductId, Score, ToolId, ViewId } from '../types';
 import { buildGeo, buildMasks, N, thetaOf, U, V, rowYs, type Geo, type Masks } from './head';
-import { GUARDS, guardMm, SHEAR_MM, TOOL } from './data';
+import { DYE, GUARDS, guardMm, SHEAR_MM, TOOL } from './data';
 import { rng } from './clients';
 import { buildTarget } from './target';
-import { scoreCut } from './score';
+import { scoreCut, tolerance } from './score';
 
 export const VIEWS: Record<ViewId, { yaw: number; pitch: number }> = { front: { yaw: 0, pitch: 7 }, left: { yaw: 90, pitch: 6 }, right: { yaw: -90, pitch: 6 }, back: { yaw: 180, pitch: 6 }, top: { yaw: 0, pitch: 58 } };
 export interface Particle { x: number; y: number; vx: number; vy: number; a: number; va: number; len: number; life: number; mist?: boolean }
@@ -11,10 +11,12 @@ export interface Popup { text: string; good: boolean; t: number; x: number; y: n
 export interface Perks { speed: number; cool: number; steady: number; scoop: number; zero: number; clipperTier: number }
 export const NO_PERKS: Perks = { speed: 0, cool: 0, steady: 0, scoop: 0, zero: 0, clipperTier: 0 };
 
+interface Snap { len: Float32Array; density: Float32Array; angle: Float32Array; wet: Float32Array; hold: Float32Array; foam: Float32Array; lift: Float32Array; tint: Float32Array; specks: Engine['specks']; version: number }
+const KEEP = ['len', 'density', 'angle', 'wet', 'hold', 'foam', 'lift', 'tint'] as const;
 /** The whole simulation for one client. No DOM in here, so it can be tested on its own. */
 export class Engine {
   geo: Geo; masks: Masks; target: Float32Array;
-  len = new Float32Array(N); start: Float32Array; density = new Float32Array(N); angle = new Float32Array(N); wet = new Float32Array(N); hold = new Float32Array(N); red = new Float32Array(N); foam = new Float32Array(N); lift = new Float32Array(N);
+  len = new Float32Array(N); start: Float32Array; density = new Float32Array(N); angle = new Float32Array(N); wet = new Float32Array(N); hold = new Float32Array(N); red = new Float32Array(N); foam = new Float32Array(N); tint = new Float32Array(N); dye: DyeId = 'platinum'; dyed = false; lift = new Float32Array(N);
   sx = new Float32Array(N); sy = new Float32Array(N); face = new Float32Array(N);
   view: ViewId = 'front'; yaw = 0; pitch = 7; moving = true;
   tool: ToolId = 'clipper'; blade: BladeId = 'taper'; guard = 4; lever = 0; shear = 4; product: ProductId = 'clay'; assist = true; perks = NO_PERKS;
@@ -22,9 +24,13 @@ export class Engine {
   nicks: { x: number; k: number }[] = []; specks: { x: number; y: number; a: number; l: number }[] = []; parts: Particle[] = []; pops: Popup[] = [];
   /** Patch of the head touched since the last repaint: left, right, bottom, top. Null means repaint it all. */ box: [number, number, number, number] | null = null; all = true; flicks = 0; time = 0; dirty = true; dirtyHair = true; version = 0; events: string[] = []; private rnd: () => number;
 
+  /** Undo steps, newest last, and the moments shown when the cut is played back. */
+  history: Snap[] = []; frames: { len: Float32Array; tint: Float32Array }[] = []; private seen = 0; mirror = false;
+  /** Real clients move about. Lessons and tests keep them still. */
+  still = true; mood = .35; private wob = 0; private nod = 0; private wobAt = 5;
   constructor(public client: Client, target?: Float32Array) {
     this.geo = buildGeo(client.shape); this.masks = buildMasks(client.recession); this.target = target ?? buildTarget(client.style, client.beard, this.masks); this.rnd = rng(client.seed + 7);
-    this.product = client.product ?? 'clay';
+    this.product = client.product ?? 'clay'; this.dye = client.dye ?? 'platinum';
     const { hair, stray } = this.masks, r = this.rnd, grow = 1.25 + r() * .3;
     for (let j = 0; j < V; j++) for (let i = 0; i < U; i++) {
       const k = i + j * U, y = rowYs[j], jit = .88 + r() * .24; this.angle[k] = Math.PI;
@@ -51,18 +57,29 @@ export class Engine {
     const d = Math.hypot(x - this.x, y - this.y), n = this.down ? Math.min(80, Math.max(1, Math.ceil(d / Math.min(.035, TOOL[this.tool].h * .8)))) : 1, x0 = this.x, y0 = this.y;
     for (let i = 1; i <= n; i++) { this.x = x0 + (x - x0) * i / n; this.y = y0 + (y - y0) * i / n; if (this.down) this.apply(dt / n, d / n) }
   }
-  press() { this.down = true; this.dwell = 0; this.flick = 0; this.snip = 0; this.lastUp = 0; this.vx = this.vy = 0 }
+  private snapshot() { const s = { specks: this.specks.slice(), version: this.version } as Snap; for (const f of KEEP) s[f] = this[f].slice(); this.history.push(s); if (this.history.length > 12) this.history.shift() }
+  /** Takes back the last stroke that did something. Nicks and red skin stay: those really happened. */
+  undo() { if (this.down) this.release(); const s = this.history.pop(); if (!s) return false; this.frames.pop(); for (const f of KEEP) this[f].set(s[f]); this.specks = s.specks; this.dyed = this.tint.some(v => v > .02); this.version++; this.seen = this.version; this.dirty = this.dirtyHair = this.all = true; return true }
+  /** Makes the state now the starting point, for lessons that begin part-way through a cut. */
+  begin() { this.start = this.len.slice(); this.history = []; this.frames = []; this.specks = []; this.dirty = this.dirtyHair = this.all = true }
+  /** The length wanted under the tool, or -1 when that patch is already done. */
+  suggest() { let m = -1, over = 0, n = 0; for (let k = 0; k < N; k++) if (this.face[k] > .25 && this.masks.hair[k] && Math.abs(this.sx[k] - this.x) < .12 && Math.abs(this.sy[k] - this.y) < .045) { n++; m = Math.max(m, this.target[k]); over = Math.max(over, this.len[k] - this.target[k]) } return n > 3 && over > 1.5 + m * .12 ? m : -1 }
+  tooShort() { let n = 0; for (let k = 0; k < N; k++) if (this.masks.hair[k] === 1 && this.len[k] < this.target[k] - tolerance(this.target[k]) * .7) n++; return n }
+  /** How much of the top has colour on it, less any painted over the sides. */
+  dyeDone() { let s = 0, n = 0, off = 0, m = 0; for (let k = 0; k < N; k++) { const z = this.masks.zone[k]; if (z === 6 || z === 7) { s += Math.min(1, this.tint[k] * 1.25); n++ } else if (this.masks.hair[k] === 1) { off += this.tint[k]; m++ } } return Math.max(0, s / (n || 1) - Math.max(0, off / (m || 1) - .35) * .6) }
+  press() { this.snapshot(); this.down = true; this.dwell = 0; this.flick = 0; this.snip = 0; this.lastUp = 0; this.vx = this.vy = 0 }
   release() {
     if (this.down && this.tool === 'clipper' && this.lastUp > 0) {
       const need = .55 - this.perks.scoop * .1;
       if (this.vy > need) { this.flicks++; this.pop('Clean flick', true); this.events.push('flick') } else if (this.vy < .08 && this.dwell > .25 && this.lastUp > .02) this.pop('Hard stop: watch for a line', false);
     }
+    if (this.down) { if (this.version === this.seen) this.history.pop(); else { this.seen = this.version; this.frames.push({ len: this.len.slice(), tint: this.tint.slice() }); if (this.frames.length > 48) this.frames = this.frames.filter((_, i) => i % 2 || i > 40) } }
     this.down = false; this.load = 0;
   }
   pop(text: string, good: boolean) { const l = this.pops[this.pops.length - 1]; if (l && l.text === text && l.t < .8) return; this.pops.push({ text, good, t: 0, x: this.x, y: this.y + .15 }); if (this.pops.length > 3) this.pops.shift() }
-  private touch(k: number) { this.dirty = true; if (this.len[k] > 3) this.dirtyHair = true }
+  private touch(k: number) { this.dirty = true; this.version++; if (this.len[k] > 3) this.dirtyHair = true }
   private cut(k: number, to: number) {
-    const was = this.len[k]; if (to >= was) return 0; const d = was - to; this.len[k] = to; this.dirty = true; if (was > 3) this.dirtyHair = true;
+    const was = this.len[k]; if (to >= was) return 0; const d = was - to; this.len[k] = to; this.dirty = true; if (this.mirror) { const m = U - 1 - k % U + k - k % U; if (this.len[m] > to) { this.len[m] = to; this.all = true } } if (was > 3) this.dirtyHair = true;
     if (d > .6 && this.parts.length < 260 && this.rnd() < Math.min(.5, .06 + d * .02)) this.parts.push({ x: this.sx[k], y: this.sy[k], vx: (this.rnd() - .5) * .7 + this.vx * .1, vy: .15 + this.rnd() * .5, a: this.rnd() * 6, va: (this.rnd() - .5) * 14, len: Math.min(18, d), life: 0 });
     return d;
   }
@@ -97,11 +114,12 @@ export class Engine {
         }
         case 'shears': if (l > mm) cut += this.cut(k, Math.max(mm, l - Math.max(this.wet[k] > .4 ? 15 : 11, (l - mm) * .7) * (1 - .3 * edge))); break;
         case 'thinning': if (l > 4) { this.density[k] = Math.max(.35, this.density[k] * .85); cut += .4; this.touch(k); this.dirtyHair = true } break;
-        case 'comb': if (l > 3 && sp > .1) { const want2 = this.combAngle(k), d = Math.atan2(Math.sin(want2 - this.angle[k]), Math.cos(want2 - this.angle[k])); this.angle[k] += d * Math.min(1, work * 9); this.dirtyHair = true } break;
+        case 'comb': if (l > 3 && sp > .1) { const want2 = this.combAngle(k), d = Math.atan2(Math.sin(want2 - this.angle[k]), Math.cos(want2 - this.angle[k])); this.angle[k] += d * Math.min(1, work * 9); this.dirtyHair = true; this.version++ } break;
         case 'spray': this.wet[k] = Math.min(1, this.wet[k] + work * 1.6); this.lift[k] = Math.max(0, this.lift[k] - dt); this.touch(k); break;
         case 'dryer': this.wet[k] = Math.max(0, this.wet[k] - work * 1.3); if (this.wet[k] < .2) this.lift[k] = Math.min(1, this.lift[k] + dt * .8); this.touch(k); break;
         case 'product': if (l > 5) { this.hold[k] = Math.min(1, this.hold[k] + work * 1.8); this.touch(k) } break;
         case 'foam': this.foam[k] = Math.min(1, this.foam[k] + work * 5); this.dirty = true; break;
+        case 'dye': if (hair && l > 1 && this.tint[k] < 1) { this.tint[k] = Math.min(1, this.tint[k] + work * 4.5); this.dyed = true; this.touch(k); this.version++ } break;
         case 'towel': this.red[k] = Math.max(0, this.red[k] - work * .55); this.foam[k] = Math.max(0, this.foam[k] - dt * 3); this.dirty = true; break;
       }
     }
@@ -118,13 +136,20 @@ export class Engine {
   /** Fixed 1/60 s step. */
   step(dt: number) {
     this.time += dt; this.snipT += dt; const v = VIEWS[this.view];
-    if (this.moving) { const dy = ((v.yaw - this.yaw) % 360 + 540) % 360 - 180, dp = v.pitch - this.pitch, q = 1 - Math.exp(-dt * 11); this.yaw += dy * q; this.pitch += dp * q; if (Math.abs(dy) < .3 && Math.abs(dp) < .3) { this.yaw = v.yaw; this.pitch = v.pitch; this.moving = false } this.project(); this.dirty = this.dirtyHair = this.all = true }
+    if (!this.still) this.fidget(dt);
+    if (this.moving) { const Y = v.yaw + this.wob, T = v.pitch + this.nod, dy = ((Y - this.yaw) % 360 + 540) % 360 - 180, dp = T - this.pitch, q = 1 - Math.exp(-dt * 11); this.yaw += dy * q; this.pitch += dp * q; if (Math.abs(dy) < .3 && Math.abs(dp) < .3) { this.yaw = Y; this.pitch = T; this.moving = false } this.project(); this.dirty = this.dirtyHair = this.all = true }
     if (!this.down) { this.heat = Math.max(0, this.heat - dt * .045); this.load = 0 }
     for (const p of this.parts) { p.life += dt; p.vy -= dt * (p.mist ? 1 : 3.4); p.vx *= 1 - dt * 1.5; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.va * dt }
     this.parts = this.parts.filter(p => { if (p.mist) return p.life < .35; if (p.y > -1.12 - Math.abs(p.x) * .16 && p.life < 3) return true; if (Math.abs(p.x) < 1 && this.specks.length < 260 && this.rnd() < .5) this.specks.push({ x: p.x, y: p.y - this.rnd() * .16, a: p.a, l: p.len }); return false });
     for (const p of this.pops) p.t += dt; this.pops = this.pops.filter(p => p.t < 1.4);
   }
+  private fidget(dt: number) {
+    const p = this.client.personality; if (p !== 'Fidgety' && p !== 'Sleepy' || (this.wobAt -= dt) > 0) return;
+    if (this.wob || this.nod) { this.wob = this.nod = 0; this.wobAt = 5 + this.rnd() * 7 } else if (p === 'Fidgety') { this.wob = (this.rnd() < .5 ? -1 : 1) * (7 + this.rnd() * 6); this.wobAt = .5 + this.rnd() * .5 } else { this.nod = 9; this.wobAt = 1.6; this.pop('Zzz…', true) }
+    this.moving = true;
+  }
+  dyeRgb() { return DYE[this.dye].rgb }
   topHold() { let s = 0, n = 0; for (let k = 0; k < N; k++) if (this.masks.zone[k] === 7) { s += this.hold[k]; n++ } return s / (n || 1) }
-  score(): Score { return scoreCut({ len: this.len, density: this.density, target: this.target, masks: this.masks, red: this.red, nicks: this.nicks.length, loose: this.specks.length, productNeeded: !!this.client.product, hold: this.topHold() }) }
+  score(): Score { return scoreCut({ len: this.len, density: this.density, target: this.target, masks: this.masks, red: this.red, nicks: this.nicks.length, loose: this.specks.length, productNeeded: !!this.client.product, hold: this.topHold(), dye: this.client.dye ? (this.dye === this.client.dye ? this.dyeDone() : 0) : undefined }) }
   changed() { let s = 0; for (let k = 0; k < N; k++) s += Math.abs(this.len[k] - this.start[k]); return s / N }
 }

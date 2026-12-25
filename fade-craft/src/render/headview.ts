@@ -1,7 +1,7 @@
 import type { Client } from '../types';
 import { MM, N, U, V, surface, type Geo, type Masks } from '../sim/head';
 import { lenScore } from '../sim/score';
-export interface HairState { len: Float32Array; density: Float32Array; angle?: Float32Array; wet?: Float32Array; hold?: Float32Array; red?: Float32Array; foam?: Float32Array; lift?: Float32Array }
+export interface HairState { len: Float32Array; density: Float32Array; angle?: Float32Array; wet?: Float32Array; hold?: Float32Array; red?: Float32Array; foam?: Float32Array; lift?: Float32Array; tint?: Float32Array; /** Colour of the dye, when there is any on. */ dyeRgb?: [number, number, number] }
 const HW = 1.02, UP = 1.32, DN = 1.46;
 const hash = (a: number, b: number) => { let h = Math.imul(a, 374761393) ^ Math.imul(b, 668265263); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296 };
 const HK = (() => { const a = new Float32Array(N * 4); for (let i = 0; i < a.length; i++) a[i] = hash(i, 91); return a })();
@@ -50,7 +50,7 @@ export class HeadView {
   /** Skin, stubble, foam and redness, straight from the hair arrays. heat paints too-long red and too-short blue. */
   shade(h: HairState, cl: Pick<Client, 'skin' | 'hair' | 'highlight' | 'type'>, heat?: { target: Float32Array; masks: Masks }, box?: [number, number, number, number] | null) {
     const xa = box ? Math.max(0, Math.floor(this.cx + box[0] * this.S)) : 0, xb = box ? Math.min(this.W, Math.ceil(this.cx + box[1] * this.S)) : this.W, ya = box ? Math.max(0, Math.floor(this.cy - box[3] * this.S)) : 0, yb = box ? Math.min(this.H, Math.ceil(this.cy - box[2] * this.S)) : this.H; if (xb <= xa || yb <= ya) return;
-    const { cov, long } = this, [sr, sg, sb] = cl.skin, [hr, hg, hb] = cl.hair, [er, eg, eb] = cl.highlight, D = this.img.data, dark = sr < 150 ? .72 : 1;
+    const { cov, long } = this, [sr, sg, sb] = cl.skin, [ha, hb0, hc] = cl.hair, tint = h.dyeRgb ? h.tint : undefined, dy = h.dyeRgb ?? cl.hair, [er, eg, eb] = cl.highlight, D = this.img.data, dark = sr < 150 ? .72 : 1;
     for (let k = 0; k < N; k++) { const l = h.len[k]; cov[k] = l < .05 ? 0 : h.density[k] * (1 - Math.exp(-(l + .15) / 1.9)); long[k] = Math.min(1, l / 22) }
     const err = heat ? new Float32Array(N) : null; if (heat && err) for (let k = 0; k < N; k++) err[k] = heat.masks.hair[k] ? (1 - lenScore(h.len[k], heat.target[k])) * (h.len[k] > heat.target[k] ? 1 : -1) : heat.masks.stray[k] && h.len[k] > .35 ? .7 : 0;
     const red = h.red, foam = h.foam, wet = h.wet, coil = cl.type > 2 ? 4 : 7;
@@ -61,6 +61,7 @@ export class HeadView {
         const q = cov[k0] * w0 + cov[k1] * w1 + cov[k2] * w2 + cov[k3] * w3;
         if (red) { const e = red[k0] * w0 + red[k1] * w1 + red[k2] * w2 + red[k3] * w3; if (e > .01) { r += (Math.min(255, r * 1.12 + 26) - r) * e; g *= 1 - .36 * e * dark; b *= 1 - .32 * e * dark } }
         if (q > .004) {
+          let hr = ha, hg = hb0, hb = hc; if (tint) { const w = tint[k0] * w0 + tint[k1] * w1 + tint[k2] * w2 + tint[k3] * w3; if (w > .01) { hr += (dy[0] - hr) * w; hg += (dy[1] - hg) * w; hb += (dy[2] - hb) * w } }
           const n = hash((fu * coil) | 0, (fv * 9) | 0), n2 = hash((fu * coil * 1.7) | 0, (fv * 3) | 0), lg = long[k0] * w0 + long[k1] * w1 + long[k2] * w2 + long[k3] * w3, m = Math.min(1, Math.max(0, q + (n - .5) * 1.5 * q * (1 - q))), sh = l * (.62 + .5 * n2) * (1 - .42 * lg), hi = Math.max(0, l - .78) * (1 - lg) * (wet && wet[k0] > .4 ? 1.6 : .8) * n2;
           r += (hr * sh + er * hi - r) * m; g += (hg * sh + eg * hi - g) * m; b += (hb * sh + eb * hi - b) * m;
         }
@@ -85,7 +86,7 @@ export class HeadView {
         const wet = h.wet ? h.wet[c] : 0, L = len * MM * (.85 + h1 * .3) * (type === 4 ? .62 : type === 3 ? .8 : 1), up = Math.min(1, (len < 9 ? .75 : type === 4 ? .95 : type === 3 ? .72 : type === 2 ? .42 : .32) + (h.lift ? h.lift[c] * .3 : 0) + (ca > .5 ? .22 : 0)) * (1 - wet * .55), la = 1 - up * .75;
         const nx = G.nx[c], ny = G.ny[c], nz = G.nz[c], X = G.x[c] + (tx * (h0 - .5)), Y = G.y[c] + uy * (h1 - .5) * .5, Q = G.z[c] + (tz * (h0 - .5)), sag = L * L * .55 * (1 - up);
         const p0 = this.pt(X, Y, Q), p1 = this.pt(X + nx * L * up * .55 + dx * L * la * .45, Y + ny * L * up * .55 + dy * L * la * .45, Q + nz * L * up * .55 + dz * L * la * .45), p2 = this.pt(X + nx * L * up * .75 + dx * L * la, Y + ny * L * up * .75 + dy * L * la - sag, Q + nz * L * up * .75 + dz * L * la);
-        const li = this.vl[c], shade = Math.min(SH - 1, Math.max(0, Math.floor((li - .42) * 5 + (h1 - .5) * 2.6 + (h.hold ? h.hold[c] : 0) * h0 * 2 + (wet > .4 ? (h0 > .7 ? 2 : -1.2) : 0)))), db = Math.min(DB - 1, Math.max(0, Math.floor((p2[2] * .5 + p0[2] * .5 + .95) / 1.9 * DB))), key = db * SH + shade, P = paths[key] ??= new Path2D();
+        const li = this.vl[c], shade = Math.min(SH - 1, Math.max(0, Math.floor((li - .42) * 5 + (h1 - .5) * 2.6 + (h.hold ? h.hold[c] : 0) * h0 * 2 + (wet > .4 ? (h0 > .7 ? 2 : -1.2) : 0)))), db = Math.min(DB - 1, Math.max(0, Math.floor((p2[2] * .5 + p0[2] * .5 + .95) / 1.9 * DB))), key = (db * 2 + (h.dyeRgb && h.tint && h.tint[c] > .12 + h0 * .55 ? 1 : 0)) * SH + shade, P = paths[key] ??= new Path2D();
         const x0 = ox + p0[0] * k, y0 = oy - p0[1] * k, x1 = ox + p1[0] * k, y1 = oy - p1[1] * k, x2 = ox + p2[0] * k, y2 = oy - p2[1] * k;
         if (type === 1 || len < 8) { P.moveTo(x0, y0); P.quadraticCurveTo(x1, y1, x2, y2) }
         else if (type === 4) { const n = Math.max(1, Math.min(4, Math.round(len / 9))), R = k * (.015 + h0 * .008); for (let q = 1; q <= n; q++) { const t = q / n, x = x0 + (x2 - x0) * t + (HK[(c * 4 + q) % HK.length] - .5) * R * 3, y = y0 + (y2 - y0) * t + (HK[(c * 4 + q + 9) % HK.length] - .5) * R * 3; P.moveTo(x + R, y); P.arc(x, y, R, 0, 5) } }
@@ -93,7 +94,7 @@ export class HeadView {
       }
     }
     ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = Math.max(.7, k * (type === 4 ? .011 : type === 3 ? .014 : .0125) * (per === 1 ? 1.7 : 1));
-    for (let q = 0; q < SH * DB; q++) { const P = paths[q]; if (!P) continue; const s = q % SH, t = s / (SH - 1), m = back ? .5 : 1; ctx.strokeStyle = `rgb(${[0, 1, 2].map(i => Math.round((cl.hair[i] * (.55 + t * .6) + (cl.highlight[i] - cl.hair[i]) * t * t * .75) * m)).join(',')})`; ctx.stroke(P) }
+    const own = [cl.hair, cl.highlight], dr = h.dyeRgb ?? cl.hair, dyed = [dr, dr.map(v => Math.min(255, v * 1.3 + 30))]; for (let q = 0; q < SH * DB * 2; q++) { const P = paths[q]; if (!P) continue; const s = q % SH, t = s / (SH - 1), m = back ? .5 : 1, [H, I] = Math.floor(q / SH) % 2 ? dyed : own; ctx.strokeStyle = `rgb(${[0, 1, 2].map(i => Math.round((H[i] * (.55 + t * .6) + (I[i] - H[i]) * t * t * .75) * m)).join(',')})`; ctx.stroke(P) }
     ctx.restore();
   }
   /** Eyes, brows and mouth painted on the surface so they turn with the head. */

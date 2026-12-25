@@ -1,4 +1,4 @@
-import type { BladeId, Branch, ProductId, StyleSpec, ToolId, UpgradeId, VipKind } from '../types';
+import type { BladeId, Branch, DyeId, ProductId, StyleSpec, ToolId, UpgradeId, VipKind } from '../types';
 export interface Guard { id: string; label: string; closed: number; half?: number; open: number }
 export const GUARDS: Guard[] = [
   { id: '0', label: '#0', closed: .5, half: .8, open: 1.5 }, { id: '0.5', label: '#½', closed: 1.5, open: 2.3 }, { id: '1', label: '#1', closed: 3, open: 4 }, { id: '1.5', label: '#1½', closed: 4.5, open: 5.5 },
@@ -27,6 +27,7 @@ export const TOOLS: Tool[] = [
   { id: 'thinning', name: 'Thinning shears', short: 'Thinning', level: 8, w: .13, h: .11, round: true, key: '0', tip: 'Takes out 15% of the bulk with each snip and keeps the length.' },
   { id: 'dryer', name: 'Blow dryer', short: 'Dryer', level: 2, w: .28, h: .25, round: true, key: '-', tip: 'Dries wet hair and adds lift.' },
   { id: 'product', name: 'Styling product', short: 'Product', level: 2, w: .2, h: .18, round: true, key: '=', tip: 'Work it through the top for a finishing bonus.' },
+  { id: 'dye', name: 'Colour brush', short: 'Colour', level: 7, w: .17, h: .15, round: true, key: '\\', tip: 'Brush colour through the hair. Do it after cutting, so none is wasted.' },
   { id: 'towel', name: 'Hot towel', short: 'Towel', level: 5, w: .26, h: .2, round: true, key: '`', tip: 'Calms red skin and softens a beard before a shave.' },
 ];
 export const TOOL = Object.fromEntries(TOOLS.map(t => [t.id, t])) as Record<ToolId, Tool>;
@@ -43,7 +44,12 @@ export const STYLES: StyleSpec[] = [
   S('high', 'High fade', 5, 'high', 'straight', .5, 6, 35, 19, 40), S('edgar', 'Edgar', 6, 'high', 'straight', 0, 6, 25, 25, 25), S('skin', 'Skin fade', 7, 'mid', 'straight', 0, 6, 40, 25, 45),
   S('slick', 'Slick back', 8, 'low', 'straight', 1.5, 13, 70, 55, 70, { slick: true }), S('drop', 'Drop fade', 9, 'mid', 'drop', 0, 10, 40, 25, 45), S('hightaper', 'High taper', 10, 'high', 'taper', 0, 13, 55, 45, 55),
   S('pomp', 'Pompadour', 11, 'mid', 'straight', .5, 10, 70, 35, 90, { slick: true }), S('mullet', 'Mullet taper', 12, 'mid', 'burst', .5, 10, 45, 55, 40, { backMm: 60 }), S('burst', 'Burst fade', 14, 'mid', 'burst', 0, 13, 45, 40, 45, { backMm: 35 }),
+  S('induction', 'Induction cut', 2, 'none', 'straight', 1.5, 1.5, 1.5, 1.5, 1.5), S('caesar', 'Caesar cut', 4, 'low', 'straight', 3, 6, 19, 13, 19), S('ivy', 'Ivy League', 5, 'low', 'taper', 3, 13, 35, 25, 45),
+  S('fro', 'Shaped afro', 6, 'none', 'straight', 25, 25, 35, 30, 30), S('undercut', 'Undercut', 9, 'high', 'straight', 3, 3, 55, 45, 70, { slick: true }), S('hawk', 'Faux hawk', 10, 'mid', 'straight', .5, 6, 45, 35, 45, { hawk: true }),
+  S('quiff', 'Quiff', 11, 'mid', 'taper', .5, 13, 55, 30, 70), S('frofade', 'Fro fade', 13, 'mid', 'drop', 0, 10, 45, 35, 35), S('burstlow', 'Low burst', 15, 'low', 'burst', 0, 10, 35, 30, 35, { backMm: 25 }), S('goldhawk', 'Burst hawk', 18, 'mid', 'burst', 0, 6, 55, 50, 50, { backMm: 45, hawk: true }),
 ];
+export const DYES: { id: DyeId; name: string; rgb: [number, number, number] }[] = [{ id: 'platinum', name: 'Platinum', rgb: [232, 220, 188] }, { id: 'copper', name: 'Copper', rgb: [190, 88, 38] }, { id: 'crimson', name: 'Crimson', rgb: [176, 28, 40] }, { id: 'ocean', name: 'Ocean', rgb: [36, 96, 190] }, { id: 'violet', name: 'Violet', rgb: [124, 62, 186] }, { id: 'emerald', name: 'Emerald', rgb: [28, 140, 92] }, { id: 'rose', name: 'Rose', rgb: [232, 112, 160] }];
+export const DYE = Object.fromEntries(DYES.map(d => [d.id, d])) as Record<DyeId, (typeof DYES)[number]>;
 export const RANKS: [number, string][] = [[1, 'Apprentice'], [6, 'Shop Barber'], [16, 'Fade Specialist'], [26, 'Senior Stylist'], [36, 'Master Barber'], [46, 'Legend']];
 export const rankOf = (l: number) => RANKS.filter(r => l >= r[0]).pop()![1];
 export const xpFor = (l: number) => Math.round(80 + l * 45 + l * l * 3);

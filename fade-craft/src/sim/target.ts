@@ -26,7 +26,9 @@ export function buildTarget(s: StyleSpec, beard: BeardGoal, m: Masks): Float32Ar
     if (s.backMm) v += (s.backMm - v) * ss(122, 150, a) * (1 - ss(.5, .8, y));
     const top = a > 105 ? s.crownMm + (s.topMm - s.crownMm) * ss(.8, .97, y) : s.topMm + (s.fringeMm - s.topMm) * ss(60, 35, a) * (1 - ss(.72, .9, y));
     v += (top - v) * ss(.5, .78, y + (a < 50 ? .3 : 0));
-    if (s.design && th > 58 && th < 116 && Math.abs(y - (.3 + (th - 58) * .0028)) < .026) v = 0;
+    // A hawk keeps its length along the middle and drops away over the sides of the top.
+    if (s.hawk && y > .5) v += (Math.min(v, s.sideMm + 6) - v) * ss(26, 58, Math.min(a, 180 - a)) * (1 - ss(.9, .985, y));
+    if (s.design && th > 58 && th < 116) { const q = .3 + (th - 58) * .0028, on = (at: number) => Math.abs(y - at) < .026; if (s.design === 'line' ? on(q) : s.design === 'double' ? on(q - .07) || on(q + .1) : on(q - .06 + .13 * Math.abs(((th - 58) / 14.5) % 2 - 1))) v = 0 }
     T[k] = v;
   }
   return T;
