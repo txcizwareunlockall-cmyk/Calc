@@ -1,0 +1,11 @@
+import type { ThemeId } from './types';
+export interface Theme { name: string; wall: string; wall2: string; trim: string; dock: string; metal: string; accent: string; accent2: string; card: string; text: string; muted: string; onWall: string; onAccent: string; guides: string[]; dash: number[][] }
+const G = ['#EF4444', '#F59E0B', '#06B6D4', '#A855F7'], D = [[7, 5], [7, 5], [7, 5], [7, 5]];
+export const THEMES: Record<ThemeId, Theme> = {
+  classic: { name: 'Classic heritage', wall: '#1C1917', wall2: '#292524', trim: '#78350F', dock: '#5f2a0c', metal: '#D97706', accent: '#B91C1C', accent2: '#1D4ED8', card: '#F5F0E6', text: '#1F1B18', muted: '#6b645f', onWall: '#F5F0E6', onAccent: '#fff', guides: G, dash: D },
+  studio: { name: 'Minimalist studio', wall: '#F8FAFC', wall2: '#E2E8F0', trim: '#0F172A', dock: '#0F172A', metal: '#94A3B8', accent: '#10B981', accent2: '#334155', card: '#FFFFFF', text: '#0F172A', muted: '#526074', onWall: '#0F172A', onAccent: '#052e1f', guides: G, dash: D },
+  neon: { name: 'Neon midnight', wall: '#09090B', wall2: '#18181B', trim: '#EC4899', dock: '#1d1024', metal: '#22D3EE', accent: '#8B5CF6', accent2: '#FACC15', card: '#141418', text: '#F4F4F5', muted: '#A1A1AA', onWall: '#F4F4F5', onAccent: '#fff', guides: G, dash: D },
+  pastel: { name: 'Pastel Americana', wall: '#ECFDF5', wall2: '#FEF3C7', trim: '#0D9488', dock: '#0b6f66', metal: '#F43F5E', accent: '#F59E0B', accent2: '#0D9488', card: '#FFFDF6', text: '#134E4A', muted: '#57534E', onWall: '#134E4A', onAccent: '#2b1a00', guides: G, dash: D },
+  access: { name: 'High contrast', wall: '#000000', wall2: '#1a1a1a', trim: '#ffffff', dock: '#000000', metal: '#F0E442', accent: '#56B4E9', accent2: '#E69F00', card: '#ffffff', text: '#000000', muted: '#333333', onWall: '#ffffff', onAccent: '#000', guides: ['#E69F00', '#56B4E9', '#F0E442', '#CC79A7'], dash: [[], [2, 5], [11, 6], [11, 5, 2, 5]] },
+};
+export function applyTheme(id: ThemeId) { const t = THEMES[id], s = document.documentElement.style; for (const k of ['wall', 'wall2', 'trim', 'dock', 'metal', 'accent', 'accent2', 'card', 'text', 'muted', 'onWall', 'onAccent'] as const) s.setProperty('--' + k, t[k]); document.querySelector('meta[name=theme-color]')?.setAttribute('content', t.wall) }
