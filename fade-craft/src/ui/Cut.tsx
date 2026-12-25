@@ -1,18 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Scene } from '../render/scene';
 import { THEMES } from '../themes';
 import { GUARDS, guardMm, PRODUCTS, SHEAR_MM, TOOL, TOOLS } from '../sim/data';
 import { VIEWS } from '../sim/engine';
 import { engine, finish, rescore, setBlade, setGuard, setLever, setProduct, setTool, setView, tick, turn, TUT } from '../store/game';
 import { useEco, useShop, useSim, useUI } from '../store/stores';
-import type { ViewId } from '../types';
+import type { ToolId, ViewId } from '../types';
 import { Portrait } from './Portrait';
 import { ToolIcon } from './Icons';
 import { sound } from '../audio';
 const VN: [ViewId, string][] = [['front', 'Front'], ['left', 'Left'], ['back', 'Back'], ['right', 'Right'], ['top', 'Top']];
 const STEP = 1 / 60;
+type Menu = null | 'client' | 'view' | 'tool' | 'size' | 'help' | 'score';
 export function Cut() {
-  const cv = useRef<HTMLCanvasElement>(null), scene = useRef<Scene | null>(null), [zoomed, setZoomed] = useState(false);
+  const cv = useRef<HTMLCanvasElement>(null), scene = useRef<Scene | null>(null), [zoomed, setZoomed] = useState(false), [menu, setMenu] = useState<Menu>(null);
   const u = useUI(), c = u.client!, view = useSim(s => s.view);
   useEffect(() => {
     const e = engine; if (!cv.current || !e) return; const canvas = cv.current, sc = scene.current = new Scene(canvas, e); let raf = 0, last = performance.now(), acc = 0, px = 0, py = 0, pid = -1, pan: { x: number; y: number } | null = null, rs = 0;
@@ -31,42 +32,46 @@ export function Cut() {
     const key = (ev: KeyboardEvent) => { const U = useUI.getState(); if (U.result || (ev.target as HTMLElement).closest('input,textarea')) return; const k = ev.key.toLowerCase(), t = TOOLS.find(x => x.key === ev.key); if (t) setTool(t.id); else if (k === 'q') setLever(e.lever - .05); else if (k === 'e') setLever(e.lever + .05); else if (k === '[') setGuard((e.tool === 'shears' ? e.shear : e.guard) - 1); else if (k === ']') setGuard((e.tool === 'shears' ? e.shear : e.guard) + 1); else if (k === 'tab') { ev.preventDefault(); useUI.setState({ guides: !U.guides }) } else if (k === 'a') turn(-1); else if (k === 'd') turn(1); else if (k === 'w') setView(e.view === 'top' ? 'front' : 'top'); else if (k === 'h') useUI.setState({ heatmap: !U.heatmap }); else if (k === 'r') { sc.zoom = 1; sc.panX = sc.panY = 0; setZoomed(false); setView('front') } else if (k === 'enter') { ev.preventDefault(); if (U.confirm) finish(); else useUI.setState({ confirm: true }) } else if (k === 'escape' && U.confirm) useUI.setState({ confirm: false }) };
     addEventListener('keydown', key); return () => { cancelAnimationFrame(raf); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', hidden); sound.tool('', false, 0, 0); canvas.removeEventListener('pointerdown', dn); canvas.removeEventListener('pointermove', mv); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('wheel', wh); canvas.removeEventListener('contextmenu', no) };
   }, []);
+  useEffect(() => { if (!menu) return; const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(null) }; addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [menu]);
   const zoom = () => { const s = scene.current; if (!s) return; const z = !zoomed; s.zoom = z ? 1.5 : 1; s.panX = 0; s.panY = z ? 30 : 0; setZoomed(z) };
   const blue = u.blueprint && !u.earOnly;
+  const flip = (m: Menu) => setMenu(menu === m ? null : m), tool = useSim(s => s.tool), size = useSizeLabel();
+  const Bar = ({ id, label, value, children }: { id: Menu; label: string; value: string; children?: React.ReactNode }) => <button aria-expanded={menu === id} onClick={() => flip(id)}>{children}<b>{value}</b><span>{label}</span></button>;
   return <div className="cut">
-    {u.tut >= 0 ? <section className="request paper tut" role="status"><b>First cut, tip {u.tut + 1} of {TUT.length}</b><p>{TUT[u.tut]}</p><button className="link" onClick={() => useUI.setState({ tut: -1 })}>Skip tips</button></section> : <Request />}
+    <Top open={menu === 'score'} onScore={() => flip('score')} />
+    {u.tut >= 0 && <section className="tut" role="status"><p><b>Tip {u.tut + 1} of {TUT.length}.</b> {TUT[u.tut]}</p><button className="link" onClick={() => useUI.setState({ tut: -1 })}>Skip</button></section>}
     <div className="stage">
-      <canvas ref={cv} className="view" aria-label="Barber chair" />
-      {blue && <div className="blue"><Portrait engine={engine} size={92} yaw={VIEWS[view].yaw} pitch={VIEWS[view].pitch} target /><span>Goal</span></div>}
-      <div className="side">
-        {!u.earOnly && <><button aria-pressed={u.guides} onClick={() => useUI.setState({ guides: !u.guides })}>Guide</button><button aria-pressed={u.heatmap} onClick={() => useUI.setState({ heatmap: !u.heatmap })}>Check</button><button aria-pressed={u.blueprint} onClick={() => useUI.setState({ blueprint: !u.blueprint })}>Goal</button></>}
-        <button aria-pressed={zoomed} onClick={zoom}>Zoom</button>
-      </div>
+      <canvas ref={cv} className="view" aria-label="Barber chair" onPointerDown={() => setMenu(null)} />
+      {blue && <div className="blue"><Portrait engine={engine} size={78} yaw={VIEWS[view].yaw} pitch={VIEWS[view].pitch} target /><span>Goal</span></div>}
+      <button className="turn l" aria-label="Turn left" onClick={() => turn(-1)}>‹</button><button className="turn r" aria-label="Turn right" onClick={() => turn(1)}>›</button>
       {u.heatmap && !u.earOnly && <div className="legend"><i style={{ background: '#e63c32' }} />Too long<i style={{ background: '#3278eb' }} />Too short</div>}
-      <div className="views"><button aria-label="Turn left" onClick={() => turn(-1)}>‹</button>{VN.map(([id, n]) => <button key={id} aria-pressed={view === id} onClick={() => setView(id)}>{n}</button>)}<button aria-label="Turn right" onClick={() => turn(1)}>›</button></div>
+      {menu && <section className={'pop paper ' + menu} aria-label="Menu">
+        {menu === 'client' && <Request />}
+        {menu === 'view' && <><h3>Turn the head</h3><div className="grid">{VN.map(([id, n]) => <button key={id} aria-pressed={view === id} onClick={() => { setView(id); setMenu(null) }}>{n}</button>)}<button aria-pressed={zoomed} onClick={() => { zoom(); setMenu(null) }}>Zoom in</button></div></>}
+        {menu === 'tool' && <Tools done={() => setMenu(null)} />}
+        {menu === 'size' && <Size />}
+        {menu === 'help' && <><h3>Help while cutting</h3>{u.earOnly ? <p>Ear-only mode is on, so there are no guides for this cut.</p> : ([['guides', 'Guide lines', 'Shows where each guard goes.'], ['heatmap', 'Check my work', 'Red is too long, blue is too short.'], ['blueprint', 'Goal picture', 'A small picture of the finished cut.']] as const).map(([k, n, t]) => <label className="switch" key={k}><input type="checkbox" checked={u[k]} onChange={e => useUI.setState({ [k]: e.target.checked })} /><span><b>{n}</b><span>{t}</span></span></label>)}</>}
+        {menu === 'score' && <Scores />}
+      </section>}
       {u.confirm && <div className="ask" role="dialog" aria-modal="true"><div className="paper"><h2>Finish the cut?</h2><p>{c.name} will check the mirror and pay.</p><div className="row"><button className="btn" onClick={() => useUI.setState({ confirm: false })}>Keep cutting</button><button className="btn main" autoFocus onClick={() => { useUI.setState({ confirm: false }); finish() }}>Finish</button></div></div></div>}
     </div>
-    <Dock /><Stats />
+    <nav className="bar5" aria-label="Menus"><Bar id="client" label="Client" value={c.name} /><Bar id="view" label="View" value={VN.find(v => v[0] === view)![1]} /><Bar id="tool" label="Tool" value={TOOL[tool].short}><ToolIcon id={tool} /></Bar><Bar id="size" label="Size" value={size} /><Bar id="help" label="Help" value={u.heatmap && !u.earOnly ? 'Checking' : 'Guides'} /></nav>
   </div>;
 }
-function Request() { const c = useUI(s => s.client)!, ear = useUI(s => s.earOnly), b = useUI(s => s.battle), [open, setOpen] = useState(() => innerWidth >= 900 && innerHeight > 520);
-  return <section className="request paper"><button className="rq" onClick={() => setOpen(!open)} aria-expanded={open}><b>{c.name}</b><span>{b ? `Battle, round ${b.round} of 3` : c.vip ? 'VIP' : c.personality}</span><span className="style">{c.signature ?? c.style.name}</span><span className="more">{open ? 'Hide' : 'Details'}</span></button>{open && <><p className="say">“{c.dialogue}”</p>{!ear && <ul>{c.specs.map(s => <li key={s}>{s}</li>)}</ul>}</>}</section> }
-function Stats() {
-  const { score, left, total, heat, redness } = useSim(), e = useEco(), ui = useUI(), t = score?.total ?? 0, pct = total ? left / total : 1;
-  return <aside className="stats"><div className="score"><strong>{Math.round(t)}<small>%</small></strong><div className="bars">{([['Length', score?.length], ['Blend', score?.blend], ['Sides match', score?.symmetry], ['Line-up', score?.lineup], ['Clean', score?.safety]] as const).map(([n, v]) => <div key={n} className="bar"><span>{n}</span><i><b style={{ width: `${(v ?? 0) * 100}%` }} /></i></div>)}</div></div>
-    {score && <p className="note">{score.note}</p>}
-    <div className="meters">{total > 0 && <Meter n={`Time ${Math.floor(Math.max(0, left) / 60)}:${String(Math.floor(Math.max(0, left)) % 60).padStart(2, '0')}`} v={pct} bad={pct < .2} />}<Meter n="Heat" v={heat} bad={heat > .75} /><Meter n="Redness" v={redness} bad={redness > .3} /></div>
-    <div className="purse"><span>${e.cash}</span><span>Level {e.level}</span></div><button className="btn main" onClick={() => useUI.setState({ confirm: true })} disabled={ui.confirm}>Finish</button></aside>;
+function useSizeLabel() { const s = useSim(); return s.tool === 'clipper' ? GUARDS[s.guard].label : s.tool === 'shears' ? `${SHEAR_MM[s.shear]} mm` : s.tool === 'product' ? { clay: 'Clay', pomade: 'Pomade', salt: 'Sea salt' }[s.product] : 'None' }
+function Request() { const c = useUI(s => s.client)!, ear = useUI(s => s.earOnly), b = useUI(s => s.battle);
+  return <><h3>{c.name}: {c.signature ?? c.style.name}</h3><p className="mute">{b ? `Battle, round ${b.round} of 3` : c.vip ? 'VIP, needs 85%' : c.personality}</p><p className="say">“{c.dialogue}”</p>{!ear && <ul>{c.specs.map(s => <li key={s}>{s}</li>)}</ul>}</> }
+function Top({ open, onScore }: { open: boolean; onScore: () => void }) {
+  const { score, left, total, heat, redness } = useSim(), confirm = useUI(u => u.confirm), warn = heat > .75 ? 'Clippers are hot' : redness > .3 ? 'Skin is getting red' : '';
+  return <header className="hud"><button className="pct" aria-expanded={open} onClick={onScore}><strong>{Math.round(score?.total ?? 0)}%</strong><span>Score</span></button><div className="mid">{total > 0 && <Meter n={`Time ${Math.floor(Math.max(0, left) / 60)}:${String(Math.floor(Math.max(0, left)) % 60).padStart(2, '0')}`} v={left / total} bad={left / total < .2} />}{warn && <b className="warn" role="status">{warn}</b>}</div><button className="btn main" onClick={() => useUI.setState({ confirm: true })} disabled={confirm}>Finish</button></header>;
 }
+function Scores() { const { score, heat, redness } = useSim();
+  return <><h3>How it’s going</h3><div className="bars">{([['Length', score?.length], ['Blend', score?.blend], ['Sides match', score?.symmetry], ['Line-up', score?.lineup], ['Clean', score?.safety]] as const).map(([n, v]) => <div key={n} className="bar"><span>{n}</span><i><b style={{ width: `${(v ?? 0) * 100}%` }} /></i></div>)}</div>{score && <p>{score.note}</p>}<div className="two"><Meter n="Clipper heat" v={heat} bad={heat > .75} /><Meter n="Redness" v={redness} bad={redness > .3} /></div></> }
 const Meter = ({ n, v, bad }: { n: string; v: number; bad: boolean }) => <div className={'meter' + (bad ? ' bad' : '')}><span>{n}</span><i><b style={{ width: `${Math.min(1, Math.max(0, v)) * 100}%` }} /></i></div>;
-function Dock() {
-  const s = useSim(), L = useEco(e => e.level), sand = useUI(u => u.sandbox), t = TOOL[s.tool], g = GUARDS[s.guard];
-  return <div className="dock"><div className="opts">
-    {s.tool === 'clipper' ? <><div className="chips" role="group" aria-label="Guard">{GUARDS.map((x, i) => <button key={x.id} aria-pressed={i === s.guard} onClick={() => setGuard(i)}>{x.label}</button>)}</div>
-      <label className="lever"><span>Lever <b>{guardMm(g, s.lever).toFixed(1)} mm</b></span><input type="range" min="0" max="1" step=".01" value={s.lever} disabled={g.closed === g.open} onChange={e => setLever(+e.target.value)} /></label>
-      <div className="chips blade" role="group" aria-label="Blade"><button aria-pressed={s.blade === 'taper'} onClick={() => setBlade('taper')}>Taper blade</button><button aria-pressed={s.blade === 'fade'} onClick={() => setBlade('fade')}>Fade blade</button></div></>
-      : s.tool === 'shears' ? <div className="chips" role="group" aria-label="Cut down to">{SHEAR_MM.map((x, i) => <button key={x} aria-pressed={i === s.shear} onClick={() => setGuard(i)}>{x} mm</button>)}</div>
-        : s.tool === 'product' ? <div className="chips" role="group" aria-label="Product">{PRODUCTS.map(p => <button key={p.id} aria-pressed={p.id === s.product} onClick={() => setProduct(p.id)}>{p.name}</button>)}</div> : null}
-    <p className="tip">{t.tip}</p></div>
-    <div className="belt" role="group" aria-label="Tools">{TOOLS.map(x => { const lock = x.level > L && !sand; return <button key={x.id} aria-pressed={x.id === s.tool} className={lock ? 'lock' : ''} onClick={() => setTool(x.id)}><ToolIcon id={x.id} /><span>{lock ? `Level ${x.level}` : x.short}</span></button> })}</div></div>;
-}
+const KINDS: [string, ToolId[]][] = [['Cut', ['clipper', 'shears', 'thinning']], ['Edges and shave', ['trimmer', 'foil', 'foam', 'razor', 'towel']], ['Finish', ['comb', 'spray', 'dryer', 'product', 'duster']]];
+function Tools({ done }: { done: () => void }) { const cur = useSim(s => s.tool), L = useEco(e => e.level), sand = useUI(u => u.sandbox);
+  return <>{KINDS.map(([n, ids]) => <div key={n}><h3>{n}</h3><div className="belt">{ids.map(id => { const x = TOOL[id], lock = x.level > L && !sand; return <button key={id} aria-pressed={id === cur} className={lock ? 'lock' : ''} onClick={() => { setTool(id); if (!lock) done() }}><ToolIcon id={id} /><span>{lock ? `Level ${x.level}` : x.short}</span></button> })}</div></div>)}</> }
+function Size() { const s = useSim(), g = GUARDS[s.guard];
+  return <>{s.tool === 'clipper' ? <><h3>Guard</h3><div className="grid five">{GUARDS.map((x, i) => <button key={x.id} aria-pressed={i === s.guard} onClick={() => setGuard(i)}>{x.label}</button>)}</div><label className="lever"><span>Lever: cuts to <b>{guardMm(g, s.lever).toFixed(1)} mm</b></span><input type="range" min="0" max="1" step=".01" value={s.lever} disabled={g.closed === g.open} onChange={e => setLever(+e.target.value)} /></label><h3>Blade</h3><div className="grid two"><button aria-pressed={s.blade === 'taper'} onClick={() => setBlade('taper')}>Taper, softer</button><button aria-pressed={s.blade === 'fade'} onClick={() => setBlade('fade')}>Fade, closer</button></div></>
+    : s.tool === 'shears' ? <><h3>Cut down to</h3><div className="grid four">{SHEAR_MM.map((x, i) => <button key={x} aria-pressed={i === s.shear} onClick={() => setGuard(i)}>{x} mm</button>)}</div></>
+      : s.tool === 'product' ? <><h3>Product</h3><div className="grid">{PRODUCTS.map(p => <button key={p.id} aria-pressed={p.id === s.product} onClick={() => setProduct(p.id)}>{p.name}</button>)}</div></> : <h3>{TOOL[s.tool].name}</h3>}<p className="mute">{s.tool === 'clipper' || s.tool === 'shears' || s.tool === 'product' ? '' : 'This tool has no sizes. '}{TOOL[s.tool].tip}</p></> }

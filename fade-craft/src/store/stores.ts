@@ -10,7 +10,7 @@ export interface ShopState { upgrades: Record<UpgradeId, number>; signatures: Si
 export const SHOP0: ShopState = { upgrades: { clippers: 0, chair: 0, lights: 0, decor: 0, staff: 0 }, signatures: [] };
 export const useShop = create<ShopState>(() => structuredClone(SHOP0));
 export interface Result { score: Score; client: Client; pay: number; tip: number; extra: { label: string; amount: number }[]; xp: number; leveled: number; line: string; ok: boolean; timeout: boolean; battle?: { round: number; you: number; rival: number; wins: [number, number]; done: boolean }; sandbox: boolean }
-export type Panel = null | 'upgrades' | 'skills' | 'signatures' | 'settings';
+export type Panel = null | 'modes' | 'upgrades' | 'skills' | 'signatures' | 'settings';
 export interface UIState { screen: 'shop' | 'cut'; panel: Panel; guides: boolean; heatmap: boolean; blueprint: boolean; earOnly: boolean; theme: ThemeId; volume: number; music: boolean; quality: number; assist: boolean; client: Client | null; next: Client[]; result: Result | null; event: EventKind; eventLeft: number; toast: string; tut: number; sandbox: boolean; battle: { round: number; wins: [number, number] } | null; confirm: boolean; vipDue: VipKind | null }
 export const PREFS = ['guides', 'blueprint', 'earOnly', 'theme', 'volume', 'music', 'quality', 'assist'] as const;
 export const useUI = create<UIState>(() => ({ screen: 'shop', panel: null, guides: true, heatmap: false, blueprint: true, earOnly: false, theme: 'classic', volume: .7, music: true, quality: 1, assist: true, client: null, next: [], result: null, event: 'none', eventLeft: 0, toast: '', tut: -1, sandbox: false, battle: null, confirm: false, vipDue: null }));
