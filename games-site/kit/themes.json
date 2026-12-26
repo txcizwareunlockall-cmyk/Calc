@@ -1729,7 +1729,8 @@
    "bg": "repeating-linear-gradient(172deg,rgba(255,255,255,.05) 0 16px,transparent 16px 40px),linear-gradient(180deg,#34343c,#0c0c10)",
    "d": "#33333c",
    "f": "#a8201a",
-   "fi": "#fff"
+   "fi": "#fff",
+   "h": "#eae6da"
   }
  },
  "snow-globe": {
@@ -1891,7 +1892,7 @@
    "#c8142a"
   ],
   "goInk": "#ffffff",
-  "title": "#c8142a",
+  "title": "#ffffff",
   "shape": "round",
   "pattern": "dots",
   "loot": "Winnings",
@@ -1903,7 +1904,691 @@
    "sh": "inset 0 0 0 5px #fff,inset 0 0 0 6.5px #c8142a",
    "bar": "#ffffff",
    "bg": "repeating-conic-gradient(from 45deg,#c8142a 0 25%,#b01024 0 50%) 0 0/26px 26px",
-   "hud": "#ffffff"
+   "hud": "#ffffff",
+   "css": "#result .note,#result .txt{color:#fff!important}"
+  }
+ },
+ "zen-rake": {
+  "font": "shippori-mincho",
+  "adj": 92,
+  "line": "#4a4438",
+  "menu": [
+   "#ece4d2",
+   "#ddd2ba",
+   "#ccbfa2"
+  ],
+  "accent": [
+   "#5a6a4a",
+   "#5a6a4a",
+   "#5a6a4a"
+  ],
+  "go": [
+   "#4a5a3c",
+   "#4a5a3c",
+   "#4a5a3c"
+  ],
+  "goInk": "#f6f0e0",
+  "title": "#4a4438",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Pebbles",
+  "ui": {
+   "p": "#f8f3e6",
+   "i": "#4a4438",
+   "r": 3,
+   "b": 1,
+   "sh": "0 3px 10px rgba(74,68,56,.16)",
+   "bar": "#ece4d2",
+   "bg": "repeating-radial-gradient(circle at 80% 10%,rgba(74,68,56,.08) 0 1px,transparent 1px 11px),#e8dfca"
+  }
+ },
+ "message-bottle": {
+  "font": "im-fell-english-sc",
+  "adj": 116,
+  "line": "#3a2e20",
+  "menu": [
+   "#e8d8b0",
+   "#d8c494",
+   "#c4ac78"
+  ],
+  "accent": [
+   "#1f5a6a",
+   "#1f5a6a",
+   "#1f5a6a"
+  ],
+  "go": [
+   "#1f5a6a",
+   "#1f5a6a",
+   "#1f5a6a"
+  ],
+  "goInk": "#f6eccc",
+  "title": "#7a2a1a",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Shillings",
+  "ui": {
+   "p": "#f2e4c0",
+   "i": "#3a2e20",
+   "r": 2,
+   "b": 2,
+   "sh": "inset 0 0 18px rgba(120,80,30,.28)",
+   "bar": "#d8c494",
+   "bg": "radial-gradient(circle at 50% 40%,#ecdcb4,#cdb684)"
+  }
+ },
+ "clock-out": {
+  "font": "josefin-sans",
+  "adj": 112,
+  "line": "#d8b050",
+  "menu": [
+   "#12242a",
+   "#0c1a20",
+   "#081216"
+  ],
+  "accent": [
+   "#1f5a5a",
+   "#1f5a5a",
+   "#1f5a5a"
+  ],
+  "go": [
+   "#d8b050",
+   "#d8b050",
+   "#d8b050"
+  ],
+  "goInk": "#0c1a20",
+  "title": "#f0cc70",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Overtime",
+  "ui": {
+   "p": "#14292f",
+   "i": "#f4e8c8",
+   "r": 0,
+   "b": 2,
+   "sh": "inset 0 0 0 4px #14292f,inset 0 0 0 5px #d8b050",
+   "bar": "#0c1a20",
+   "bg": "repeating-conic-gradient(from 0deg at 50% 110%,#1a353c 0 6deg,#10232a 6deg 12deg)",
+   "d": "#28434a"
+  }
+ },
+ "loose-change": {
+  "font": "smythe",
+  "adj": 118,
+  "line": "#2a2420",
+  "menu": [
+   "#5a3a28",
+   "#48301f",
+   "#352214"
+  ],
+  "accent": [
+   "#8a5a34",
+   "#8a5a34",
+   "#8a5a34"
+  ],
+  "go": [
+   "#d8a040",
+   "#d8a040",
+   "#d8a040"
+  ],
+  "goInk": "#2a1a0c",
+  "title": "#f0d090",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Change",
+  "ui": {
+   "p": "#f4e6c8",
+   "i": "#2a2420",
+   "r": 40,
+   "b": 2.5,
+   "sh": "inset 0 0 0 3px #f4e6c8,inset 0 0 0 4.5px #b88a4a",
+   "bar": "#2e1d11",
+   "bi": "#f0d8a8",
+   "bg": "repeating-linear-gradient(88deg,rgba(0,0,0,.13) 0 2px,transparent 2px 13px),#6a4630",
+   "h": "#f4dcaa",
+   "hud": "#f8e4b8",
+   "css": "#result .note,#result .txt{color:#f8e4b8!important}"
+  }
+ },
+ "zipline-zoo": {
+  "font": "fredoka",
+  "adj": 104,
+  "line": "#2a4a3a",
+  "menu": [
+   "#dff0b8",
+   "#c8e49a",
+   "#aed47c"
+  ],
+  "accent": [
+   "#2a8a6a",
+   "#2a8a6a",
+   "#2a8a6a"
+  ],
+  "go": [
+   "#ff8a3a",
+   "#ff8a3a",
+   "#ff8a3a"
+  ],
+  "goInk": "#ffffff",
+  "title": "#ff7a2a",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Peanuts",
+  "ui": {
+   "p": "#fffdf0",
+   "i": "#2a4a3a",
+   "r": 24,
+   "b": 0,
+   "sh": "0 6px 0 rgba(42,74,58,.18)",
+   "bar": "#2a8a6a",
+   "bi": "#ffffff",
+   "bg": "radial-gradient(circle at 15% 10%,#f4ffd0 0 60px,transparent 61px),radial-gradient(circle at 90% 70%,#a8dc80 0 120px,transparent 121px),#c4e898"
+  }
+ },
+ "dig-site": {
+  "font": "chelsea-market",
+  "adj": 91,
+  "line": "#3a2418",
+  "menu": [
+   "#e0b070",
+   "#cc9450",
+   "#a8703a"
+  ],
+  "accent": [
+   "#7a4a2a",
+   "#7a4a2a",
+   "#7a4a2a"
+  ],
+  "go": [
+   "#e8c040",
+   "#e8c040",
+   "#e8c040"
+  ],
+  "goInk": "#3a2418",
+  "title": "#8a3a1a",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Grants",
+  "ui": {
+   "p": "#f6e6c0",
+   "i": "#3a2418",
+   "r": 8,
+   "b": 2.5,
+   "sh": "0 4px 0 #3a2418",
+   "bar": "#5a3420",
+   "bi": "#f6e6c0",
+   "bg": "linear-gradient(180deg,#d8a058 0 22%,#b87a40 22% 48%,#96582e 48% 76%,#6e3e22 76%)",
+   "hud": "#3a2418",
+   "css": "#result .note,#result .txt{color:#fff4dc!important}"
+  }
+ },
+ "kite-weather": {
+  "font": "yuji-syuku",
+  "adj": 108,
+  "line": "#1f2f4a",
+  "menu": [
+   "#f0e6cc",
+   "#e4d6b4",
+   "#d4c298"
+  ],
+  "accent": [
+   "#2a4a7a",
+   "#2a4a7a",
+   "#2a4a7a"
+  ],
+  "go": [
+   "#c8402a",
+   "#c8402a",
+   "#c8402a"
+  ],
+  "goInk": "#fff4dc",
+  "title": "#c8402a",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Festival money",
+  "ui": {
+   "p": "#f8f0da",
+   "i": "#1f2f4a",
+   "r": 0,
+   "b": 2,
+   "sh": "none",
+   "bar": "#2a4a7a",
+   "bi": "#f8f0da",
+   "bg": "linear-gradient(180deg,#8ab0c8 0,#e8dcc0 46%,#f0e6cc)"
+  }
+ },
+ "pinball-garden": {
+  "font": "rosarivo",
+  "adj": 106,
+  "line": "#3a4a2a",
+  "menu": [
+   "#f4f0dc",
+   "#e8e4c8",
+   "#d8d4b0"
+  ],
+  "accent": [
+   "#8a4a6a",
+   "#8a4a6a",
+   "#8a4a6a"
+  ],
+  "go": [
+   "#4a7a3a",
+   "#4a7a3a",
+   "#4a7a3a"
+  ],
+  "goInk": "#fbf8e8",
+  "title": "#3a5a2a",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Seeds",
+  "ui": {
+   "p": "#fcfaee",
+   "i": "#3a4a2a",
+   "r": 8,
+   "b": 1.5,
+   "sh": "inset 0 0 0 4px #fcfaee,inset 0 0 0 5px #8aa06a66",
+   "bar": "#e8e4c8",
+   "bg": "#f0ecd4",
+   "css": ".btn,b,.price{font-weight:700;-webkit-text-stroke:.5px currentColor}"
+  }
+ },
+ "needle-drop": {
+  "font": "shrikhand",
+  "adj": 90,
+  "line": "#2a1430",
+  "menu": [
+   "#ffb84a",
+   "#ff8a4a",
+   "#f0607a"
+  ],
+  "accent": [
+   "#7a2a8a",
+   "#7a2a8a",
+   "#7a2a8a"
+  ],
+  "go": [
+   "#2a1430",
+   "#2a1430",
+   "#2a1430"
+  ],
+  "goInk": "#ffd86a",
+  "title": "#fff0c8",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Royalties",
+  "ui": {
+   "p": "#fff2d8",
+   "i": "#2a1430",
+   "r": 20,
+   "b": 0,
+   "sh": "0 5px 0 rgba(42,20,48,.35)",
+   "bar": "#2a1430",
+   "bi": "#ffd86a",
+   "bg": "repeating-radial-gradient(circle at 100% 0,#ffb84a 0 34px,#ff8a4a 34px 68px,#f0607a 68px 102px,#a83a8a 102px 136px)",
+   "hud": "#fff0c8",
+   "css": "#result .note{background:#fff2d8;border-radius:14px;padding:6px 10px}#result .txt{color:#fff2d8!important}"
+  }
+ },
+ "knight-school": {
+  "font": "cormorant-sc",
+  "adj": 112,
+  "line": "#2a2620",
+  "menu": [
+   "#e8e0d0",
+   "#d8cdb8",
+   "#c4b69c"
+  ],
+  "accent": [
+   "#5a3a2a",
+   "#5a3a2a",
+   "#5a3a2a"
+  ],
+  "go": [
+   "#2a2620",
+   "#2a2620",
+   "#2a2620"
+  ],
+  "goInk": "#f4ecd8",
+  "title": "#2a2620",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Crowns",
+  "ui": {
+   "p": "#f8f2e4",
+   "i": "#2a2620",
+   "r": 3,
+   "b": 1.5,
+   "sh": "inset 0 0 0 3px #f8f2e4,inset 0 0 0 4px #2a262055",
+   "bar": "#2a2620",
+   "bi": "#f4ecd8",
+   "bg": "repeating-conic-gradient(#e0d4bc 0 25%,#ece4d2 0 50%) 0 0/60px 60px"
+  }
+ },
+ "iron-out": {
+  "font": "oleo-script",
+  "adj": 114,
+  "line": "#2a3a4a",
+  "menu": [
+   "#c8ecec",
+   "#a8dede",
+   "#88cccc"
+  ],
+  "accent": [
+   "#e85a6a",
+   "#e85a6a",
+   "#e85a6a"
+  ],
+  "go": [
+   "#e85a6a",
+   "#e85a6a",
+   "#e85a6a"
+  ],
+  "goInk": "#ffffff",
+  "title": "#e85a6a",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Tips",
+  "ui": {
+   "p": "#fffaf0",
+   "i": "#2a3a4a",
+   "r": 16,
+   "b": 3,
+   "sh": "6px 6px 0 rgba(42,58,74,.2)",
+   "bar": "#fffaf0",
+   "bg": "repeating-linear-gradient(45deg,#b4e4e4 0 22px,#c8ecec 22px 44px)",
+   "css": ".note,.card p,small{letter-spacing:0}"
+  }
+ },
+ "frost-window": {
+  "font": "gaegu",
+  "adj": 118,
+  "line": "#e8f4ff",
+  "menu": [
+   "#2a4a6e",
+   "#1c3654",
+   "#12263e"
+  ],
+  "accent": [
+   "#4a7aa8",
+   "#4a7aa8",
+   "#4a7aa8"
+  ],
+  "go": [
+   "#e8f4ff",
+   "#e8f4ff",
+   "#e8f4ff"
+  ],
+  "goInk": "#1c3654",
+  "title": "#ffffff",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Icicles",
+  "ui": {
+   "p": "rgba(220,238,255,.16)",
+   "i": "#f0f8ff",
+   "r": 12,
+   "b": 2,
+   "sh": "inset 0 0 18px rgba(255,255,255,.18)",
+   "bar": "#1c3654",
+   "bg": "radial-gradient(circle at 10% 10%,rgba(255,255,255,.35),transparent 36%),radial-gradient(circle at 95% 85%,rgba(255,255,255,.3),transparent 40%),#2a4a6e",
+   "title": "-webkit-text-stroke:.8px #fff;text-shadow:0 0 12px rgba(220,240,255,.8)",
+   "d": "#33557a",
+   "f": "#3a6590"
+  }
+ },
+ "seed-bomb": {
+  "font": "anton",
+  "adj": 117,
+  "line": "#1a1a18",
+  "menu": [
+   "#f0e4c4",
+   "#e4d4a8",
+   "#d4c088"
+  ],
+  "accent": [
+   "#c8281e",
+   "#c8281e",
+   "#c8281e"
+  ],
+  "go": [
+   "#2a8a3a",
+   "#2a8a3a",
+   "#2a8a3a"
+  ],
+  "goInk": "#fff6dc",
+  "title": "#c8281e",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Seeds",
+  "ui": {
+   "p": "#f8f0d8",
+   "i": "#1a1a18",
+   "r": 0,
+   "b": 4,
+   "sh": "none",
+   "bar": "#1a1a18",
+   "bi": "#f8f0d8",
+   "bg": "repeating-conic-gradient(from 0deg at 50% 100%,#c8281e 0 6deg,#d84a38 6deg 12deg)",
+   "css": "#result .note{background:#f8f0d8;padding:6px 10px}#result .txt{color:#f8f0d8!important}"
+  }
+ },
+ "mime-time": {
+  "font": "monoton",
+  "adj": 78,
+  "line": "#111111",
+  "menu": [
+   "#2a2a2a",
+   "#181818",
+   "#0a0a0a"
+  ],
+  "accent": [
+   "#5a5a5a",
+   "#5a5a5a",
+   "#5a5a5a"
+  ],
+  "go": [
+   "#ffffff",
+   "#ffffff",
+   "#ffffff"
+  ],
+  "goInk": "#111111",
+  "title": "#ffffff",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Applause",
+  "ui": {
+   "p": "#f4f4f4",
+   "i": "#111111",
+   "r": 26,
+   "b": 3,
+   "sh": "none",
+   "bar": "#111111",
+   "bi": "#ffffff",
+   "bg": "radial-gradient(ellipse at 50% 20%,#6a6a6a,#1a1a1a 60%)",
+   "h": "#ffffff",
+   "hud": "#ffffff",
+   "css": ".btn,.price,b,#hud,.card,.ic,.sect,.coin{font-family:Archivo,system-ui,sans-serif!important;font-weight:800}#result .note,#result .txt{color:#fff!important}"
+  }
+ },
+ "lantern-river": {
+  "font": "marck-script",
+  "adj": 118,
+  "line": "#ffcf7a",
+  "menu": [
+   "#1c2a4a",
+   "#121c36",
+   "#0a1022"
+  ],
+  "accent": [
+   "#3a4a8a",
+   "#3a4a8a",
+   "#3a4a8a"
+  ],
+  "go": [
+   "#ffb04a",
+   "#ffb04a",
+   "#ffb04a"
+  ],
+  "goInk": "#1c1408",
+  "title": "#ffd890",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Wishes",
+  "ui": {
+   "p": "#1e2c50",
+   "i": "#ffecc8",
+   "r": 24,
+   "b": 1.5,
+   "sh": "0 0 18px rgba(255,176,74,.3)",
+   "bar": "#121c36",
+   "bg": "radial-gradient(circle at 50% 90%,#8a4a2a,#1c2a4a 55%,#0a1022)",
+   "d": "#2a3a62"
+  }
+ },
+ "barcode-safari": {
+  "font": "share-tech-mono",
+  "adj": 104,
+  "line": "#111111",
+  "menu": [
+   "#ffffff",
+   "#f0f0f0",
+   "#dedede"
+  ],
+  "accent": [
+   "#111111",
+   "#111111",
+   "#111111"
+  ],
+  "go": [
+   "#ff2a2a",
+   "#ff2a2a",
+   "#ff2a2a"
+  ],
+  "goInk": "#ffffff",
+  "title": "#111111",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Points",
+  "ui": {
+   "p": "#ffffff",
+   "i": "#111111",
+   "r": 0,
+   "b": 2,
+   "sh": "none",
+   "bar": "#ffffff",
+   "bg": "repeating-linear-gradient(90deg,#f0f0f0 0 9px,#fafafa 9px 13px,#e6e6e6 13px 16px,#fafafa 16px 30px)",
+   "f": "#ffee00",
+   "fi": "#111"
+  }
+ },
+ "thunder-jar": {
+  "font": "metal-mania",
+  "adj": 108,
+  "line": "#e8d8ff",
+  "menu": [
+   "#3a2a5a",
+   "#281c42",
+   "#180f2c"
+  ],
+  "accent": [
+   "#6a4ab0",
+   "#6a4ab0",
+   "#6a4ab0"
+  ],
+  "go": [
+   "#f4f0ff",
+   "#f4f0ff",
+   "#f4f0ff"
+  ],
+  "goInk": "#281c42",
+  "title": "#ffffff",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Volts",
+  "ui": {
+   "p": "#33254f",
+   "i": "#f4ecff",
+   "r": 10,
+   "b": 2.5,
+   "sh": "0 0 16px rgba(200,170,255,.35)",
+   "bar": "#180f2c",
+   "bg": "radial-gradient(ellipse at 70% 0,#8a6ac8,#33254f 45%,#180f2c)",
+   "d": "#46346a",
+   "h": "#e0c8ff"
+  }
+ },
+ "tape-rewind": {
+  "font": "silkscreen",
+  "adj": 92,
+  "line": "#0e0e1a",
+  "menu": [
+   "#2c2c46",
+   "#1e1e32",
+   "#121222"
+  ],
+  "accent": [
+   "#3a4ad0",
+   "#3a4ad0",
+   "#3a4ad0"
+  ],
+  "go": [
+   "#ff3a5a",
+   "#ff3a5a",
+   "#ff3a5a"
+  ],
+  "goInk": "#ffffff",
+  "title": "#ffffff",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Late fees",
+  "ui": {
+   "p": "#e8e8f0",
+   "i": "#16162a",
+   "r": 0,
+   "b": 3,
+   "sh": "4px 0 0 #ff3a5a,-4px 0 0 #28d8e8",
+   "bar": "#16162a",
+   "bi": "#e8e8f0",
+   "bg": "repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),linear-gradient(90deg,#1c2a6a,#2c1c4a)",
+   "title": "-webkit-text-stroke:0;text-shadow:4px 0 0 #ff3a5a,-4px 0 0 #28d8e8",
+   "h": "#ffffff",
+   "hud": "#ffffff",
+   "css": "#result .note,#result .txt{color:#fff!important}"
+  }
+ },
+ "marble-madge": {
+  "font": "playfair-display-sc",
+  "adj": 84,
+  "line": "#3a2430",
+  "menu": [
+   "#f4e8dc",
+   "#e8d4c4",
+   "#d8bca8"
+  ],
+  "accent": [
+   "#2a5a6a",
+   "#2a5a6a",
+   "#2a5a6a"
+  ],
+  "go": [
+   "#8a2a3a",
+   "#8a2a3a",
+   "#8a2a3a"
+  ],
+  "goInk": "#fbeee0",
+  "title": "#8a2a3a",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Gold leaf",
+  "ui": {
+   "p": "#fbf4ea",
+   "i": "#3a2430",
+   "r": 5,
+   "b": 2,
+   "sh": "inset 0 0 0 4px #fbf4ea,inset 0 0 0 5px #c89a4a",
+   "bar": "#8a2a3a",
+   "bi": "#fbeee0",
+   "bg": "repeating-radial-gradient(ellipse 60px 34px at 20% 30%,#2a5a6a 0 7px,#c8d8d0 7px 12px,#8a2a3a 12px 18px,#f0e0c8 18px 25px)",
+   "css": "#result .note{background:#fbf4ea;border-radius:5px;padding:6px 10px}#result .txt{color:#fbf4ea!important}"
   }
  }
 }

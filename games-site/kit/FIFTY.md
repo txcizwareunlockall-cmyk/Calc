@@ -39,15 +39,15 @@
 | 36 | Frost Window | Finger-drawn frost | Wipe as little frost as you can, guess what's there | A street seen through windows |
 | 37 | Seed Bomb | Bold propaganda poster | One tap, watch the whole street bloom | A city turning green |
 | 38 | Mime Time | Stage spotlight, black and white | Drag limbs to copy the pose | A theatre's wall of playbills |
-| 39 | Lantern River | Warm glow on water | Warm the lantern to rise, cool it to sink | A sky of wishes |
-| 40 | Barcode Safari | Black bars and one red line | Stop the scanner when the stripes match | A supermarket zoo |
-| 41 | Thunder Jar | Storm purple and white | Catch lightning by drawing its path | A shelf of jars that light a house |
+| 39 | Lantern River | Warm glow on water | Watch which floating lanterns glow, then light them in the same order | A sky of wishes |
+| 40 | Barcode Safari | Black bars and one red line | Find the animal whose barcode matches before it leaves the belt | A supermarket zoo |
+| 41 | Thunder Jar | Storm purple and white | Turn the copper wires so the lightning reaches every jar | A shelf of jars that light a house |
 | 42 | Tape Rewind | VHS static | Record your moves, then play beside yourself | A shelf of tapes |
-| 43 | Marble Madge | Marbled endpapers | Comb ink into the wanted pattern | A library of bound books |
+| 43 | Marble Madge | Marbled endpapers | Comb whole rows and columns of ink until they match the pattern | A library of bound books |
 | 44 | Tin Orchestra | Tin litho toys | Wind each player just enough | A brass band parade |
-| 45 | Matryoshka | Folk-art dolls | Pack dolls inside dolls in the right order | A painted family tree |
-| 46 | Goldfish Bowl | Koi brushstrokes | Draw ripples to guide the fish | A pond that fills |
-| 47 | Traffic Cop | Road-sign icons | Swipe cars away before they meet | A town with your statue in it |
+| 45 | Matryoshka | Folk-art dolls | Nest every family back together, one doll at a time | A painted family tree |
+| 46 | Goldfish Bowl | Koi brushstrokes | Lead a goldfish. Eat what's smaller, dodge what's bigger | A pond that fills |
+| 47 | Traffic Cop | Road-sign icons | Tap cars to hold and wave them through a crossing | A town with your statue in it |
 | 48 | Bread Stamp | Linocut kitchen | Time the oven by smell and colour | A bakery street |
 | 49 | Gravity Post | Graph paper sketches | Rotate the whole room to drop the parcel | An inventor's notebook |
-| 50 | Final Bow | Puppet theatre | Pull strings to act out the scene | A play in fifty scenes |
+| 50 | Final Bow | Puppet theatre | Pull the right string on the beat to act out each scene | A play in fifty scenes |
