@@ -18,7 +18,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .top{background:#fff;border-bottom:5px solid var(--ink);position:relative;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding-block:12px}
 .logo{font:400 23px/1 Dela,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:48px;white-space:nowrap}
-.logo img{width:42px;height:42px;border-radius:11px}
+.logo img{flex:none;width:42px;height:42px;border-radius:11px}
 .cats{display:flex;gap:4px;order:5;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding-inline:calc(var(--pad) - 12px)}
 .cats a{flex:none;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px;min-height:44px}
 .cats a[aria-current]{background:var(--ink);color:#fff}
@@ -29,9 +29,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .hits{position:absolute;inset:54px 0 auto;background:#fff;border:2px solid var(--ink);border-radius:12px;max-height:min(420px,60vh);overflow:auto;z-index:20;padding:6px}
 .hits a{display:flex;gap:12px;align-items:center;padding:7px;border-radius:9px;text-decoration:none;font-weight:700}
 .hits a:hover,.hits a.on{background:#ffe894}.hits img{width:44px;height:44px;border-radius:11px}.hits p{padding:12px}
-.ic{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;font-weight:700;text-decoration:none}
+.ic{margin-left:auto;flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;font-weight:700;text-decoration:none}
 @media(max-width:480px){.logo{font-size:min(23px,5.6vw);flex:1}.ic{width:48px;padding:0 13px;font-size:0;gap:0}.top .wrap{gap:8px 4px}.front .say p{display:none}}
-@media(min-width:1000px){.top .wrap{flex-wrap:nowrap}.cats{order:0;flex:0 1 auto;margin:0;padding:0}.find{flex:1 1 200px;order:0;max-width:340px;margin-left:auto}.ic{margin:0}}
+@media(min-width:1240px){.top .wrap{flex-wrap:nowrap}.cats{order:0;flex:0 1 auto;margin:0;padding:0}.find{flex:1 1 200px;order:0;max-width:340px;margin-left:auto}.ic{margin:0}}
 
 /* shop front */
 .front{background:var(--sky);padding-bottom:clamp(28px,5vw,56px)}

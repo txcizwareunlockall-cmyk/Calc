@@ -8,7 +8,7 @@ def ok(c,m):
     if not c: bad.append(m)
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-    for n,(w,h) in {'phone':(390,844),'small':(320,568),'tablet':(820,1180),'pc':(1366,768)}.items():
+    for n,(w,h) in {'phone':(390,844),'small':(320,568),'tablet':(820,1180),'laptop':(1186,650),'pc':(1366,768)}.items():
         c=b.new_context(viewport={'width':w,'height':h},has_touch=n!='pc'); g=c.new_page(); er=[]; outside=set()
         g.on('pageerror',lambda e:er.append(str(e)[:200])); g.on('console',lambda m:er.append(m.text[:200]) if m.type=='error' else 0)
         g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 else 0); g.on('request',lambda r:outside.add(r.url[:80]) if r.url.startswith('http') and not r.url.startswith(U) else 0)
