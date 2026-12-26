@@ -39,6 +39,7 @@
     const on = () => $('[aria-pressed=true]', bar); slide(on()); document.fonts?.ready.then(() => slide(on())); addEventListener('resize', () => slide(on()));
     bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b === on()) return; on().setAttribute('aria-pressed', 'false'); b.setAttribute('aria-pressed', 'true'); slide(b); bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
       const c = b.dataset.cat, before = new Map(items.filter(i => !i.hidden).map(i => [i, i.getBoundingClientRect()])); for (const i of items) { i.classList.remove('wait', 'land'); i.hidden = !!c && !(i.dataset.cats || '').split(' ').includes(c) } big.classList.toggle('big', !c); $('span', big).hidden = !!c;
+      const t = bar.getBoundingClientRect().top; if (t < 62) scrollBy({ top: t - 62, behavior: calm ? 'auto' : 'smooth' }); // keep the buttons clear of the menu
       if (calm) return; items.filter(i => !i.hidden).forEach((i, k) => { const o = before.get(i), r = i.getBoundingClientRect(); if (o) i.animate([{ transformOrigin: '0 0', transform: `translate(${o.left - r.left}px,${o.top - r.top}px) scale(${o.width / r.width})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 460, easing: spring }); else i.animate([{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 60 + k * 18, easing: spring, fill: 'backwards' }) }) }) }
 
   // tiles drop onto the page the first time they come into view, and tilt towards the mouse
