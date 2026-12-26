@@ -13,6 +13,8 @@ A static games site. Every game lives in `games/<name>/`, and `build.mjs` makes 
 - Check it: `python3 -m http.server 8123`, then `python3 kit/qa/site.py`.
 - Put it online: upload this folder (without `kit/`) to any static host. No server is needed.
 
+The home page toy box is `site/toybox.js` (it uses `site/matter.min.js`). Every animation switches off for people who ask their device for less motion.
+
 Search, favourites and "carry on playing" are kept in the player's own browser.
 
 ## Making new games

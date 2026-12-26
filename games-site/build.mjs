@@ -10,9 +10,9 @@ const base = site.url.replace(/\/$/, ''), pages = [], one = Object.fromEntries(c
 const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const heart = I('<path d="M12 20.500C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 6.700 4.700 4.700 0 0 1 21 8.700C21 12 19 15.500 12 20.500z"/>'), lens = I('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500 21 21"/>'), dice = I('<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M8.500 8.500h.01M15.500 15.500h.01M12 12h.01"/>'), wide = I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), cross = I('<path d="M5 5l14 14M19 5 5 19"/>');
 
-const tile = (g, r, big, tag = 'li') => `<${tag}><a class="game" href="${r}play/${g.slug}/${end}"><img src="${r}${big ? g.cover : g.tile}" alt="" width="${big ? 960 : 400}" height="${big ? 600 : 400}" loading="lazy">${esc(g.name)}</a></${tag}>`;
-const grid = (L, r) => `<ul class="grid${L.length % 2 ? ' odd' : ''}">${L.map((g, i) => tile(g, r, L.length % 2 && !i)).join('')}</ul>`;
-const shelf = (id, title) => `<section class="aisle row" id="${id}" hidden><div class="wrap"><header><h2>${title}</h2></header><ul class="grid"></ul></div></section>`;
+const tile = (g, r) => `<li data-cats="${g.cats.join(' ')}" data-slug="${g.slug}"><a class="game" href="${r}play/${g.slug}/${end}"><img src="${r}${g.tile}" alt="" width="400" height="400" loading="lazy">${esc(g.name)}</a></li>`;
+const grid = (L, r, extra = '') => `<ul class="grid">${L.map(g => tile(g, r)).join('')}${extra}</ul>`;
+const shelf = (id, title) => `<section class="wrap shelf" id="${id}" hidden><h2>${title}</h2><ul class="grid"></ul></section>`;
 
 function page(path, { title, about, main, cls = '', cat = '', game = '', image, r = path ? '../'.repeat(path.split('/').length) : '', file, hide }) {
   const url = base && `${base}/${path ? path + '/' : ''}`, pic = base && image && `${base}/${image}`;
@@ -23,13 +23,13 @@ function page(path, { title, about, main, cls = '', cat = '', game = '', image, 
 <link rel="icon" href="${r}site/logo-192.png"><link rel="apple-touch-icon" href="${r}site/logo-192.png"><link rel="manifest" href="${r}site.webmanifest"><link rel="preload" href="${r}site/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${r}site/style.css">
 </head><body class="${cls}" data-root="${r}" data-end="${end}"${game ? ` data-game="${game}"` : ''}>
 <a class="skip" href="#main">Skip to the games</a>
-<div class="top"><div class="wrap"><a class="logo" href="${r || './'}${end}"><img src="${r}site/logo-192.png" alt="" width="42" height="42">${esc(site.name)}</a>
+<div class="top"><div class="wrap"><a class="logo" href="${r || './'}${end}"><img src="${r}site/logo-192.png" alt="" width="32" height="32">${esc(site.name)}</a>
 <nav class="cats" aria-label="Types of game">${cats.map(c => `<a href="${r}${c.id}/${end}"${c.id === cat ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('')}</nav>
-<form class="find" role="search">${lens}<input type="search" id="q" aria-label="Search games" placeholder="Search ${games.length} games" autocomplete="off"><div class="hits" hidden></div></form>
-<a class="ic" href="${r}my-games/${end}" aria-label="Your games">${heart}Your games</a></div></div>
+<form class="find" role="search">${lens}<input type="search" id="q" aria-label="Search games" placeholder="Search games" autocomplete="off"><button type="button" class="ic shut" aria-label="Close search">${cross}</button><div class="hits" hidden></div></form>
+<button class="ic open" aria-label="Search">${lens}</button><a class="ic" href="${r}my-games/${end}" aria-label="Your games">${heart}</a></div></div>
 <main id="main">${main(r)}</main>
 <footer class="foot"><div class="wrap"><p>${games.length} games and counting.</p><a href="${r}parents/${end}">Parents and privacy</a><a href="${r}credits/${end}">Credits</a></div></footer>
-<script src="${r}site/games.js"></script><script src="${r}site/site.js"></script></body></html>
+<script src="${r}site/games.js"></script>${cls === 'home' ? `<script src="${r}site/matter.min.js"></script><script src="${r}site/toybox.js"></script>` : ''}<script src="${r}site/site.js"></script></body></html>
 `; const f = join(here, file || join(path, 'index.html')); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, out); if (!hide) pages.push(url);
 }
 
@@ -38,27 +38,27 @@ writeFileSync(join(here, 'site/games.js'), `window.GAMES = ${JSON.stringify(game
 
 const first = games.find(g => !g.note);
 page('', { title: `${site.name}: free games in your browser`, about: `${games.length} free games to play in your browser. Nothing to install.`, cls: 'home', image: first.cover, main: r => `
-<section class="front"><div class="awning"></div><div class="wrap"><div class="say"><h1>${esc(site.tagline)}</h1><p>${games.length} games for a bus ride, a boring afternoon, or five minutes you don't really have.</p><button class="btn lucky">${dice}Surprise me</button></div>
-<a class="window" href="play/${first.slug}/${end}"><img src="${first.cover}" alt="${esc(first.name)} being played" width="960" height="600"><div><span>Today's pick<b>${esc(first.name)}</b><i style="font-style:normal">${esc(first.blurb)}</i></span><em class="btn" style="font-style:normal">Play</em></div></a></div></section>
+<div class="wrap"><section class="toybox"><div class="awning"></div><h1>${esc(site.tagline)}</h1><p>Throw the toys about, or tap one to play it.</p></section></div>
 ${shelf('recent', 'Carry on playing')}
-${cats.map(c => { const L = games.filter(g => g.cats[0] === c.id), all = games.filter(g => g.cats.includes(c.id)); return L.length ? `<section class="aisle" style="--c:${c.colour};--i:${c.ink}"><div class="wrap"><header><h2>${esc(c.name)}</h2><p>${esc(c.line)}</p>${all.length > L.length ? `<a href="${c.id}/${end}">See all ${all.length}</a>` : ''}</header>${grid(L, r)}</div></section>` : '' }).join('\n')}` });
+<section class="wrap" id="games"><div class="pick" role="group" aria-label="Show"><i style="--c:#14224a"></i><button aria-pressed="true" data-cat="" style="--c:#14224a;--i:#fff">All games</button>${cats.map(c => `<button aria-pressed="false" data-cat="${c.id}" style="--c:${c.colour};--i:${c.ink}">${esc(c.name)}</button>`).join('')}</div>
+${grid(games, r, `<li data-lucky><button class="game lucky"><span class="dice">${dice}</span>Surprise me</button></li>`)}</section>` });
 
-for (const c of cats) { const L = games.filter(g => g.cats.includes(c.id)); if (L.length) page(c.id, { title: `${c.name} games | ${site.name}`, about: `${L.length} free ${c.name.toLowerCase()} games. ${c.line}`, cat: c.id, image: L[0].cover, main: r => `<section class="aisle" style="--c:${c.colour};--i:${c.ink};min-height:60vh"><div class="wrap"><header><h1 style="font-size:clamp(36px,6vw,64px)">${esc(c.name)}</h1><p>${esc(c.line)}</p></header>${grid(L, r)}</div></section>` }) }
+for (const c of cats) { const L = games.filter(g => g.cats.includes(c.id)); if (L.length) page(c.id, { title: `${c.name} games | ${site.name}`, about: `${L.length} free ${c.name.toLowerCase()} games. ${c.line}`, cat: c.id, image: L[0].cover, main: r => `<div class="wrap page" style="gap:8px;padding-block:22px 22px"><h1>${esc(c.name)}</h1><p>${esc(c.line)}</p></div><section class="wrap">${grid(L, r)}</section>` }) }
 
-for (const g of games) { const c = one[g.cats[0]], more = [...games.filter(o => o !== g && o.cats[0] === c.id), ...games.filter(o => o !== g && o.cats[0] !== c.id && o.cats.some(x => g.cats.includes(x))), ...games.filter(o => o !== g)].filter((o, i, a) => !o.note && a.indexOf(o) === i).slice(0, 6);
+for (const g of games) { const c = one[g.cats[0]], more = [...games.filter(o => o !== g && o.cats[0] === c.id), ...games.filter(o => o !== g && o.cats[0] !== c.id && o.cats.some(x => g.cats.includes(x))), ...games.filter(o => o !== g)].filter((o, i, a) => !o.note && a.indexOf(o) === i).slice(0, 7);
   page(`play/${g.slug}`, { title: `${g.name}: play free | ${site.name}`, about: g.blurb, cls: 'play', game: g.slug, image: g.cover, main: r => `<section class="stage" style="--c:${c.colour};--i:${c.ink}"><div class="wrap">
 <div class="box"><div class="bar">${esc(g.name)}<button>${cross}Close</button></div><img class="cover" src="${r}${g.cover}" alt="${esc(g.name)} being played" width="960" height="600"><a class="go" href="${r}games/${g.slug}/${end}"><span class="btn sun">Play</span></a></div>
 <div class="title"><img src="${r}${g.tile}" alt="" width="60" height="60"><div><h1>${esc(g.name)}</h1></div><button class="btn wide" hidden>${wide}Full screen</button><button class="btn fav" aria-pressed="false">${heart}<span>Add to your games</span></button></div></div></section>
 <div class="wrap info" style="--c:${c.colour}"><section><h2>What it is</h2><p>${esc(g.about || g.blurb)}</p>${g.note ? `<p class="note">${esc(g.note)}</p>` : ''}${/^https:\/\//.test(g.store) ? `<p style="margin-top:16px"><a class="btn pale" href="${esc(g.store)}" rel="noopener">Get it on Google Play</a></p>` : ''}</section>
 ${g.how.length ? `<section><h2>How to play</h2><ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul></section>` : ''}</div>
-<section class="aisle row" style="--c:#e9eefa"><div class="wrap"><header><h2>More like this</h2></header><ul class="grid">${more.map(o => tile(o, r)).join('')}</ul></div></section>` }) }
+<section class="wrap shelf"><h2>More like this</h2>${grid(more, r)}</section>` }) }
 
 page('my-games', { title: `Your games | ${site.name}`, about: 'The games you saved and the ones you played last, on this device.', hide: true, main: r => `<div class="wrap page" style="padding-bottom:0"><h1>Your games</h1><p>Kept on this device only. Clearing your browser clears this too.</p><div id="none" hidden style="padding-bottom:60px;display:grid;gap:16px;justify-items:start"><p>Nothing here yet. Play a game and it'll turn up, or press the heart on any game page to keep it.</p><button class="btn lucky">${dice}Surprise me</button></div></div>${shelf('favs', 'Saved')}${shelf('recent', 'Played last')}` });
 page('parents', { title: `Parents and privacy | ${site.name}`, about: `How ${site.name} treats privacy, ads, spending and age.`, main: r => `<div class="wrap page"><h1>Parents and privacy</h1>
 <h2>What we collect</h2><p>Nothing. There are no accounts, no chat and no tracking on this site. Scores, saved games and settings stay in the browser on the device being used, and clearing the browser wipes them.</p><p>The company that hosts the site handles normal web traffic, such as the address of the device asking for a page, so that it can send the page back.</p>
 <h2>Ads and spending</h2><p>No real ads run here and nothing can be bought. Most of the games have a shop and ad breaks inside them that are still in testing. They're marked as tests, and they never take money or card details.</p>
 <h2>Age</h2><p>Most of the games are gentle puzzles and timing games.${games.filter(g => g.note).map(g => ` <a href="${r}play/${g.slug}/${end}">${esc(g.name)}</a> isn't: ${esc(g.note.replace(/^[^:]*: /, ''))}`).join('')}</p>${site.contact ? `<h2>Get in touch</h2><p><a href="mailto:${esc(site.contact)}">${esc(site.contact)}</a></p>` : ''}</div>` });
-page('credits', { title: `Credits | ${site.name}`, about: 'The free fonts and code used on this site and in the games.', hide: true, main: () => `<div class="wrap page"><h1>Credits</h1><p>The site is set in Dela Gothic One and Onest, both under the SIL Open Font Licence. The games use other fonts under the same kind of licence.</p><p>3D drawing uses three.js, and Crane Drop's physics use Matter.js. Both are free under the MIT licence.</p></div>` });
+page('credits', { title: `Credits | ${site.name}`, about: 'The free fonts and code used on this site and in the games.', hide: true, main: () => `<div class="wrap page"><h1>Credits</h1><p>The site is set in Dela Gothic One and Onest, both under the SIL Open Font Licence. The games use other fonts under the same kind of licence.</p><p>3D drawing uses three.js. The toy box and Crane Drop use Matter.js. Both are free under the MIT licence.</p></div>` });
 page('', { title: `Page not found | ${site.name}`, about: 'That page is not here.', file: '404.html', r: end ? '' : '/', hide: true, main: () => `<div class="wrap page" style="justify-items:start;min-height:50vh;align-content:center"><h1>That page isn't here</h1><p>The game may have moved. Search for it above, or let us pick one.</p><button class="btn lucky">${dice}Surprise me</button></div>` });
 
 writeFileSync(join(here, 'site.webmanifest'), JSON.stringify({ name: site.name, short_name: site.name, description: site.tagline, start_url: './', display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map(n => ({ src: `site/logo-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }) + '\n');

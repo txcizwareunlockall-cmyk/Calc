@@ -10,7 +10,8 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     for n,(w,h) in {'phone':(390,844),'small':(320,568),'tablet':(820,1180),'laptop':(1186,650),'pc':(1366,768)}.items():
         c=b.new_context(viewport={'width':w,'height':h},has_touch=n!='pc'); g=c.new_page(); er=[]; outside=set()
-        g.on('pageerror',lambda e:er.append(str(e)[:200])); g.on('console',lambda m:er.append(m.text[:200]) if m.type=='error' else 0)
+        g.on('pageerror',lambda e:er.append(str(e)[:200]) if 'Transition was' not in str(e) else 0)  # the browser skipping a page animation is fine
+        g.on('console',lambda m:er.append(m.text[:200]) if m.type=='error' else 0)
         g.on('response',lambda r:er.append(f'{r.status} {r.url}') if r.status>=400 else 0); g.on('request',lambda r:outside.add(r.url[:80]) if r.url.startswith('http') and not r.url.startswith(U) else 0)
         for path in ['','puzzle/','quick/','smash/','chill/','my-games/','parents/','credits/','play/goo-sort/','play/ragbox/']:
             g.goto(U+path); g.wait_for_timeout(250); s=g.evaluate('[document.documentElement.scrollWidth,innerWidth]')
@@ -18,12 +19,16 @@ with sync_playwright() as p:
             if path in('','puzzle/','play/goo-sort/','my-games/','parents/','play/ragbox/'):
                 g.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')"); g.wait_for_timeout(400); g.screenshot(path=f'{out}/{n}-{path.replace("/","_") or "home"}.png',full_page=True); 
                 if not path: g.screenshot(path=f'{out}/{n}-first.png')
-        g.goto(U); g.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')"); g.wait_for_timeout(500); odd=g.evaluate("[...document.querySelectorAll('.grid img')].filter(i=>{const r=i.getBoundingClientRect(),q=r.width/r.height;return r.width&&Math.abs(q-1)>.06&&Math.abs(q-2.09)>.1}).length"); ok(not odd,f'{n}: no stretched pictures')
+        g.goto(U); g.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')"); g.wait_for_timeout(500); odd=g.evaluate("[...document.querySelectorAll('.grid img')].filter(i=>{const r=i.getBoundingClientRect(),q=r.width/r.height;return r.width&&Math.abs(q-1)>.06&&!i.closest('.big')}).length"); ok(not odd,f'{n}: no stretched pictures')
+        g.click('.pick [data-cat=chill]'); g.wait_for_timeout(700); ok(g.evaluate("[...document.querySelectorAll('#games li')].filter(i=>!i.hidden&&i.offsetWidth).length")==sum('chill' in json.load(open(f'games/{s}/game.json'))['cats'] for s in slugs),f'{n}: picking a type shows only those games'); g.click('.pick [data-cat=""]')
+        g.wait_for_timeout(3500); ok(g.evaluate("(()=>{const b=document.querySelector('.toybox').getBoundingClientRect();return [...document.querySelectorAll('.toy')].every(t=>{const r=t.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return x>b.x&&x<b.right&&y<b.bottom})&&document.querySelectorAll('.toy').length>5})()"),f'{n}: the toys land inside the box'); g.evaluate("scrollTo(0,0)"); g.wait_for_timeout(300); g.screenshot(path=f'{out}/{n}-toys.png')
+        t=g.query_selector_all('.toy')[-1].bounding_box(); g.mouse.move(t['x']+25,t['y']+25); g.mouse.down(); g.mouse.move(w/2,200,steps=8); g.wait_for_timeout(150); g.mouse.up(); g.wait_for_timeout(200); ok(g.query_selector('.toybox') is not None and '/play/' not in g.url,f'{n}: throwing a toy does not open it')
+        g.wait_for_timeout(2500); t=max((x.bounding_box() for x in g.query_selector_all('.toy')),key=lambda q:-q['y']); g.mouse.click(t['x']+t['width']/2,t['y']+t['height']/2); g.wait_for_url('**/play/**'); ok(True,f'{n}: tapping a toy opens its game')
         broken=0
         g.goto(U); links=g.evaluate("[...new Set([...document.querySelectorAll('a[href]')].map(a=>a.href))]")
         for l in links: broken+=c.request.get(l).status>=400
         ok(not broken,f'{n}: {len(links)} links on the home page all work'); ok(all(any(f'/play/{s}/' in l for l in links) for s in slugs),f'{n}: all {len(slugs)} games are on the home page')
-        g.fill('#q','car'); g.wait_for_timeout(100); ok('Parking Panic' in g.inner_text('.hits'),f'{n}: searching "car" finds Parking Panic'); g.screenshot(path=f'{out}/{n}-search.png')
+        g.is_visible('.open') and g.click('.open'); g.fill('#q','car'); g.wait_for_timeout(100); ok('Parking Panic' in g.inner_text('.hits'),f'{n}: searching "car" finds Parking Panic'); g.screenshot(path=f'{out}/{n}-search.png')
         g.fill('#q','zzzz'); ok('No game' in g.inner_text('.hits'),f'{n}: a search with no match says so'); g.fill('#q','goosort'); g.keyboard.press('Enter'); g.wait_for_url('**/play/goo-sort/**'); ok(True,f'{n}: Enter opens the game page')
         g.click('.fav'); ok(g.get_attribute('.fav','aria-pressed')=='true',f'{n}: heart saves the game')
         g.click('.go'); g.wait_for_timeout(3500); full=g.evaluate("document.documentElement.classList.contains('full')"); ok(full==(w<760),f'{n}: game fills the screen on phones only'); f=g.query_selector('iframe').content_frame(); ok(f.evaluate("document.querySelectorAll('canvas').length")>0,f'{n}: the game is running'); g.screenshot(path=f'{out}/{n}-playing.png')
