@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ute-office.txcizwareunlockall.workers.dev/sitemap.xml

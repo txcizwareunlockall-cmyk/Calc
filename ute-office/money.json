@@ -1,0 +1,10 @@
+{
+  "url": "https://ute-office.txcizwareunlockall.workers.dev",
+  "contact": "",
+  "ads": { "client": "", "slot": "" },
+  "partners": [
+    { "name": "MYOB", "url": "", "on": ["invoice", "quote", "gst"], "line": "Sick of doing invoices one at a time? MYOB keeps them all in one place and works out your GST." },
+    { "name": "Xero", "url": "", "on": ["hourly-rate", "markup"], "line": "Xero shows what each job really made, so you know if your rate is right." },
+    { "name": "BizCover", "url": "", "on": ["hourly-rate", "concrete", "decking", "fence"], "line": "Need public liability before you start? BizCover compares quotes from several insurers." }
+  ]
+}
