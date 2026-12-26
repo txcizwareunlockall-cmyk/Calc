@@ -1,5 +1,7 @@
 # Toy 3D style: the prompts
 
+Blender models: `kit/blender/set*.py` build them, `kit/models/*.json` are the finished files, `kit/src3/<slug>.js` is a drawn game's 3D version. Look at every model with `python3 kit/qa/models.py out.png <set>`. Aim for under 40,000 triangles on screen and test `?lite`.
+
 Copy a prompt, fill in the [brackets], and use it as it is. Prompt 1 always comes first. Every game must be original: no characters, names, logos, music or level layouts from other games.
 
 ## 1. Master style prompt

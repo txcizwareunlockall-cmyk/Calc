@@ -8,8 +8,8 @@ FULL=('shadow-bridge','ice-breaker','cut-the-tower','fridge-fill','goo-sort','pa
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS)
     for s in want:
-        h=open(f'{G}{s}/index.html').read(); scene=flat.get(s,'')
-        h=h.replace('window.__T={','window.__thumb='+LIB.replace('/*SCENE*/',scene).replace('/*BOLD*/','true' if s in flat and s not in FULL else 'false').replace('/*FLAT*/','true' if scene else 'false')+';window.__T={',1); f=f'{G}{s}/_t.html'; open(f,'w').write(h)
+        h=open(f'{G}{s}/index.html').read(); scene='' if os.path.exists(f'{K}/src3/{s}.js') else flat.get(s,'')
+        h=h.replace('window.__T={','window.__thumb='+LIB.replace('/*SCENE*/',scene).replace('/*BOLD*/','true' if scene and s not in FULL else 'false').replace('/*FLAT*/','true' if scene else 'false')+';window.__T={',1); f=f'{G}{s}/_t.html'; open(f,'w').write(h)
         g=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2).new_page(); g.on('pageerror',lambda e:print(s,'ERR',str(e)[:200]))
         try:
             g.goto('file://'+os.path.abspath(f)+'?dev=1'); g.wait_for_timeout(1300); back=''

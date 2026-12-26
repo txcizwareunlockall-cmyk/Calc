@@ -21,3 +21,8 @@ Search, favourites and "carry on playing" are kept in the player's own browser.
 
 ## Making new games
 Everything the games share is in `kit/`. `kit/STYLE.md` has the look, the detailed prompts and the steps to build a new one.
+
+## Turning a game into its own Android app
+`node app/make-app.mjs <slug> <output folder>` (needs Node 24) makes a full Android project with real Google Play purchases and AdMob ads wired in, using Google's test ad IDs. Put real IDs in `app/apps.json` only for the store build. It also writes `products.csv`, the list to type into Play Console.
+
+`python3 kit/qa/money.py <slug>` checks purchases, skips, the Pro Kit and the ad rules.
