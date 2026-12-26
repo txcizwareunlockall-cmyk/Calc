@@ -3,5 +3,16 @@
   "blurb": "Unpack the shopping and line up a perfectly tidy fridge.",
   "colour": "#2EBD6B",
   "store": "",
-  "added": "2026-12-25T17:07:49.281Z"
+  "added": "2026-12-25T17:07:49.281Z",
+  "cats": [
+    "chill",
+    "puzzle"
+  ],
+  "about": "The shopping's on the counter and the fridge is empty. Line up three of the same, keep the tall bottles on the tall shelf, and try not to run out of counter.",
+  "how": [
+    "Drag groceries into the fridge",
+    "Three of the same finish a row",
+    "Tall things need the tall shelf"
+  ],
+  "save": "fridgefill_save_v1"
 }

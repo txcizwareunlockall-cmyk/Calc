@@ -3,5 +3,16 @@
   "blurb": "Pour stretchy goo into matching jars and wake up the slimes.",
   "colour": "#7a4be0",
   "store": "",
-  "added": "2026-12-25T17:07:49.320Z"
+  "added": "2026-12-25T17:07:49.320Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "Every jar is a mess of colours. Pour them back and forth until each one holds a single goo. Finish a jar and the slime inside wakes up.",
+  "how": [
+    "Tap a jar, then tap where to pour",
+    "Goo only lands on its own colour",
+    "Empty jars can hold any colour"
+  ],
+  "save": "goosort_save_v1"
 }

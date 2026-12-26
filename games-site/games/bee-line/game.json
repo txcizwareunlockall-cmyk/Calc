@@ -3,5 +3,16 @@
   "blurb": "Send bees to matching flowers and bring a grey garden back to life.",
   "colour": "#ffb52e",
   "store": "",
-  "added": "2026-12-25T23:48:56.008Z"
+  "added": "2026-12-25T23:48:56.008Z",
+  "cats": [
+    "chill",
+    "puzzle"
+  ],
+  "about": "The garden has gone grey. Pick which hive opens next, watch the bees file out to the matching buds, and see the picture bloom row by row. Pick badly and your perches fill up.",
+  "how": [
+    "Tap a hive. Its bees fly to flowers with the same sign",
+    "Bees reach the lowest grey bud in each row first",
+    "No match yet? That hive waits and takes up a perch"
+  ],
+  "save": "beeline_save_v1"
 }

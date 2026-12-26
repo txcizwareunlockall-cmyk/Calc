@@ -3,5 +3,15 @@
   "blurb": "Tap the right cracks and free whatever's frozen inside.",
   "colour": "#6fc8f0",
   "store": "",
-  "added": "2026-12-25T23:48:56.439Z"
+  "added": "2026-12-25T23:48:56.439Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "Something's frozen in there. Each chunk takes a set number of knocks, and when it bursts it cracks everything round it. Plan the chain, and leave the hearts alone.",
+  "how": [
+    "Tap a chunk to crack it. When it bursts it cracks its neighbours",
+    "Never hit a chunk with a heart. Burst the ones around it",
+    "The number is how many knocks a chunk can take"
+  ],
+  "save": "icebreaker_save_v1"
 }

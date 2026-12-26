@@ -3,5 +3,15 @@
   "blurb": "Blast the muck off cars, statues and one very dirty duck.",
   "colour": "#2fb4e6",
   "store": "",
-  "added": "2026-12-25T23:48:56.607Z"
+  "added": "2026-12-25T23:48:56.607Z",
+  "cats": [
+    "chill"
+  ],
+  "about": "There's a duck under all that mud. Also a dinosaur, an ice-cream van and more. Sweep the jet over the muck, keep an eye on the tank, and get everything shining.",
+  "how": [
+    "Drag to blast the muck off",
+    "Sticky patches need a few passes",
+    "Watch your water. No spraying the grass"
+  ],
+  "save": "pressureking_save_v1"
 }

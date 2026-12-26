@@ -3,5 +3,15 @@
   "blurb": "Tiptoe to Gran's cake. Freeze if she turns round.",
   "colour": "#6a5fc0",
   "store": "",
-  "added": "2026-12-25T23:48:56.707Z"
+  "added": "2026-12-25T23:48:56.707Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "Gran's asleep in the armchair and there's a cake at the end of the rug. Creep up while she snores, stop dead when she stirs, and decide when you've pushed your luck enough.",
+  "how": [
+    "Hold to sneak. Let go the moment she stirs",
+    "Grab snacks on the way. The cake’s the big prize",
+    "Got enough? Tap LEG IT and run"
+  ],
+  "save": "snackheist_save_v1"
 }

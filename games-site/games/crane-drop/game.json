@@ -3,5 +3,16 @@
   "blurb": "Drop the furniture, stack the tower, hold your breath.",
   "colour": "#ffb62e",
   "store": "",
-  "added": "2026-12-25T23:48:56.071Z"
+  "added": "2026-12-25T23:48:56.071Z",
+  "cats": [
+    "smash",
+    "quick"
+  ],
+  "about": "Pianos, sofas, a washing machine. They all swing in on the crane and they all have to go on the pile. Time the drop, keep it straight, and get past the flag before you lose three.",
+  "how": [
+    "Tap to let go",
+    "Build up to the flag",
+    "Three drops off the edge and it’s over"
+  ],
+  "save": "cranedrop_save_v1"
 }

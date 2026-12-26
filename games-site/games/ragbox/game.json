@@ -3,5 +3,15 @@
   "blurb": "Wreck a ragdoll with 37 weapons, traps and bosses.",
   "colour": "#a33cff",
   "store": "",
-  "added": "2026-12-25T15:37:05.831Z"
+  "added": "2026-12-25T15:37:05.831Z",
+  "cats": [
+    "smash"
+  ],
+  "about": "One test dummy, one room, and far too many things to hit him with. Mess about in the sandbox or take on the levels and bosses.",
+  "how": [
+    "Drag him about, or tap to punch",
+    "Pick a weapon from the bar, then use it on him",
+    "Traps, dummies, gravity and slow-mo are all in the menus"
+  ],
+  "note": "Rough stuff: the dummy gets hit, crushed and pulled apart. Better for teens and up."
 }

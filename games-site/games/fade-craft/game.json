@@ -3,5 +3,14 @@
   "blurb": "Cut fades and run your own barber shop.",
   "colour": "#e0912f",
   "store": "",
-  "added": "2026-12-25T15:37:05.867Z"
+  "added": "2026-12-25T15:37:05.867Z",
+  "cats": [
+    "chill"
+  ],
+  "about": "Real-length hair, real guard numbers and a line of clients who know what they want. Learn the fade, build your score, and spend what you earn on the shop.",
+  "how": [
+    "Hold and stroke the clippers up over the hair",
+    "Swap guards and tools to blend from short to long",
+    "Match the goal picture, then tap Finish to see your score"
+  ]
 }

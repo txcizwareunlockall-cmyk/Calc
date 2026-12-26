@@ -3,5 +3,15 @@
   "blurb": "Hold, let go, and tumble down the stairs for the biggest score.",
   "colour": "#ff8fb0",
   "store": "",
-  "added": "2026-12-25T23:48:56.769Z"
+  "added": "2026-12-25T23:48:56.769Z",
+  "cats": [
+    "smash"
+  ],
+  "about": "Wind up, let go, and send him down the stairs the wrong way. Bumps, flips and smashed crates all add up. He always gets up for another go.",
+  "how": [
+    "Hold to wind up, let go to jump",
+    "Bumps, flips and crates all score",
+    "Let go near the top of the bar for more air"
+  ],
+  "save": "stairflop_save_v1"
 }

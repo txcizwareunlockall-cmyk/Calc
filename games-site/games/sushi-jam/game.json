@@ -3,5 +3,16 @@
   "blurb": "Seat the right chefs before the conveyor belt clogs up.",
   "colour": "#e8483c",
   "store": "",
-  "added": "2026-12-25T23:48:56.874Z"
+  "added": "2026-12-25T23:48:56.874Z",
+  "cats": [
+    "puzzle",
+    "quick"
+  ],
+  "about": "Plates keep coming round and every chef only wants his own colour. Seat them in the right order or the belt clogs up.",
+  "how": [
+    "Tap a chef. He grabs plates that match his apron",
+    "Three plates and he’s off home",
+    "Seats are limited, so pick who sits first"
+  ],
+  "save": "sushijam_save_v1"
 }

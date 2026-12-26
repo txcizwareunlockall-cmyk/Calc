@@ -3,5 +3,15 @@
   "blurb": "Hook the corner, swing the wreck, don't scratch the truck.",
   "colour": "#f2a63a",
   "store": "",
-  "added": "2026-12-25T23:48:56.936Z"
+  "added": "2026-12-25T23:48:56.936Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "You drive, the wreck swings. Hook a post, whip round the bend, and let go when you're straight. The wide swings are where the cones are.",
+  "how": [
+    "Hold near a post to swing round it. Let go when you’re straight",
+    "Hold a bit early. The hook grabs by itself",
+    "Swing the wreck wide to clip the cones"
+  ],
+  "save": "towboss_save_v1"
 }

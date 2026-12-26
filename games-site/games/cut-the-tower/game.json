@@ -3,5 +3,16 @@
   "blurb": "One swipe, one slice. Topple the tower into the box.",
   "colour": "#F0433A",
   "store": "",
-  "added": "2026-12-25T17:07:49.236Z"
+  "added": "2026-12-25T17:07:49.236Z",
+  "cats": [
+    "smash",
+    "quick"
+  ],
+  "about": "Cake, cheese, jelly, stone. Draw one line, and the top slides off along your cut. Get enough of it in the box and it's on to the next.",
+  "how": [
+    "Swipe across the tower to slice it",
+    "Slope the cut towards the box",
+    "Let the top slide in. Aim lower!"
+  ],
+  "save": "cuttower_save_v1"
 }

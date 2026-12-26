@@ -3,5 +3,15 @@
   "blurb": "Send the cars out in the right order, then time the merge.",
   "colour": "#FF4F79",
   "store": "",
-  "added": "2026-12-25T17:07:49.396Z"
+  "added": "2026-12-25T17:07:49.396Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "The car park is jammed solid. Cars only go the way they're pointing, so work out who can leave first and clear the lot without a scrape.",
+  "how": [
+    "Tap a car with a clear road ahead",
+    "Blocked cars bump and cost a heart",
+    "Clear the way, then empty the car park"
+  ],
+  "save": "parkingpanic_save_v1"
 }

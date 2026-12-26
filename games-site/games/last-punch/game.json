@@ -3,5 +3,15 @@
   "blurb": "One tap, perfect timing, and a slow-motion knockout.",
   "colour": "#d8283c",
   "store": "",
-  "added": "2026-12-25T23:48:56.502Z"
+  "added": "2026-12-25T23:48:56.502Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "A ring closes in, you tap once. Get it dead on and he feels it. Wear down his bar and finish the round with one big slow-motion punch.",
+  "how": [
+    "Tap when the ring closes onto the target",
+    "Dead on hits hardest. Too early or late and he hits back",
+    "Empty his bar, then land the last punch"
+  ],
+  "save": "lastpunch_save_v1"
 }

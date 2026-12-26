@@ -3,5 +3,15 @@
   "blurb": "Work the airport scanner and pull out what shouldn't fly.",
   "colour": "#1f7fb0",
   "store": "",
-  "added": "2026-12-25T23:48:55.942Z"
+  "added": "2026-12-25T23:48:55.942Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "You're on the scanner at a very odd airport. Bags roll through, the list at the top tells you what's banned, and you've got a second or two to spot it among the teddies and rubber ducks.",
+  "how": [
+    "Tap the banned item when you see it inside the bag",
+    "Leave everything else alone",
+    "Three slip-ups and you’re off the scanner"
+  ],
+  "save": "bagcheck_save_v1"
 }

@@ -1,4 +1,12 @@
 {
   "name": "Txcizware Games",
-  "tagline": "Free games. Nothing to install, just hit play."
+  "tagline": "Free games. Nothing to install, just hit play.",
+  "url": "",
+  "contact": "",
+  "cats": {
+    "puzzle": { "name": "Puzzle", "line": "Sort it, pack it, pull it apart. Take as long as you like.", "colour": "#6a3fd1", "ink": "#ffffff" },
+    "quick": { "name": "Quick hands", "line": "One tap, good timing, and no second chances.", "colour": "#d1263f", "ink": "#ffffff" },
+    "smash": { "name": "Drop and smash", "line": "Things fall over. That's the whole idea.", "colour": "#ffc91f", "ink": "#14224a" },
+    "chill": { "name": "Take it easy", "line": "Clean, tidy and tend to things. No rush at all.", "colour": "#0b7f6c", "ink": "#ffffff" }
+  }
 }

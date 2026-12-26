@@ -3,5 +3,15 @@
   "blurb": "Pull the screws, drop the plates and fix the hidden machine.",
   "colour": "#FF7A2F",
   "store": "",
-  "added": "2026-12-25T17:07:49.468Z"
+  "added": "2026-12-25T17:07:49.468Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "Coloured plates are bolted on top of each other. Take the screws out in an order that keeps your boxes free, and drop the plates one by one.",
+  "how": [
+    "Tap screws to fill the matching toolbox",
+    "Plates on top block screws underneath",
+    "No matching box? Screws use spare holes"
+  ],
+  "save": "unscrewit_save_v1"
 }

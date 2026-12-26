@@ -1,22 +1,67 @@
-// Rebuilds the home page from whatever is in games/. Run it after changing site.json or a game.json.
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-const here = import.meta.dirname, read = f => JSON.parse(readFileSync(join(here, f))), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), site = read('site.json');
-const games = readdirSync(join(here, 'games')).filter(s => existsSync(join(here, 'games', s, 'game.json'))).map(slug => ({ slug, ...read(`games/${slug}/game.json`), cover: existsSync(join(here, 'games', slug, 'cover.jpg')) })).sort((a, b) => b.added.localeCompare(a.added));
-const col = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#8a5cff';
-const row = g => `<li style="--c:${col(g.colour)}"><a class="play" href="games/${g.slug}/">${g.cover ? `<img src="games/${g.slug}/cover.jpg" alt="${esc(g.name)} being played" width="960" height="600">` : ''}<h2>${esc(g.name)}</h2><p>${esc(g.blurb)}</p><b>Play</b></a>${/^https:\/\//.test(g.store) ? `<a class="store" href="${esc(g.store)}" rel="noopener">Get it on Google Play</a>` : ''}</li>`;
-writeFileSync(join(here, 'index.html'), `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(site.name)}</title><meta name="description" content="${esc(site.tagline)}"><meta name="theme-color" content="#f3efe4">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3efe4;color:#17150f;font:18px/1.45 system-ui,sans-serif}
-header,main,footer{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,40px)}header{padding-top:clamp(28px,6vw,64px)}
-h1{margin:0;font-size:clamp(44px,11vw,120px);line-height:.92;letter-spacing:-.045em;font-weight:900;text-wrap:balance}header p{margin:16px 0 0;font-size:clamp(18px,2.4vw,24px)}
-ul{list-style:none;margin:clamp(28px,5vw,56px) 0;padding:0;display:grid;gap:clamp(18px,2.5vw,30px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-li{display:flex;flex-direction:column}.play{flex:1;grid-template-rows:auto auto 1fr;display:grid;grid-template-columns:1fr auto;column-gap:16px;color:inherit;text-decoration:none;background:#fff;border:3px solid #17150f;border-radius:22px;overflow:hidden;box-shadow:0 8px 0 var(--c);transition:transform .16s,box-shadow .16s}.play:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--c)}.play:active{transform:translateY(6px);box-shadow:0 2px 0 var(--c)}.play:focus-visible,.store:focus-visible{outline:4px solid #17150f;outline-offset:4px}
-img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:3px solid #17150f}h2{margin:18px 0 0 20px;font-size:30px;line-height:1.05;letter-spacing:-.025em;font-weight:850}.play p{margin:6px 0 20px 20px}.play b{grid-column:2;grid-row:2/4;align-self:center;margin:18px 20px 18px 0;background:#17150f;color:#fff;border-radius:99px;padding:13px 26px;font-size:19px}
-.store{display:inline-block;margin:20px 0 0 4px;padding:8px 0;color:inherit;font-weight:700}footer{padding-bottom:40px;font-size:15px}
-@media(prefers-reduced-motion:reduce){.play{transition:none}}
-</style></head><body><header><h1>${esc(site.name)}</h1><p>${esc(site.tagline)}</p></header>
-<main><ul>${games.map(row).join('\n')}</ul></main><footer>${games.length} game${games.length === 1 ? '' : 's'}, with more on the way.</footer></body></html>
-`); console.log(`Home page lists ${games.length}: ${games.map(g => g.name).join(', ')}`);
+// Builds the whole website from games/*/game.json and site.json: home, one page per type, one page per game, and the rest.
+// Run it after changing either. "--preview" links to index.html files directly, for hosts that don't open folders.
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+const here = import.meta.dirname, end = process.argv.includes('--preview') ? 'index.html' : '', has = f => existsSync(join(here, f)), read = f => JSON.parse(readFileSync(join(here, f)));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), site = read('site.json'), cats = Object.entries(site.cats).map(([id, c]) => ({ id, ...c }));
+const games = readdirSync(join(here, 'games')).filter(s => has(`games/${s}/game.json`)).map(slug => { const g = { slug, ...read(`games/${slug}/game.json`) }; g.cats = (g.cats || []).filter(c => site.cats[c]); if (!g.cats.length) g.cats = [cats[0].id]; g.how ||= []; g.tile = `games/${slug}/${has(`games/${slug}/tile.webp`) ? 'tile.webp' : 'icon-512.png'}`; g.cover = has(`games/${slug}/cover.jpg`) ? `games/${slug}/cover.jpg` : g.tile; return g }).sort((a, b) => b.added.localeCompare(a.added));
+const base = site.url.replace(/\/$/, ''), pages = [], one = Object.fromEntries(cats.map(c => [c.id, c]));
+
+const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const heart = I('<path d="M12 20.500C5 15.500 3 12 3 8.700A4.700 4.700 0 0 1 12 6.700 4.700 4.700 0 0 1 21 8.700C21 12 19 15.500 12 20.500z"/>'), lens = I('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500 21 21"/>'), dice = I('<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M8.500 8.500h.01M15.500 15.500h.01M12 12h.01"/>'), wide = I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), cross = I('<path d="M5 5l14 14M19 5 5 19"/>');
+
+const tile = (g, r, big, tag = 'li') => `<${tag}><a class="game" href="${r}play/${g.slug}/${end}"><img src="${r}${big ? g.cover : g.tile}" alt="" width="${big ? 960 : 400}" height="${big ? 600 : 400}" loading="lazy">${esc(g.name)}</a></${tag}>`;
+const grid = (L, r) => `<ul class="grid${L.length % 2 ? ' odd' : ''}">${L.map((g, i) => tile(g, r, L.length % 2 && !i)).join('')}</ul>`;
+const shelf = (id, title) => `<section class="aisle row" id="${id}" hidden><div class="wrap"><header><h2>${title}</h2></header><ul class="grid"></ul></div></section>`;
+
+function page(path, { title, about, main, cls = '', cat = '', game = '', image, r = path ? '../'.repeat(path.split('/').length) : '', file, hide }) {
+  const url = base && `${base}/${path ? path + '/' : ''}`, pic = base && image && `${base}/${image}`;
+  const out = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title><meta name="description" content="${esc(about)}"><meta name="claude:search" content="${esc(`${about} A games website: pick a game from the shelves, search by name, and play it in the browser on a phone or computer.`)}">
+<meta name="theme-color" content="#ffffff"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:type" content="website">${pic ? `<meta property="og:image" content="${esc(pic)}"><meta name="twitter:card" content="summary_large_image">` : ''}${url && !hide ? `<link rel="canonical" href="${esc(url)}">` : ''}${hide ? '<meta name="robots" content="noindex">' : ''}
+<link rel="icon" href="${r}site/logo-192.png"><link rel="apple-touch-icon" href="${r}site/logo-192.png"><link rel="manifest" href="${r}site.webmanifest"><link rel="preload" href="${r}site/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${r}site/style.css">
+</head><body class="${cls}" data-root="${r}" data-end="${end}"${game ? ` data-game="${game}"` : ''}>
+<a class="skip" href="#main">Skip to the games</a>
+<div class="top"><div class="wrap"><a class="logo" href="${r || './'}${end}"><img src="${r}site/logo-192.png" alt="" width="42" height="42">${esc(site.name)}</a>
+<nav class="cats" aria-label="Types of game">${cats.map(c => `<a href="${r}${c.id}/${end}"${c.id === cat ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('')}</nav>
+<form class="find" role="search">${lens}<input type="search" id="q" aria-label="Search games" placeholder="Search ${games.length} games" autocomplete="off"><div class="hits" hidden></div></form>
+<a class="ic" href="${r}my-games/${end}" aria-label="Your games">${heart}Your games</a></div></div>
+<main id="main">${main(r)}</main>
+<footer class="foot"><div class="wrap"><p>${games.length} games and counting.</p><a href="${r}parents/${end}">Parents and privacy</a><a href="${r}credits/${end}">Credits</a></div></footer>
+<script src="${r}site/games.js"></script><script src="${r}site/site.js"></script></body></html>
+`; const f = join(here, file || join(path, 'index.html')); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, out); if (!hide) pages.push(url);
+}
+
+for (const d of ['play', ...cats.map(c => c.id)]) rmSync(join(here, d), { recursive: true, force: true });
+writeFileSync(join(here, 'site/games.js'), `window.GAMES = ${JSON.stringify(games.map(g => ({ slug: g.slug, name: g.name, blurb: g.blurb, tile: g.tile, cover: g.cover, save: g.save, note: g.note ? 1 : undefined, words: [g.blurb, g.about, ...g.cats.map(c => one[c].name)].join(' ') })), null, 1)};\n`);
+
+const first = games.find(g => !g.note);
+page('', { title: `${site.name}: free games in your browser`, about: `${games.length} free games to play in your browser. Nothing to install.`, cls: 'home', image: first.cover, main: r => `
+<section class="front"><div class="awning"></div><div class="wrap"><div class="say"><h1>${esc(site.tagline)}</h1><p>${games.length} games for a bus ride, a boring afternoon, or five minutes you don't really have.</p><button class="btn lucky">${dice}Surprise me</button></div>
+<a class="window" href="play/${first.slug}/${end}"><img src="${first.cover}" alt="${esc(first.name)} being played" width="960" height="600"><div><span>Today's pick<b>${esc(first.name)}</b><i style="font-style:normal">${esc(first.blurb)}</i></span><em class="btn" style="font-style:normal">Play</em></div></a></div></section>
+${shelf('recent', 'Carry on playing')}
+${cats.map(c => { const L = games.filter(g => g.cats[0] === c.id), all = games.filter(g => g.cats.includes(c.id)); return L.length ? `<section class="aisle" style="--c:${c.colour};--i:${c.ink}"><div class="wrap"><header><h2>${esc(c.name)}</h2><p>${esc(c.line)}</p>${all.length > L.length ? `<a href="${c.id}/${end}">See all ${all.length}</a>` : ''}</header>${grid(L, r)}</div></section>` : '' }).join('\n')}` });
+
+for (const c of cats) { const L = games.filter(g => g.cats.includes(c.id)); if (L.length) page(c.id, { title: `${c.name} games | ${site.name}`, about: `${L.length} free ${c.name.toLowerCase()} games. ${c.line}`, cat: c.id, image: L[0].cover, main: r => `<section class="aisle" style="--c:${c.colour};--i:${c.ink};min-height:60vh"><div class="wrap"><header><h1 style="font-size:clamp(36px,6vw,64px)">${esc(c.name)}</h1><p>${esc(c.line)}</p></header>${grid(L, r)}</div></section>` }) }
+
+for (const g of games) { const c = one[g.cats[0]], more = [...games.filter(o => o !== g && o.cats[0] === c.id), ...games.filter(o => o !== g && o.cats[0] !== c.id && o.cats.some(x => g.cats.includes(x))), ...games.filter(o => o !== g)].filter((o, i, a) => !o.note && a.indexOf(o) === i).slice(0, 6);
+  page(`play/${g.slug}`, { title: `${g.name}: play free | ${site.name}`, about: g.blurb, cls: 'play', game: g.slug, image: g.cover, main: r => `<section class="stage" style="--c:${c.colour};--i:${c.ink}"><div class="wrap">
+<div class="box"><div class="bar">${esc(g.name)}<button>${cross}Close</button></div><img class="cover" src="${r}${g.cover}" alt="${esc(g.name)} being played" width="960" height="600"><a class="go" href="${r}games/${g.slug}/${end}"><span class="btn sun">Play</span></a></div>
+<div class="title"><img src="${r}${g.tile}" alt="" width="60" height="60"><div><h1>${esc(g.name)}</h1></div><button class="btn wide" hidden>${wide}Full screen</button><button class="btn fav" aria-pressed="false">${heart}<span>Add to your games</span></button></div></div></section>
+<div class="wrap info" style="--c:${c.colour}"><section><h2>What it is</h2><p>${esc(g.about || g.blurb)}</p>${g.note ? `<p class="note">${esc(g.note)}</p>` : ''}${/^https:\/\//.test(g.store) ? `<p style="margin-top:16px"><a class="btn pale" href="${esc(g.store)}" rel="noopener">Get it on Google Play</a></p>` : ''}</section>
+${g.how.length ? `<section><h2>How to play</h2><ul class="how">${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul></section>` : ''}</div>
+<section class="aisle row" style="--c:#e9eefa"><div class="wrap"><header><h2>More like this</h2></header><ul class="grid">${more.map(o => tile(o, r)).join('')}</ul></div></section>` }) }
+
+page('my-games', { title: `Your games | ${site.name}`, about: 'The games you saved and the ones you played last, on this device.', hide: true, main: r => `<div class="wrap page" style="padding-bottom:0"><h1>Your games</h1><p>Kept on this device only. Clearing your browser clears this too.</p><div id="none" hidden style="padding-bottom:60px;display:grid;gap:16px;justify-items:start"><p>Nothing here yet. Play a game and it'll turn up, or press the heart on any game page to keep it.</p><button class="btn lucky">${dice}Surprise me</button></div></div>${shelf('favs', 'Saved')}${shelf('recent', 'Played last')}` });
+page('parents', { title: `Parents and privacy | ${site.name}`, about: `How ${site.name} treats privacy, ads, spending and age.`, main: r => `<div class="wrap page"><h1>Parents and privacy</h1>
+<h2>What we collect</h2><p>Nothing. There are no accounts, no chat and no tracking on this site. Scores, saved games and settings stay in the browser on the device being used, and clearing the browser wipes them.</p><p>The company that hosts the site handles normal web traffic, such as the address of the device asking for a page, so that it can send the page back.</p>
+<h2>Ads and spending</h2><p>No real ads run here and nothing can be bought. Most of the games have a shop and ad breaks inside them that are still in testing. They're marked as tests, and they never take money or card details.</p>
+<h2>Age</h2><p>Most of the games are gentle puzzles and timing games.${games.filter(g => g.note).map(g => ` <a href="${r}play/${g.slug}/${end}">${esc(g.name)}</a> isn't: ${esc(g.note.replace(/^[^:]*: /, ''))}`).join('')}</p>${site.contact ? `<h2>Get in touch</h2><p><a href="mailto:${esc(site.contact)}">${esc(site.contact)}</a></p>` : ''}</div>` });
+page('credits', { title: `Credits | ${site.name}`, about: 'The free fonts and code used on this site and in the games.', hide: true, main: () => `<div class="wrap page"><h1>Credits</h1><p>The site is set in Dela Gothic One and Onest, both under the SIL Open Font Licence. The games use other fonts under the same kind of licence.</p><p>3D drawing uses three.js, and Crane Drop's physics use Matter.js. Both are free under the MIT licence.</p></div>` });
+page('', { title: `Page not found | ${site.name}`, about: 'That page is not here.', file: '404.html', r: end ? '' : '/', hide: true, main: () => `<div class="wrap page" style="justify-items:start;min-height:50vh;align-content:center"><h1>That page isn't here</h1><p>The game may have moved. Search for it above, or let us pick one.</p><button class="btn lucky">${dice}Surprise me</button></div>` });
+
+writeFileSync(join(here, 'site.webmanifest'), JSON.stringify({ name: site.name, short_name: site.name, description: site.tagline, start_url: './', display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map(n => ({ src: `site/logo-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }) + '\n');
+writeFileSync(join(here, 'robots.txt'), `User-agent: *\nAllow: /\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ''}`);
+if (base) writeFileSync(join(here, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(u => `<url><loc>${esc(u)}</loc></url>`).join('')}</urlset>\n`); else rmSync(join(here, 'sitemap.xml'), { force: true });
+console.log(`Built ${games.length} game pages: ${games.map(g => g.name).join(', ')}`);
