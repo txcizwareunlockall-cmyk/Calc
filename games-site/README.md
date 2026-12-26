@@ -13,7 +13,9 @@ A static games site. Every game lives in `games/<name>/`, and `build.mjs` makes 
 - Check it: `python3 -m http.server 8123`, then `python3 kit/qa/site.py`.
 - Put it online: upload this folder (without `kit/`) to any static host. No server is needed.
 
-The home page toy box is `site/toybox.js` (it uses `site/matter.min.js`). Every animation switches off for people who ask their device for less motion.
+The dummy at the top of the home page is `site/ragdoll.js` (it uses `site/matter.min.js`). `site.json` picks the top game (`hero`), the favourites (`picks`) and what goes at the bottom (`last`).
+
+Pictures: `python3 kit/thumbs/make.py my-game` draws `thumb.webp` (add a scene to `kit/thumbs/flat.mjs` for a drawn game; 3D games compose themselves) and `python3 kit/thumbs/clip.py my-game` records `clip.mp4`, the moving preview. Every animation switches off for people who ask their device for less motion.
 
 Search, favourites and "carry on playing" are kept in the player's own browser.
 

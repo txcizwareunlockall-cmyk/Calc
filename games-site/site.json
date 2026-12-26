@@ -1,12 +1,71 @@
 {
-  "name": "Txcizware Games",
-  "tagline": "Free games. Nothing to install, just hit play.",
+  "name": "Wobblecade",
+  "tagline": "Daft games. Straight in. No downloads, no sign-ups.",
   "url": "",
   "contact": "",
   "cats": {
-    "puzzle": { "name": "Puzzle", "line": "Sort it, pack it, pull it apart. Take as long as you like.", "colour": "#6a3fd1", "ink": "#ffffff" },
-    "quick": { "name": "Quick hands", "line": "One tap, good timing, and no second chances.", "colour": "#d1263f", "ink": "#ffffff" },
-    "smash": { "name": "Drop and smash", "line": "Things fall over. That's the whole idea.", "colour": "#ffc91f", "ink": "#14224a" },
-    "chill": { "name": "Take it easy", "line": "Clean, tidy and tend to things. No rush at all.", "colour": "#0b7f6c", "ink": "#ffffff" }
-  }
+    "smash": {
+      "name": "Smash it",
+      "line": "Hit it, drop it, burn it down.",
+      "colour": "#ff4b5c",
+      "ink": "#22104a"
+    },
+    "quick": {
+      "name": "Quick hands",
+      "line": "One thumb, good timing, no second chances.",
+      "colour": "#22c3e6",
+      "ink": "#22104a"
+    },
+    "puzzle": {
+      "name": "Brain bits",
+      "line": "Easy to start. Annoyingly hard to put down.",
+      "colour": "#6b2fd6",
+      "ink": "#ffffff"
+    },
+    "chill": {
+      "name": "Take it easy",
+      "line": "No rush. Nobody’s watching.",
+      "colour": "#7edb4a",
+      "ink": "#22104a"
+    }
+  },
+  "hero": "ragbox",
+  "picks": [
+    "kaiju-commute",
+    "last-punch",
+    "goldfish-bowl",
+    "dragon-dentist",
+    "monster-bouncer",
+    "goose-crossing",
+    "comeback",
+    "stair-flop",
+    "cut-the-tower",
+    "tape-rewind",
+    "sandcastle-sos"
+  ],
+  "last": [
+    "loose-change",
+    "kite-weather",
+    "last-light",
+    "ant-line",
+    "bit-rot",
+    "zen-rake",
+    "tear-here",
+    "star-turn",
+    "wet-paint",
+    "one-thread",
+    "marble-madge",
+    "type-cast",
+    "lantern-river",
+    "stained",
+    "message-bottle",
+    "blob-choir",
+    "barcode-safari",
+    "pocket-storm",
+    "frost-window",
+    "clock-out",
+    "iron-out",
+    "tin-orchestra",
+    "mime-time"
+  ]
 }
