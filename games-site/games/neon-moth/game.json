@@ -1,0 +1,13 @@
+{
+  "name": "Neon Moth",
+  "blurb": "Tap a lamp. The moth can't help itself. Mind the sparks.",
+  "colour": "#ff4fa0",
+  "store": "",
+  "added": "2026-12-26T08:11:09.870Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "A moth that can’t resist a lamp. Tap one and it zips across, scooping up every little light on the way. Weave past the sparks and switch an old motel back on, sign by sign.",
+  "how": [],
+  "save": "neon-moth-save-v1"
+}

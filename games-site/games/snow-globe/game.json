@@ -1,0 +1,14 @@
+{
+  "name": "Snow Globe",
+  "blurb": "Turn the globe. Roll everyone out through the gaps and home.",
+  "colour": "#2a6a8a",
+  "store": "",
+  "added": "2026-12-26T08:11:13.604Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "Little people are stuck inside a snow globe. Turn it and let them tumble through the gaps, ring by ring, till they’re out the front door.",
+  "how": [],
+  "save": "snow-globe-save-v1"
+}

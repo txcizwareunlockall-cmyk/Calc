@@ -1,0 +1,14 @@
+{
+  "name": "Last Light",
+  "blurb": "Aim the lighthouse. Boats can only steer where they can see.",
+  "colour": "#b8321f",
+  "store": "",
+  "added": "2026-12-26T08:11:09.705Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "You keep the lighthouse. Boats can only steer where your beam is shining, so swing it from one to the next before they drift onto the rocks. Everyone you save moves into the village.",
+  "how": [],
+  "save": "last-light-save-v1"
+}

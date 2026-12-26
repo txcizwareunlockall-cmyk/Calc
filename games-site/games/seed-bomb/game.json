@@ -1,0 +1,14 @@
+{
+  "name": "Seed Bomb",
+  "blurb": "One tap. Watch the whole street burst into flower.",
+  "colour": "#2a8a3a",
+  "store": "",
+  "added": "2026-12-26T08:11:16.773Z",
+  "cats": [
+    "smash",
+    "quick"
+  ],
+  "about": "Throw one seed. It bursts, sets off the next one, and the next, until a grey street is up to its windows in flowers.",
+  "how": [],
+  "save": "seed-bomb-save-v1"
+}

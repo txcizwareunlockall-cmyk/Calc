@@ -1,0 +1,13 @@
+{
+  "name": "Cave Wall",
+  "blurb": "The animals won't hold still. Throw the ochre where they're going to be.",
+  "colour": "#8a2a16",
+  "store": "",
+  "added": "2026-12-26T08:11:13.041Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "Horses, bison and deer gallop across the rock. Throw your paint where they’re about to be, not where they are. Your handprints stay on the wall for good.",
+  "how": [],
+  "save": "cave-wall-save-v1"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Goldfish Bowl",
+  "blurb": "Eat what's smaller. Dodge what's bigger. Then you're bigger.",
+  "colour": "#f0602a",
+  "store": "",
+  "added": "2026-12-26T08:11:18.078Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "You’re the smallest thing in the pond. Eat something smaller, grow, and do it again. Watch for dark noses, and for the shadow of the heron.",
+  "how": [],
+  "save": "goldfish-bowl-save-v1"
+}

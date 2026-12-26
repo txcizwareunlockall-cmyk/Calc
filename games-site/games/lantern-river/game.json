@@ -1,0 +1,14 @@
+{
+  "name": "Lantern River",
+  "blurb": "Watch the lanterns glow. Light them again in the same order as they drift away.",
+  "colour": "#ffb04a",
+  "store": "",
+  "added": "2026-12-26T08:11:17.059Z",
+  "cats": [
+    "chill",
+    "puzzle"
+  ],
+  "about": "Lanterns light up one after another on a dark river. Remember the order while they float about and swap places. Each one carries somebody’s wish.",
+  "how": [],
+  "save": "lantern-river-save-v1"
+}

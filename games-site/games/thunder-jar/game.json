@@ -1,0 +1,13 @@
+{
+  "name": "Thunder Jar",
+  "blurb": "Turn the copper wires. Catch the lightning in every jar.",
+  "colour": "#6a4ab0",
+  "store": "",
+  "added": "2026-12-26T08:11:17.340Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "A cloud with a temper and a house with no power. Turn the copper pieces until the lightning runs to every jar.",
+  "how": [],
+  "save": "thunder-jar-save-v1"
+}

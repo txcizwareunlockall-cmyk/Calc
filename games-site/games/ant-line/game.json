@@ -1,0 +1,14 @@
+{
+  "name": "Ant Line",
+  "blurb": "Draw a scent trail. The ants will follow it anywhere.",
+  "colour": "#5a7a4a",
+  "store": "",
+  "added": "2026-12-26T08:11:14.013Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "Draw a line and a whole column of ants marches down it. Lead them round the puddles to a dropped cake, and see how deep the nest goes.",
+  "how": [],
+  "save": "ant-line-save-v1"
+}

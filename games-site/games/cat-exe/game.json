@@ -1,0 +1,13 @@
+{
+  "name": "Cat.exe",
+  "blurb": "A cat made of text. It slides until it bumps into something.",
+  "colour": "#0f4a22",
+  "store": "",
+  "added": "2026-12-26T08:11:10.868Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "A cat made out of typing. Push it and it slides until it hits something. Eat the fish, get in the box, and read the messages that keep turning up in your inbox.",
+  "how": [],
+  "save": "cat-exe-save-v1"
+}

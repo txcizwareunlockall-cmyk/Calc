@@ -1,0 +1,14 @@
+{
+  "name": "Stained",
+  "blurb": "Turn the rings of a broken window until the picture comes back.",
+  "colour": "#7a2a5a",
+  "store": "",
+  "added": "2026-12-26T08:11:13.182Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "An old church window has been knocked round. Turn the rings of coloured glass until the picture’s whole and the light comes pouring through.",
+  "how": [],
+  "save": "stained-save-v1"
+}

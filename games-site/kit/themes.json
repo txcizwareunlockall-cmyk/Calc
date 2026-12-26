@@ -2837,5 +2837,117 @@
    "hud": "#fbeed0",
    "css": "#result .note,#result .txt{color:#fbeed0!important}"
   }
+ },
+ "soft-shoes": {
+  "font": "special-elite",
+  "adj": 89,
+  "line": "#0c0c10",
+  "menu": [
+   "#2a2a30",
+   "#1a1a20",
+   "#0e0e12"
+  ],
+  "accent": [
+   "#4a4a56",
+   "#4a4a56",
+   "#4a4a56"
+  ],
+  "go": [
+   "#e8e4d8",
+   "#e8e4d8",
+   "#e8e4d8"
+  ],
+  "goInk": "#0c0c10",
+  "title": "#f0ece0",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Loot",
+  "ui": {
+   "p": "#26262c",
+   "i": "#eae6da",
+   "r": 2,
+   "b": 2,
+   "sh": "0 6px 18px rgba(0,0,0,.6)",
+   "bar": "#0c0c10",
+   "bg": "repeating-linear-gradient(172deg,rgba(255,255,255,.05) 0 16px,transparent 16px 40px),linear-gradient(180deg,#34343c,#0c0c10)",
+   "d": "#33333c",
+   "f": "#a8201a",
+   "fi": "#fff",
+   "h": "#eae6da"
+  }
+ },
+ "groove-hopper": {
+  "font": "shrikhand",
+  "adj": 90,
+  "line": "#2a1430",
+  "menu": [
+   "#ffb84a",
+   "#ff8a4a",
+   "#f0607a"
+  ],
+  "accent": [
+   "#7a2a8a",
+   "#7a2a8a",
+   "#7a2a8a"
+  ],
+  "go": [
+   "#2a1430",
+   "#2a1430",
+   "#2a1430"
+  ],
+  "goInk": "#ffd86a",
+  "title": "#fff0c8",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Royalties",
+  "ui": {
+   "p": "#fff2d8",
+   "i": "#2a1430",
+   "r": 20,
+   "b": 0,
+   "sh": "0 5px 0 rgba(42,20,48,.35)",
+   "bar": "#2a1430",
+   "bi": "#ffd86a",
+   "bg": "repeating-radial-gradient(circle at 100% 0,#ffb84a 0 34px,#ff8a4a 34px 68px,#f0607a 68px 102px,#a83a8a 102px 136px)",
+   "hud": "#fff0c8",
+   "css": "#result .note{background:#fff2d8;border-radius:14px;padding:6px 10px}#result .txt{color:#fff2d8!important}"
+  }
+ },
+ "wave-them-on": {
+  "font": "b612",
+  "adj": 94,
+  "line": "#ffffff",
+  "menu": [
+   "#1a6a3a",
+   "#14562e",
+   "#0e4222"
+  ],
+  "accent": [
+   "#1a5ab8",
+   "#1a5ab8",
+   "#1a5ab8"
+  ],
+  "go": [
+   "#ffc400",
+   "#ffc400",
+   "#ffc400"
+  ],
+  "goInk": "#1a1a1a",
+  "title": "#ffffff",
+  "shape": "round",
+  "pattern": "dots",
+  "loot": "Fines",
+  "ui": {
+   "p": "#1f7a44",
+   "i": "#ffffff",
+   "r": 14,
+   "b": 3.5,
+   "sh": "0 0 0 3px #1f7a44",
+   "bar": "#0e4222",
+   "bg": "#17603a",
+   "d": "#2a8a54",
+   "f": "#ffc400",
+   "fi": "#1a1a1a"
+  }
  }
 }

@@ -10,7 +10,7 @@
 
   // search
   const box = $('.find input'), hits = $('.hits'); let at = -1;
-  const show = () => { const q = plain(box.value); at = -1; hits.hidden = !q; if (!q) return; const score = g => plain(g.name).startsWith(q) ? 0 : plain(g.name).includes(q) ? 1 : plain(g.words).includes(q) ? 2 : 9, list = G.filter(g => score(g) < 9).sort((a, b) => score(a) - score(b)).slice(0, 8);
+  const show = () => { const q = plain(box.value); at = -1; hits.hidden = !q; if (!q) return; const whole = g => g.words.toLowerCase().split(/[^a-z0-9]+/).filter(w => w === q || w === q + 's').length, score = g => g.name.toLowerCase().split(/[^a-z0-9]+/).includes(q) ? -1 : plain(g.name).startsWith(q) ? 0 : whole(g) ? 1.9 - Math.min(9, whole(g)) / 10 : plain(g.name).includes(q) ? 2 : plain(g.words).includes(q) ? 3 : 9, list = G.filter(g => score(g) < 9).sort((a, b) => score(a) - score(b)).slice(0, 8);
     hits.replaceChildren(...list.length ? list.map(g => el('a', { href: url(g) }, el('img', { src: root + g.tile, alt: '' }), g.name)) : [el('p', { textContent: 'No game matches that. Try "cars", "goo" or "punch".' })]) };
   box.addEventListener('input', show); box.addEventListener('focus', show);
   box.addEventListener('keydown', e => { const L = [...hits.querySelectorAll('a')]; if (e.key === 'Escape') { hits.hidden = true } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!L.length) return; at = (at + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length; L.forEach((a, i) => a.classList.toggle('on', i === at)); L[at].scrollIntoView({ block: 'nearest' }) } });

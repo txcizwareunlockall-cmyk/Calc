@@ -1,0 +1,14 @@
+{
+  "name": "Message Bottle",
+  "blurb": "Tap the sea. The ripples push your bottle to a stranger.",
+  "colour": "#1f5a6a",
+  "store": "",
+  "added": "2026-12-26T08:11:14.430Z",
+  "cats": [
+    "chill",
+    "quick"
+  ],
+  "about": "You can’t touch the bottle, only the water. Send ripples to float it past the rocks to a stranger on an island. Some of them write back.",
+  "how": [],
+  "save": "message-bottle-save-v1"
+}

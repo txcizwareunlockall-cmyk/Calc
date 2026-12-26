@@ -1,0 +1,14 @@
+{
+  "name": "Kite Weather",
+  "blurb": "Pull to climb, let go to dip. Don't let the string snap.",
+  "colour": "#c8402a",
+  "store": "",
+  "added": "2026-12-26T08:11:15.160Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "Hold to climb, let go to dip, and thread your kite through a sky of paper lanterns. The string can only take so much.",
+  "how": [],
+  "save": "kite-weather-save-v1"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Slow Burn",
+  "blurb": "One match. Pick the right spot and let the wind do the rest.",
+  "colour": "#ff6a1a",
+  "store": "",
+  "added": "2026-12-26T08:11:11.546Z",
+  "cats": [
+    "smash",
+    "puzzle"
+  ],
+  "about": "A field, a handful of matches and a stiff breeze. Find the one pile that sets off all the rest. The bigger the blaze, the bigger the fireworks after.",
+  "how": [],
+  "save": "slow-burn-save-v1"
+}

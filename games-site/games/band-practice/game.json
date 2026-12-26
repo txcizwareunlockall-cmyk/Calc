@@ -1,0 +1,14 @@
+{
+  "name": "Band Practice",
+  "blurb": "Rubber bands. A desk full of targets. The boss is at lunch.",
+  "colour": "#ff7a1a",
+  "store": "",
+  "added": "2026-12-26T08:11:13.877Z",
+  "cats": [
+    "quick",
+    "smash"
+  ],
+  "about": "Elastic bands versus a shelf of ducks, mugs and staplers. Pull, aim high, let go. Your desk gets a bit nicer with each promotion you didn’t earn.",
+  "how": [],
+  "save": "band-practice-save-v1"
+}

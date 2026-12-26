@@ -1,0 +1,13 @@
+{
+  "name": "Loose Change",
+  "blurb": "Flick coins up the board. Land them clean between the lines.",
+  "colour": "#8a5a34",
+  "store": "",
+  "added": "2026-12-26T08:11:14.718Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "The old pub coin game. Flick them up the board so they land clean between the lines, and knock the bad ones along with the next. Win odd coins for the cabinet.",
+  "how": [],
+  "save": "loose-change-save-v1"
+}

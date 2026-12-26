@@ -1,0 +1,14 @@
+{
+  "name": "Frost Window",
+  "blurb": "Rub away as little frost as you can. What's inside?",
+  "colour": "#2a4a6e",
+  "store": "",
+  "added": "2026-12-26T08:11:16.625Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "Rub a little frost off the glass and guess what’s inside. The less you wipe, the better you do. Every right answer turns on another light down the street.",
+  "how": [],
+  "save": "frost-window-save-v1"
+}

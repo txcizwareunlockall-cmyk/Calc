@@ -1,0 +1,13 @@
+{
+  "name": "Mirror Twin",
+  "blurb": "One swipe moves you both, in opposite directions. Reach both thrones.",
+  "colour": "#c8142a",
+  "store": "",
+  "added": "2026-12-26T08:11:14.147Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "Swipe once and the King goes one way while the Queen goes the other. Use the walls to get them both onto their thrones together. Every win adds a card to your deck.",
+  "how": [],
+  "save": "mirror-twin-save-v1"
+}

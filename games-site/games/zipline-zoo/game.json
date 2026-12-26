@@ -1,0 +1,14 @@
+{
+  "name": "Zipline Zoo",
+  "blurb": "The ropes are in a tangle. Work out who should go down which.",
+  "colour": "#2a8a6a",
+  "store": "",
+  "added": "2026-12-26T08:11:14.864Z",
+  "cats": [
+    "puzzle",
+    "quick"
+  ],
+  "about": "Ropes in a terrible tangle and animals who want to go home. Follow each line with your eyes, sort the queue, then ring the bell and watch them fly.",
+  "how": [],
+  "save": "zipline-zoo-save-v1"
+}

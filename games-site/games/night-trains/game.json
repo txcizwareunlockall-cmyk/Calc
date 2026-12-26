@@ -1,0 +1,14 @@
+{
+  "name": "Night Trains",
+  "blurb": "Flip the switches. Get every train to its own colour.",
+  "colour": "#e4002b",
+  "store": "",
+  "added": "2026-12-26T08:11:10.448Z",
+  "cats": [
+    "quick",
+    "puzzle"
+  ],
+  "about": "Trains won’t stop and the switches are yours. Get each one to its own colour as the lines multiply, and watch the map spread across the city.",
+  "how": [],
+  "save": "night-trains-save-v1"
+}

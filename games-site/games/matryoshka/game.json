@@ -1,0 +1,13 @@
+{
+  "name": "Matryoshka",
+  "blurb": "Everybody's family is all mixed up. Nest them back together.",
+  "colour": "#c8202a",
+  "store": "",
+  "added": "2026-12-26T08:11:17.932Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "Nesting dolls, all in the wrong nests. Small goes inside big, never the other way. Put each family back together and meet the relatives nobody mentions.",
+  "how": [],
+  "save": "matryoshka-save-v1"
+}

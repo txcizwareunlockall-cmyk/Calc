@@ -1,0 +1,14 @@
+{
+  "name": "Barcode Safari",
+  "blurb": "Every animal's got a barcode. Find the one that matches.",
+  "colour": "#ff2a2a",
+  "store": "",
+  "added": "2026-12-26T08:11:17.206Z",
+  "cats": [
+    "quick",
+    "puzzle"
+  ],
+  "about": "The zebras are barcodes. So’s the owl. Match the stripes to the right animal before the belt runs out, and fill a supermarket with wildlife.",
+  "how": [],
+  "save": "barcode-safari-save-v1"
+}

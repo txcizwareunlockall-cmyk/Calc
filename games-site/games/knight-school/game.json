@@ -1,0 +1,13 @@
+{
+  "name": "Knight School",
+  "blurb": "Two along, one across. Take every piece on the board.",
+  "colour": "#2a2620",
+  "store": "",
+  "added": "2026-12-26T08:11:16.342Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "One knight against a board full of trouble. Two along, one across, take the lot. Red squares are being watched, so take the guard first.",
+  "how": [],
+  "save": "knight-school-save-v1"
+}

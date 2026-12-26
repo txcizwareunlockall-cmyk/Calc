@@ -1,0 +1,13 @@
+{
+  "name": "Soft Shoes",
+  "blurb": "Hold to sneak. Let go in the shadows. Don't let the lamp find you.",
+  "colour": "#2a2a30",
+  "store": "",
+  "added": "2026-12-26T08:11:13.467Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "Hold to creep, let go to freeze. Slip from pillar to pillar while the lamps sweep past. Someone’s keeping a file on you, and it’s getting thick.",
+  "how": [],
+  "save": "soft-shoes-save-v1"
+}

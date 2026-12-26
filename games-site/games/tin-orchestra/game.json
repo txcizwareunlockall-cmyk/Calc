@@ -1,0 +1,13 @@
+{
+  "name": "Tin Orchestra",
+  "blurb": "Wind them up. Not too much. Keep the whole band playing.",
+  "colour": "#d8322a",
+  "store": "",
+  "added": "2026-12-26T08:11:17.786Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "Six tin players and one of you. Keep all their keys wound up, but go too far and boing. Get to the end of the tune and the parade gets longer.",
+  "how": [],
+  "save": "tin-orchestra-save-v1"
+}

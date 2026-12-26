@@ -1,0 +1,14 @@
+{
+  "name": "Blob Choir",
+  "blurb": "Slide a blob up and down so it sings the right notes.",
+  "colour": "#2a55c8",
+  "store": "",
+  "added": "2026-12-26T08:11:11.278Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "Slide a wobbly blob up and down to hit its notes. Stay in tune and more blobs turn up to sing with you. Your best nights get pressed onto records.",
+  "how": [],
+  "save": "blob-choir-save-v1"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Type Cast",
+  "blurb": "The headline's a mess and the presses roll at six. Swap the letters.",
+  "colour": "#1a1a1a",
+  "store": "",
+  "added": "2026-12-26T08:11:13.739Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "Someone dropped tomorrow’s headline. Swap the letter blocks back into place before the presses roll, then see what your stories do to the town.",
+  "how": [],
+  "save": "type-cast-save-v1"
+}

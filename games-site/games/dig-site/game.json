@@ -1,0 +1,14 @@
+{
+  "name": "Dig Site",
+  "blurb": "Dig tunnels. Let the bones roll into the museum crate.",
+  "colour": "#b87a40",
+  "store": "",
+  "added": "2026-12-26T08:11:15.026Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "Dig tunnels through soft earth so the bones roll down into the museum’s crate. Mind the rock, and really mind the green goo. Build a whole dinosaur.",
+  "how": [],
+  "save": "dig-site-save-v1"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Marble Madge",
+  "blurb": "Comb the ink across the tray until it matches the pattern.",
+  "colour": "#8a2a3a",
+  "store": "",
+  "added": "2026-12-26T08:11:17.627Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "Madge makes marbled paper and she’s fussy. Slide the rows and columns of ink until they match her pattern, then fill her library with your covers.",
+  "how": [],
+  "save": "marble-madge-save-v1"
+}

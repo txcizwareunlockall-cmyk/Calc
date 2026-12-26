@@ -1,0 +1,13 @@
+{
+  "name": "Wave Them On",
+  "blurb": "The lights are out. You're the lights.",
+  "colour": "#17603a",
+  "store": "",
+  "added": "2026-12-26T08:11:18.220Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "The traffic lights are broken so they’ve sent you. Tap to stop a car, tap to wave it through, and try not to have anything to write up. Ambulances don’t wait.",
+  "how": [],
+  "save": "wave-them-on-save-v1"
+}

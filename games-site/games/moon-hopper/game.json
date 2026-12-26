@@ -1,0 +1,13 @@
+{
+  "name": "Moon Hopper",
+  "blurb": "Swing round a moon. Let go at the right moment. Land on the next.",
+  "colour": "#e0562e",
+  "store": "",
+  "added": "2026-12-26T08:11:11.409Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "Loop round a moon, let go, and sail across to the next one. Miss it and you’re drifting. Each stop stamps your passport.",
+  "how": [],
+  "save": "moon-hopper-save-v1"
+}

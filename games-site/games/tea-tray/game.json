@@ -1,0 +1,13 @@
+{
+  "name": "Tea Tray",
+  "blurb": "They keep adding teacups. You keep it level.",
+  "colour": "#b8242a",
+  "store": "",
+  "added": "2026-12-26T08:11:11.684Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "A bear on a unicycle carrying the tea. Slide your hand to keep the tray flat while someone keeps adding cups, cakes and a goldfish. The circus grows with you.",
+  "how": [],
+  "save": "tea-tray-save-v1"
+}

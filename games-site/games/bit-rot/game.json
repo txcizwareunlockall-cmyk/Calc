@@ -1,0 +1,14 @@
+{
+  "name": "Bit Rot",
+  "blurb": "Something's eating the screen. Drop walls and box it in.",
+  "colour": "#0c0c0c",
+  "store": "",
+  "added": "2026-12-26T08:11:10.162Z",
+  "cats": [
+    "quick",
+    "puzzle"
+  ],
+  "about": "Something’s eating an old computer. Swipe to drop walls, box the rot into a corner and win back lost files, one icon at a time.",
+  "how": [],
+  "save": "bit-rot-save-v1"
+}

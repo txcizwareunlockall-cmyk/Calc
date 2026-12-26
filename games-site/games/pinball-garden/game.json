@@ -1,0 +1,14 @@
+{
+  "name": "Pinball Garden",
+  "blurb": "Pinball, but every bumper's a thirsty flower.",
+  "colour": "#4a7a3a",
+  "store": "",
+  "added": "2026-12-26T08:11:15.299Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "Pinball for people who like plants. The ball’s a raindrop and every bumper is a flower waiting for a drink. Grow a greenhouse you can’t see out of.",
+  "how": [],
+  "save": "pinball-garden-save-v1"
+}

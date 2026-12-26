@@ -1,0 +1,14 @@
+{
+  "name": "Mime Time",
+  "blurb": "Strike the pose. Hold it. Bow.",
+  "colour": "#111111",
+  "store": "",
+  "added": "2026-12-26T08:11:16.910Z",
+  "cats": [
+    "quick",
+    "puzzle"
+  ],
+  "about": "Bend a mime by the hands, feet and head until he fits the shadow, then hold it. No talking.",
+  "how": [],
+  "save": "mime-time-save-v1"
+}

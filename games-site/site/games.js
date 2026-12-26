@@ -1,5 +1,455 @@
 window.GAMES = [
  {
+  "slug": "final-bow",
+  "name": "Final Bow",
+  "blurb": "Pull the right string on the beat and the puppets do the rest.",
+  "tile": "games/final-bow/tile.webp",
+  "cover": "games/final-bow/cover.jpg",
+  "save": "final-bow-save-v1",
+  "words": "Pull the right string on the beat and the puppets do the rest. Pull the strings in time and the puppets act it out for you. Ten scenes, two puppets, one lost hat. Nail the beat and the audience throws roses. Quick hands"
+ },
+ {
+  "slug": "gravity-post",
+  "name": "Gravity Post",
+  "blurb": "Can't reach the letterbox? Turn the whole house round.",
+  "tile": "games/gravity-post/tile.webp",
+  "cover": "games/gravity-post/cover.jpg",
+  "save": "gravity-post-save-v1",
+  "words": "Can't reach the letterbox? Turn the whole house round. The parcel can’t reach the letterbox, so turn the house instead. Swipe to choose which way is down and mind the drawing pins. Every delivery adds to an inventor’s notebook. Puzzle"
+ },
+ {
+  "slug": "bread-stamp",
+  "name": "Bread Stamp",
+  "blurb": "Pull every loaf the moment it turns golden.",
+  "tile": "games/bread-stamp/tile.webp",
+  "cover": "games/bread-stamp/cover.jpg",
+  "save": "bread-stamp-save-v1",
+  "words": "Pull every loaf the moment it turns golden. Six ovens, and no two run the same. Watch the bread, not the clock, and pull each loaf while it’s golden. A good morning opens another shop on the street. Quick hands Take it easy"
+ },
+ {
+  "slug": "wave-them-on",
+  "name": "Wave Them On",
+  "blurb": "The lights are out. You're the lights.",
+  "tile": "games/wave-them-on/tile.webp",
+  "cover": "games/wave-them-on/cover.jpg",
+  "save": "wave-them-on-save-v1",
+  "words": "The lights are out. You're the lights. The traffic lights are broken so they’ve sent you. Tap to stop a car, tap to wave it through, and try not to have anything to write up. Ambulances don’t wait. Quick hands"
+ },
+ {
+  "slug": "goldfish-bowl",
+  "name": "Goldfish Bowl",
+  "blurb": "Eat what's smaller. Dodge what's bigger. Then you're bigger.",
+  "tile": "games/goldfish-bowl/tile.webp",
+  "cover": "games/goldfish-bowl/cover.jpg",
+  "save": "goldfish-bowl-save-v1",
+  "words": "Eat what's smaller. Dodge what's bigger. Then you're bigger. You’re the smallest thing in the pond. Eat something smaller, grow, and do it again. Watch for dark noses, and for the shadow of the heron. Quick hands"
+ },
+ {
+  "slug": "matryoshka",
+  "name": "Matryoshka",
+  "blurb": "Everybody's family is all mixed up. Nest them back together.",
+  "tile": "games/matryoshka/tile.webp",
+  "cover": "games/matryoshka/cover.jpg",
+  "save": "matryoshka-save-v1",
+  "words": "Everybody's family is all mixed up. Nest them back together. Nesting dolls, all in the wrong nests. Small goes inside big, never the other way. Put each family back together and meet the relatives nobody mentions. Puzzle"
+ },
+ {
+  "slug": "tin-orchestra",
+  "name": "Tin Orchestra",
+  "blurb": "Wind them up. Not too much. Keep the whole band playing.",
+  "tile": "games/tin-orchestra/tile.webp",
+  "cover": "games/tin-orchestra/cover.jpg",
+  "save": "tin-orchestra-save-v1",
+  "words": "Wind them up. Not too much. Keep the whole band playing. Six tin players and one of you. Keep all their keys wound up, but go too far and boing. Get to the end of the tune and the parade gets longer. Quick hands"
+ },
+ {
+  "slug": "marble-madge",
+  "name": "Marble Madge",
+  "blurb": "Comb the ink across the tray until it matches the pattern.",
+  "tile": "games/marble-madge/tile.webp",
+  "cover": "games/marble-madge/cover.jpg",
+  "save": "marble-madge-save-v1",
+  "words": "Comb the ink across the tray until it matches the pattern. Madge makes marbled paper and she’s fussy. Slide the rows and columns of ink until they match her pattern, then fill her library with your covers. Puzzle Take it easy"
+ },
+ {
+  "slug": "tape-rewind",
+  "name": "Tape Rewind",
+  "blurb": "Record yourself. Rewind. Now there are two of you.",
+  "tile": "games/tape-rewind/tile.webp",
+  "cover": "games/tape-rewind/cover.jpg",
+  "save": "tape-rewind-save-v1",
+  "words": "Record yourself. Rewind. Now there are two of you. You need two people to open the door and there’s only you. So record yourself, rewind the tape, and do it with yesterday’s you. Puzzle"
+ },
+ {
+  "slug": "thunder-jar",
+  "name": "Thunder Jar",
+  "blurb": "Turn the copper wires. Catch the lightning in every jar.",
+  "tile": "games/thunder-jar/tile.webp",
+  "cover": "games/thunder-jar/cover.jpg",
+  "save": "thunder-jar-save-v1",
+  "words": "Turn the copper wires. Catch the lightning in every jar. A cloud with a temper and a house with no power. Turn the copper pieces until the lightning runs to every jar. Puzzle"
+ },
+ {
+  "slug": "barcode-safari",
+  "name": "Barcode Safari",
+  "blurb": "Every animal's got a barcode. Find the one that matches.",
+  "tile": "games/barcode-safari/tile.webp",
+  "cover": "games/barcode-safari/cover.jpg",
+  "save": "barcode-safari-save-v1",
+  "words": "Every animal's got a barcode. Find the one that matches. The zebras are barcodes. So’s the owl. Match the stripes to the right animal before the belt runs out, and fill a supermarket with wildlife. Quick hands Puzzle"
+ },
+ {
+  "slug": "lantern-river",
+  "name": "Lantern River",
+  "blurb": "Watch the lanterns glow. Light them again in the same order as they drift away.",
+  "tile": "games/lantern-river/tile.webp",
+  "cover": "games/lantern-river/cover.jpg",
+  "save": "lantern-river-save-v1",
+  "words": "Watch the lanterns glow. Light them again in the same order as they drift away. Lanterns light up one after another on a dark river. Remember the order while they float about and swap places. Each one carries somebody’s wish. Take it easy Puzzle"
+ },
+ {
+  "slug": "mime-time",
+  "name": "Mime Time",
+  "blurb": "Strike the pose. Hold it. Bow.",
+  "tile": "games/mime-time/tile.webp",
+  "cover": "games/mime-time/cover.jpg",
+  "save": "mime-time-save-v1",
+  "words": "Strike the pose. Hold it. Bow. Bend a mime by the hands, feet and head until he fits the shadow, then hold it. No talking. Quick hands Puzzle"
+ },
+ {
+  "slug": "seed-bomb",
+  "name": "Seed Bomb",
+  "blurb": "One tap. Watch the whole street burst into flower.",
+  "tile": "games/seed-bomb/tile.webp",
+  "cover": "games/seed-bomb/cover.jpg",
+  "save": "seed-bomb-save-v1",
+  "words": "One tap. Watch the whole street burst into flower. Throw one seed. It bursts, sets off the next one, and the next, until a grey street is up to its windows in flowers. Drop and smash Quick hands"
+ },
+ {
+  "slug": "frost-window",
+  "name": "Frost Window",
+  "blurb": "Rub away as little frost as you can. What's inside?",
+  "tile": "games/frost-window/tile.webp",
+  "cover": "games/frost-window/cover.jpg",
+  "save": "frost-window-save-v1",
+  "words": "Rub away as little frost as you can. What's inside? Rub a little frost off the glass and guess what’s inside. The less you wipe, the better you do. Every right answer turns on another light down the street. Puzzle Take it easy"
+ },
+ {
+  "slug": "iron-out",
+  "name": "Iron Out",
+  "blurb": "Smooth every crease. Stop moving and you'll burn a hole in it.",
+  "tile": "games/iron-out/tile.webp",
+  "cover": "games/iron-out/cover.jpg",
+  "save": "iron-out-save-v1",
+  "words": "Smooth every crease. Stop moving and you'll burn a hole in it. Oddly satisfying. Push a hot iron over a crumpled shirt and don’t stop, or you’ll scorch it. The nicest ones go in your shop window. Quick hands Take it easy"
+ },
+ {
+  "slug": "knight-school",
+  "name": "Knight School",
+  "blurb": "Two along, one across. Take every piece on the board.",
+  "tile": "games/knight-school/tile.webp",
+  "cover": "games/knight-school/cover.jpg",
+  "save": "knight-school-save-v1",
+  "words": "Two along, one across. Take every piece on the board. One knight against a board full of trouble. Two along, one across, take the lot. Red squares are being watched, so take the guard first. Puzzle"
+ },
+ {
+  "slug": "groove-hopper",
+  "name": "Groove Hopper",
+  "blurb": "You're the needle. Hop grooves, dodge the scratches, keep the song going.",
+  "tile": "games/groove-hopper/tile.webp",
+  "cover": "games/groove-hopper/cover.jpg",
+  "save": "groove-hopper-save-v1",
+  "words": "You're the needle. Hop grooves, dodge the scratches, keep the song going. You’re riding the needle on a spinning record. Hop between grooves, dodge the scratches and grab the notes so the song doesn’t stop. Quick hands"
+ },
+ {
+  "slug": "pinball-garden",
+  "name": "Pinball Garden",
+  "blurb": "Pinball, but every bumper's a thirsty flower.",
+  "tile": "games/pinball-garden/tile.webp",
+  "cover": "games/pinball-garden/cover.jpg",
+  "save": "pinball-garden-save-v1",
+  "words": "Pinball, but every bumper's a thirsty flower. Pinball for people who like plants. The ball’s a raindrop and every bumper is a flower waiting for a drink. Grow a greenhouse you can’t see out of. Quick hands Take it easy"
+ },
+ {
+  "slug": "kite-weather",
+  "name": "Kite Weather",
+  "blurb": "Pull to climb, let go to dip. Don't let the string snap.",
+  "tile": "games/kite-weather/tile.webp",
+  "cover": "games/kite-weather/cover.jpg",
+  "save": "kite-weather-save-v1",
+  "words": "Pull to climb, let go to dip. Don't let the string snap. Hold to climb, let go to dip, and thread your kite through a sky of paper lanterns. The string can only take so much. Quick hands Take it easy"
+ },
+ {
+  "slug": "dig-site",
+  "name": "Dig Site",
+  "blurb": "Dig tunnels. Let the bones roll into the museum crate.",
+  "tile": "games/dig-site/tile.webp",
+  "cover": "games/dig-site/cover.jpg",
+  "save": "dig-site-save-v1",
+  "words": "Dig tunnels. Let the bones roll into the museum crate. Dig tunnels through soft earth so the bones roll down into the museum’s crate. Mind the rock, and really mind the green goo. Build a whole dinosaur. Puzzle Take it easy"
+ },
+ {
+  "slug": "zipline-zoo",
+  "name": "Zipline Zoo",
+  "blurb": "The ropes are in a tangle. Work out who should go down which.",
+  "tile": "games/zipline-zoo/tile.webp",
+  "cover": "games/zipline-zoo/cover.jpg",
+  "save": "zipline-zoo-save-v1",
+  "words": "The ropes are in a tangle. Work out who should go down which. Ropes in a terrible tangle and animals who want to go home. Follow each line with your eyes, sort the queue, then ring the bell and watch them fly. Puzzle Quick hands"
+ },
+ {
+  "slug": "loose-change",
+  "name": "Loose Change",
+  "blurb": "Flick coins up the board. Land them clean between the lines.",
+  "tile": "games/loose-change/tile.webp",
+  "cover": "games/loose-change/cover.jpg",
+  "save": "loose-change-save-v1",
+  "words": "Flick coins up the board. Land them clean between the lines. The old pub coin game. Flick them up the board so they land clean between the lines, and knock the bad ones along with the next. Win odd coins for the cabinet. Quick hands"
+ },
+ {
+  "slug": "clock-out",
+  "name": "Clock Out",
+  "blurb": "Stop the hand bang on the gold. Again. Faster.",
+  "tile": "games/clock-out/tile.webp",
+  "cover": "games/clock-out/cover.jpg",
+  "save": "clock-out-save-v1",
+  "words": "Stop the hand bang on the gold. Again. Faster. One hand, one gold mark, one tap. It turns back and speeds up each time. Every floor you win goes on a clock tower you can see for miles. Quick hands"
+ },
+ {
+  "slug": "message-bottle",
+  "name": "Message Bottle",
+  "blurb": "Tap the sea. The ripples push your bottle to a stranger.",
+  "tile": "games/message-bottle/tile.webp",
+  "cover": "games/message-bottle/cover.jpg",
+  "save": "message-bottle-save-v1",
+  "words": "Tap the sea. The ripples push your bottle to a stranger. You can’t touch the bottle, only the water. Send ripples to float it past the rocks to a stranger on an island. Some of them write back. Take it easy Quick hands"
+ },
+ {
+  "slug": "zen-rake",
+  "name": "Zen Rake",
+  "blurb": "Rake all the sand. Don't bump the stones. That's it. Breathe.",
+  "tile": "games/zen-rake/tile.webp",
+  "cover": "games/zen-rake/cover.jpg",
+  "save": "zen-rake-save-v1",
+  "words": "Rake all the sand. Don't bump the stones. That's it. Breathe. Sand, stones and a rake. Cover it all without bumping anything. Then put something small in your garden and look at it for a while. Take it easy"
+ },
+ {
+  "slug": "mirror-twin",
+  "name": "Mirror Twin",
+  "blurb": "One swipe moves you both, in opposite directions. Reach both thrones.",
+  "tile": "games/mirror-twin/tile.webp",
+  "cover": "games/mirror-twin/cover.jpg",
+  "save": "mirror-twin-save-v1",
+  "words": "One swipe moves you both, in opposite directions. Reach both thrones. Swipe once and the King goes one way while the Queen goes the other. Use the walls to get them both onto their thrones together. Every win adds a card to your deck. Puzzle"
+ },
+ {
+  "slug": "ant-line",
+  "name": "Ant Line",
+  "blurb": "Draw a scent trail. The ants will follow it anywhere.",
+  "tile": "games/ant-line/tile.webp",
+  "cover": "games/ant-line/cover.jpg",
+  "save": "ant-line-save-v1",
+  "words": "Draw a scent trail. The ants will follow it anywhere. Draw a line and a whole column of ants marches down it. Lead them round the puddles to a dropped cake, and see how deep the nest goes. Puzzle Take it easy"
+ },
+ {
+  "slug": "band-practice",
+  "name": "Band Practice",
+  "blurb": "Rubber bands. A desk full of targets. The boss is at lunch.",
+  "tile": "games/band-practice/tile.webp",
+  "cover": "games/band-practice/cover.jpg",
+  "save": "band-practice-save-v1",
+  "words": "Rubber bands. A desk full of targets. The boss is at lunch. Elastic bands versus a shelf of ducks, mugs and staplers. Pull, aim high, let go. Your desk gets a bit nicer with each promotion you didn’t earn. Quick hands Drop and smash"
+ },
+ {
+  "slug": "type-cast",
+  "name": "Type Cast",
+  "blurb": "The headline's a mess and the presses roll at six. Swap the letters.",
+  "tile": "games/type-cast/tile.webp",
+  "cover": "games/type-cast/cover.jpg",
+  "save": "type-cast-save-v1",
+  "words": "The headline's a mess and the presses roll at six. Swap the letters. Someone dropped tomorrow’s headline. Swap the letter blocks back into place before the presses roll, then see what your stories do to the town. Puzzle"
+ },
+ {
+  "slug": "snow-globe",
+  "name": "Snow Globe",
+  "blurb": "Turn the globe. Roll everyone out through the gaps and home.",
+  "tile": "games/snow-globe/tile.webp",
+  "cover": "games/snow-globe/cover.jpg",
+  "save": "snow-globe-save-v1",
+  "words": "Turn the globe. Roll everyone out through the gaps and home. Little people are stuck inside a snow globe. Turn it and let them tumble through the gaps, ring by ring, till they’re out the front door. Quick hands Take it easy"
+ },
+ {
+  "slug": "soft-shoes",
+  "name": "Soft Shoes",
+  "blurb": "Hold to sneak. Let go in the shadows. Don't let the lamp find you.",
+  "tile": "games/soft-shoes/tile.webp",
+  "cover": "games/soft-shoes/cover.jpg",
+  "save": "soft-shoes-save-v1",
+  "words": "Hold to sneak. Let go in the shadows. Don't let the lamp find you. Hold to creep, let go to freeze. Slip from pillar to pillar while the lamps sweep past. Someone’s keeping a file on you, and it’s getting thick. Quick hands"
+ },
+ {
+  "slug": "pocket-storm",
+  "name": "Pocket Storm",
+  "blurb": "Swipe up a wind and push the rain where it's needed.",
+  "tile": "games/pocket-storm/tile.webp",
+  "cover": "games/pocket-storm/cover.jpg",
+  "save": "pocket-storm-save-v1",
+  "words": "Swipe up a wind and push the rain where it's needed. Swipe to blow the clouds about. Rain on the dry fields, stay off the garden parties, and turn a brown country green one county at a time. Take it easy Puzzle"
+ },
+ {
+  "slug": "stained",
+  "name": "Stained",
+  "blurb": "Turn the rings of a broken window until the picture comes back.",
+  "tile": "games/stained/tile.webp",
+  "cover": "games/stained/cover.jpg",
+  "save": "stained-save-v1",
+  "words": "Turn the rings of a broken window until the picture comes back. An old church window has been knocked round. Turn the rings of coloured glass until the picture’s whole and the light comes pouring through. Puzzle Take it easy"
+ },
+ {
+  "slug": "cave-wall",
+  "name": "Cave Wall",
+  "blurb": "The animals won't hold still. Throw the ochre where they're going to be.",
+  "tile": "games/cave-wall/tile.webp",
+  "cover": "games/cave-wall/cover.jpg",
+  "save": "cave-wall-save-v1",
+  "words": "The animals won't hold still. Throw the ochre where they're going to be. Horses, bison and deer gallop across the rock. Throw your paint where they’re about to be, not where they are. Your handprints stay on the wall for good. Quick hands"
+ },
+ {
+  "slug": "tea-tray",
+  "name": "Tea Tray",
+  "blurb": "They keep adding teacups. You keep it level.",
+  "tile": "games/tea-tray/tile.webp",
+  "cover": "games/tea-tray/cover.jpg",
+  "save": "tea-tray-save-v1",
+  "words": "They keep adding teacups. You keep it level. A bear on a unicycle carrying the tea. Slide your hand to keep the tray flat while someone keeps adding cups, cakes and a goldfish. The circus grows with you. Quick hands"
+ },
+ {
+  "slug": "slow-burn",
+  "name": "Slow Burn",
+  "blurb": "One match. Pick the right spot and let the wind do the rest.",
+  "tile": "games/slow-burn/tile.webp",
+  "cover": "games/slow-burn/cover.jpg",
+  "save": "slow-burn-save-v1",
+  "words": "One match. Pick the right spot and let the wind do the rest. A field, a handful of matches and a stiff breeze. Find the one pile that sets off all the rest. The bigger the blaze, the bigger the fireworks after. Drop and smash Puzzle"
+ },
+ {
+  "slug": "moon-hopper",
+  "name": "Moon Hopper",
+  "blurb": "Swing round a moon. Let go at the right moment. Land on the next.",
+  "tile": "games/moon-hopper/tile.webp",
+  "cover": "games/moon-hopper/cover.jpg",
+  "save": "moon-hopper-save-v1",
+  "words": "Swing round a moon. Let go at the right moment. Land on the next. Loop round a moon, let go, and sail across to the next one. Miss it and you’re drifting. Each stop stamps your passport. Quick hands"
+ },
+ {
+  "slug": "blob-choir",
+  "name": "Blob Choir",
+  "blurb": "Slide a blob up and down so it sings the right notes.",
+  "tile": "games/blob-choir/tile.webp",
+  "cover": "games/blob-choir/cover.jpg",
+  "save": "blob-choir-save-v1",
+  "words": "Slide a blob up and down so it sings the right notes. Slide a wobbly blob up and down to hit its notes. Stay in tune and more blobs turn up to sing with you. Your best nights get pressed onto records. Quick hands Take it easy"
+ },
+ {
+  "slug": "kaiju-commute",
+  "name": "Kaiju Commute",
+  "blurb": "You're ninety metres tall and late for work. Don't step on the cars.",
+  "tile": "games/kaiju-commute/tile.webp",
+  "cover": "games/kaiju-commute/cover.jpg",
+  "save": "kaiju-commute-save-v1",
+  "words": "You're ninety metres tall and late for work. Don't step on the cars. You’re ninety metres tall and the meeting starts at nine. Time each step so your foot lands between the cars. Tomorrow’s papers will have something to say either way. Quick hands Drop and smash"
+ },
+ {
+  "slug": "wet-paint",
+  "name": "Wet Paint",
+  "blurb": "Drip pigment into water until you hit the exact colour.",
+  "tile": "games/wet-paint/tile.webp",
+  "cover": "games/wet-paint/cover.jpg",
+  "save": "wet-paint-save-v1",
+  "words": "Drip pigment into water until you hit the exact colour. Drip red, yellow and blue into a jar until it matches the colour you’ve been shown. Every match fills in one more piece of a view from a window. Take it easy Puzzle"
+ },
+ {
+  "slug": "cat-exe",
+  "name": "Cat.exe",
+  "blurb": "A cat made of text. It slides until it bumps into something.",
+  "tile": "games/cat-exe/tile.webp",
+  "cover": "games/cat-exe/cover.jpg",
+  "save": "cat-exe-save-v1",
+  "words": "A cat made of text. It slides until it bumps into something. A cat made out of typing. Push it and it slides until it hits something. Eat the fish, get in the box, and read the messages that keep turning up in your inbox. Puzzle"
+ },
+ {
+  "slug": "tear-here",
+  "name": "Tear Here",
+  "blurb": "Tear along the dots. Pull too hard and it rips.",
+  "tile": "games/tear-here/tile.webp",
+  "cover": "games/tear-here/cover.jpg",
+  "save": "tear-here-save-v1",
+  "words": "Tear along the dots. Pull too hard and it rips. Post has arrived. Tear along the dots nice and slowly, because yanking it rips the page. Inside every envelope is the next bit of somebody’s story. Take it easy Quick hands"
+ },
+ {
+  "slug": "fold-out",
+  "name": "Fold Out",
+  "blurb": "Fold the paper until every star lands in the same spot.",
+  "tile": "games/fold-out/tile.webp",
+  "cover": "games/fold-out/cover.jpg",
+  "save": "fold-out-save-v1",
+  "words": "Fold the paper until every star lands in the same spot. A sheet of paper and some stars. Fold it until every star sits on the same square. It starts simple, then you’ll be folding real paper to check. Win animals for a paper zoo. Puzzle"
+ },
+ {
+  "slug": "night-trains",
+  "name": "Night Trains",
+  "blurb": "Flip the switches. Get every train to its own colour.",
+  "tile": "games/night-trains/tile.webp",
+  "cover": "games/night-trains/cover.jpg",
+  "save": "night-trains-save-v1",
+  "words": "Flip the switches. Get every train to its own colour. Trains won’t stop and the switches are yours. Get each one to its own colour as the lines multiply, and watch the map spread across the city. Quick hands Puzzle"
+ },
+ {
+  "slug": "star-turn",
+  "name": "Star Turn",
+  "blurb": "Spin the night until scattered stars make a picture.",
+  "tile": "games/star-turn/tile.webp",
+  "cover": "games/star-turn/cover.jpg",
+  "save": "the Key",
+  "words": "Spin the night until scattered stars make a picture. Loose stars hang in the dark. Turn the whole sky until they line up into a hare, a swan or a crown. Every one you find goes on your own star map. Take it easy Puzzle"
+ },
+ {
+  "slug": "bit-rot",
+  "name": "Bit Rot",
+  "blurb": "Something's eating the screen. Drop walls and box it in.",
+  "tile": "games/bit-rot/tile.webp",
+  "cover": "games/bit-rot/cover.jpg",
+  "save": "bit-rot-save-v1",
+  "words": "Something's eating the screen. Drop walls and box it in. Something’s eating an old computer. Swipe to drop walls, box the rot into a corner and win back lost files, one icon at a time. Quick hands Puzzle"
+ },
+ {
+  "slug": "one-thread",
+  "name": "One Thread",
+  "blurb": "Sew through every hole with a single thread. Never cross a hole twice.",
+  "tile": "games/one-thread/tile.webp",
+  "cover": "games/one-thread/cover.jpg",
+  "save": "one-thread-save-v1",
+  "words": "Sew through every hole with a single thread. Never cross a hole twice. One long thread, a cloth full of holes. Pass through every hole once without lifting the needle. Each finished patch gets sewn into a quilt that keeps on growing. Puzzle Take it easy"
+ },
+ {
+  "slug": "neon-moth",
+  "name": "Neon Moth",
+  "blurb": "Tap a lamp. The moth can't help itself. Mind the sparks.",
+  "tile": "games/neon-moth/tile.webp",
+  "cover": "games/neon-moth/cover.jpg",
+  "save": "neon-moth-save-v1",
+  "words": "Tap a lamp. The moth can't help itself. Mind the sparks. A moth that can’t resist a lamp. Tap one and it zips across, scooping up every little light on the way. Weave past the sparks and switch an old motel back on, sign by sign. Quick hands"
+ },
+ {
+  "slug": "last-light",
+  "name": "Last Light",
+  "blurb": "Aim the lighthouse. Boats can only steer where they can see.",
+  "tile": "games/last-light/tile.webp",
+  "cover": "games/last-light/cover.jpg",
+  "save": "last-light-save-v1",
+  "words": "Aim the lighthouse. Boats can only steer where they can see. You keep the lighthouse. Boats can only steer where your beam is shining, so swing it from one to the next before they drift onto the rocks. Everyone you save moves into the village. Quick hands Take it easy"
+ },
+ {
   "slug": "handle-with-care",
   "name": "Handle With Care",
   "blurb": "Pad something fragile with not enough bubble wrap. Then watch it go down the stairs.",

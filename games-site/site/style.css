@@ -114,3 +114,5 @@ main{padding-bottom:clamp(36px,5vw,60px)}
 ::view-transition-group(game){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,1.1,.4,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{transition:none!important;animation:none!important}.wait{opacity:1}}
+
+@media(max-width:350px){.logo{font-size:15px;gap:7px}.logo img{width:28px;height:28px}}

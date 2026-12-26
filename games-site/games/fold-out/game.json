@@ -1,0 +1,13 @@
+{
+  "name": "Fold Out",
+  "blurb": "Fold the paper until every star lands in the same spot.",
+  "colour": "#e8604a",
+  "store": "",
+  "added": "2026-12-26T08:11:10.582Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "A sheet of paper and some stars. Fold it until every star sits on the same square. It starts simple, then you’ll be folding real paper to check. Win animals for a paper zoo.",
+  "how": [],
+  "save": "fold-out-save-v1"
+}

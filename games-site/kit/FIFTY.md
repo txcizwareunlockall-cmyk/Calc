@@ -19,7 +19,7 @@
 | 16 | Cave Wall | Red ochre on rock | Aim ahead of painted herds | Your tribe's wall |
 | 17 | Stained | Stained glass | Turn rings until the picture lines up | A cathedral window |
 | 18 | Pocket Storm | TV weather map | Swipe wind to push rain onto dry fields | A brown country turns green |
-| 19 | Tiny Thief | Film noir shadows | Move only when the lamp looks away | A detective's evidence board |
+| 19 | Soft Shoes | Film noir shadows | Move only when the lamp looks away | A detective's evidence board |
 | 20 | Snow Globe | Glass and snow | Tilt a globe so the pieces roll home | A shelf of globes |
 | 21 | Type Cast | Letterpress blocks | Swap letters to fix the headline | Your newspaper's front pages |
 | 22 | Band Practice | Office stationery | Flick rubber bands at desk targets | A desk full of toys |
@@ -33,7 +33,7 @@
 | 30 | Dig Site | Cutaway soil layers | Dig so the bones roll into the crate | A museum skeleton |
 | 31 | Kite Weather | Japanese print | Give and take string in the gusts | A festival sky of kites |
 | 32 | Pinball Garden | Botanical plate | Pinball that waters flowers | A greenhouse |
-| 33 | Needle Drop | Vinyl grooves | Hop the needle between grooves past the scratches | A jukebox |
+| 33 | Groove Hopper | Vinyl grooves | Hop the needle between grooves past the scratches | A jukebox |
 | 34 | Knight School | Chess engraving | Hop a knight round the board, taking everything | A castle hall of trophies |
 | 35 | Iron Out | 1950s advert | Iron every crease without scorching | A boutique window |
 | 36 | Frost Window | Finger-drawn frost | Wipe as little frost as you can, guess what's there | A street seen through windows |
@@ -47,7 +47,7 @@
 | 44 | Tin Orchestra | Tin litho toys | Wind each player just enough | A brass band parade |
 | 45 | Matryoshka | Folk-art dolls | Nest every family back together, one doll at a time | A painted family tree |
 | 46 | Goldfish Bowl | Koi brushstrokes | Lead a goldfish. Eat what's smaller, dodge what's bigger | A pond that fills |
-| 47 | Traffic Cop | Road-sign icons | Tap cars to hold and wave them through a crossing | A town with your statue in it |
+| 47 | Wave Them On | Road-sign icons | Tap cars to hold and wave them through a crossing | A town with your statue in it |
 | 48 | Bread Stamp | Linocut kitchen | Time the oven by smell and colour | A bakery street |
 | 49 | Gravity Post | Graph paper sketches | Rotate the whole room to drop the parcel | An inventor's notebook |
 | 50 | Final Bow | Puppet theatre | Pull the right string on the beat to act out each scene | A play in fifty scenes |

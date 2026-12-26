@@ -1,0 +1,13 @@
+{
+  "name": "Groove Hopper",
+  "blurb": "You're the needle. Hop grooves, dodge the scratches, keep the song going.",
+  "colour": "#7a2a8a",
+  "store": "",
+  "added": "2026-12-26T08:11:15.440Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "You’re riding the needle on a spinning record. Hop between grooves, dodge the scratches and grab the notes so the song doesn’t stop.",
+  "how": [],
+  "save": "groove-hopper-save-v1"
+}

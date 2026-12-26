@@ -1,0 +1,14 @@
+{
+  "name": "One Thread",
+  "blurb": "Sew through every hole with a single thread. Never cross a hole twice.",
+  "colour": "#c8503a",
+  "store": "",
+  "added": "2026-12-26T08:11:10.014Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "One long thread, a cloth full of holes. Pass through every hole once without lifting the needle. Each finished patch gets sewn into a quilt that keeps on growing.",
+  "how": [],
+  "save": "one-thread-save-v1"
+}

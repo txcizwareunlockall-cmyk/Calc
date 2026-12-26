@@ -1,0 +1,14 @@
+{
+  "name": "Bread Stamp",
+  "blurb": "Pull every loaf the moment it turns golden.",
+  "colour": "#c8641e",
+  "store": "",
+  "added": "2026-12-26T08:11:18.360Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "Six ovens, and no two run the same. Watch the bread, not the clock, and pull each loaf while it’s golden. A good morning opens another shop on the street.",
+  "how": [],
+  "save": "bread-stamp-save-v1"
+}

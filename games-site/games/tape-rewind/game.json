@@ -1,0 +1,13 @@
+{
+  "name": "Tape Rewind",
+  "blurb": "Record yourself. Rewind. Now there are two of you.",
+  "colour": "#ff3a5a",
+  "store": "",
+  "added": "2026-12-26T08:11:17.486Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "You need two people to open the door and there’s only you. So record yourself, rewind the tape, and do it with yesterday’s you.",
+  "how": [],
+  "save": "tape-rewind-save-v1"
+}

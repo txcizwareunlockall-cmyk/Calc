@@ -1,0 +1,13 @@
+{
+  "name": "Clock Out",
+  "blurb": "Stop the hand bang on the gold. Again. Faster.",
+  "colour": "#1f5a5a",
+  "store": "",
+  "added": "2026-12-26T08:11:14.578Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "One hand, one gold mark, one tap. It turns back and speeds up each time. Every floor you win goes on a clock tower you can see for miles.",
+  "how": [],
+  "save": "clock-out-save-v1"
+}
