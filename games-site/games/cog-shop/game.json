@@ -1,0 +1,17 @@
+{
+  "name": "Cog Shop",
+  "blurb": "Drop in the right cogs and set off a very silly machine.",
+  "colour": "#ff9a3a",
+  "store": "",
+  "added": "2026-12-26T05:21:53.211Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "Every cog spins the one it touches. Drop them on the pegs until the hamster’s wheel reaches the machine at the other end, and find out what the machine was for.",
+  "save": "cogshop_save_v1",
+  "how": [
+    "Drag the cog onto the peg so the teeth meet",
+    "Cogs come in three sizes. Only the right one reaches",
+    "Next door cogs turn opposite ways. Match the arrow"
+  ]
+}

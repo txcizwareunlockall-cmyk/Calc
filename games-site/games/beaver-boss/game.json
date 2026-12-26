@@ -1,0 +1,17 @@
+{
+  "name": "Beaver Boss",
+  "blurb": "The dam's leaking. Hammer in the right log before the village gets wet.",
+  "colour": "#f0923a",
+  "store": "",
+  "added": "2026-12-26T05:21:54.015Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "The dam’s springing leaks faster than you can plug them, and the picnic below has no idea.",
+  "save": "beaver-boss-save-v1",
+  "how": [
+    "Drag a log onto the hole it fits and keep holding while he hammers",
+    "Match the shape. A wrong one only bungs it for a moment",
+    "Old leaks get bigger and need more whacks"
+  ]
+}

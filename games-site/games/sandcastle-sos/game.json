@@ -1,0 +1,18 @@
+{
+  "name": "Sandcastle SOS",
+  "blurb": "Pile up sand before the wave hits. Keep the crab king dry.",
+  "colour": "#ffd76b",
+  "store": "",
+  "added": "2026-12-26T05:21:54.150Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "The tide’s coming in and King Crab has just finished his castle. Pile up sand, dig a moat and hold off the waves.",
+  "save": "sandcastle-sos-save-v1",
+  "how": [
+    "Drag to pile up sand between the king and the sea",
+    "Draw over a wall again to make it higher",
+    "Swap to the spade to dig a trench. It gives you sand back"
+  ]
+}

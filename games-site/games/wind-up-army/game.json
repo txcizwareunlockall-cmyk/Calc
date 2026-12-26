@@ -1,0 +1,18 @@
+{
+  "name": "Wind-Up Army",
+  "blurb": "Wind up your tin toys and shove the grey ones off the desk.",
+  "colour": "#e9a85b",
+  "store": "",
+  "added": "2026-12-26T05:21:53.488Z",
+  "cats": [
+    "puzzle",
+    "smash"
+  ],
+  "about": "Aim your clockwork toys, press GO and watch the whole shelf go off at once. One good line can knock the lot over.",
+  "save": "wind-up-army-save-v1",
+  "how": [
+    "Pull back from the toy to wind it, let go to lock it in",
+    "Then press GO. Toys push whatever they meet",
+    "Crabs walk sideways, obviously. Follow the dots"
+  ]
+}

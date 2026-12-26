@@ -1,0 +1,17 @@
+{
+  "name": "Shunt Yard",
+  "blurb": "Shuffle the wagons into the right order and send the train off.",
+  "colour": "#7ed957",
+  "store": "",
+  "added": "2026-12-26T05:21:53.356Z",
+  "cats": [
+    "puzzle"
+  ],
+  "about": "A muddled train, three sidings and one engine that has to leave with everything in the right order. Mind the cow.",
+  "save": "shuntyard_save_v1",
+  "how": [
+    "Tap the track. The loco backs in and hooks up",
+    "Tap between wagons to leave the rest behind",
+    "Match the sign, left one next to the loco, then tap the top track"
+  ]
+}

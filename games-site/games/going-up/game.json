@@ -1,0 +1,17 @@
+{
+  "name": "Going Up",
+  "blurb": "Run the world's busiest lift. Mind the skunk.",
+  "colour": "#ff8fb3",
+  "store": "",
+  "added": "2026-12-26T05:21:53.750Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "You run the lift. Sumo wrestlers, penguins and very impatient guests all want a different floor, and nobody likes the stairs.",
+  "save": "going-up-save-v1",
+  "how": [
+    "Drag up or down to move the lift. Doors open by themselves",
+    "The number over their head is the floor they want",
+    "Three people storm off and it’s over"
+  ]
+}

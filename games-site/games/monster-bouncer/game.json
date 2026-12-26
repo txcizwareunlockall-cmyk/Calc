@@ -1,0 +1,17 @@
+{
+  "name": "Monster Bouncer",
+  "blurb": "Swipe monsters in or out of the club. The rules won't sit still.",
+  "colour": "#9a3fc8",
+  "store": "",
+  "added": "2026-12-26T05:21:54.288Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "You’re on the door at the monster disco. Horns only. No, wait, no hats. No, wait. Keep up and the party gets louder.",
+  "save": "monster-bouncer-save-v1",
+  "how": [
+    "Read the sign. Swipe right to let them in",
+    "Swipe left to throw them out",
+    "Watch the sign. The rules change"
+  ]
+}

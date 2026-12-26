@@ -24,7 +24,7 @@ RUN='''async()=>{const T=__T,G=T.GAME,Q=window.Q,S=()=>T.State.now,d=T.save.data
  // 4. leaving in the middle
  Q.start(8);Q.play(2);T.UI.pause();T.Pop.cur&&T.Pop.close();if(S()!=='PLAYING')Q.note('pause','resume broke: '+S());Q.play(3);Q.home();Q.start(9);Q.play(1);
  // 5. undo right back
- if(G.tools){Q.start(14);Q.play(6);let u=0;while(Q.try('undo',()=>G.undo())&&u++<50)Q.step(30);Q.play(500);if(S()==='PLAYING'&&!T.Run.done)Q.note('stuck','L14 after undoing everything')}
+ if(G.tools&&G.undo){Q.start(14);Q.play(6);let u=0;while(Q.try('undo',()=>G.undo())&&u++<50)Q.step(30);Q.play(500);if(S()==='PLAYING'&&!T.Run.done)Q.note('stuck','L14 after undoing everything')}
  // 6. boosters pressed at the worst moment, in the middle of every animation, up to and after the winning move
  for(const L of[6,13,24])for(let i=0;i<3;i++){Q.start(L);Q.step(30);let k=0;while(k++<90&&S()==='PLAYING'&&!T.Run.done){const g=Q.try('guide',()=>G.guide());if(g){if(g.type==='tap'){G.down(g.x,g.y);G.up(g.x,g.y);Q.step(2)}else Q.act({...g,wait:1})}else Q.step(3);if(k%2){Q.try('rush booster '+(i+1),()=>T.Run.boost(i));Q.step(1);if(T.Run.armed===i)T.Run.boost(i)}}Q.play(600);if(S()==='PLAYING'&&!T.Run.done)Q.note('stuck','L'+L+' after pressing booster '+(i+1)+' mid-animation '+Q.why())}
  return ends}'''

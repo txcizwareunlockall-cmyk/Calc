@@ -1,0 +1,18 @@
+{
+  "name": "Odd Socks",
+  "blurb": "Match the pairs mid-spin. Feed the odd ones to the monster.",
+  "colour": "#ff7d7d",
+  "store": "",
+  "added": "2026-12-26T05:21:53.884Z",
+  "cats": [
+    "quick",
+    "puzzle"
+  ],
+  "about": "Pair up the socks tumbling round the drum before the wash ends. One of them never has a partner. There’s always one.",
+  "save": "odd-socks-save-v1",
+  "how": [
+    "Tap a sock, then tap its twin",
+    "Hold a finger on the glass to slow the drum",
+    "Drag the odd one down to the monster. He’s hungry"
+  ]
+}

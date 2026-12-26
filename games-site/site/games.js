@@ -1,5 +1,104 @@
 window.GAMES = [
  {
+  "slug": "good-dog",
+  "name": "Good Dog",
+  "blurb": "Be the sheepdog. Squeeze a fluffy flock through the gate.",
+  "tile": "games/good-dog/tile.webp",
+  "cover": "games/good-dog/cover.jpg",
+  "save": "good-dog-save-v1",
+  "words": "Be the sheepdog. Squeeze a fluffy flock through the gate. You’re the sheepdog. Get behind the flock, push gently and funnel the whole woolly lot through the gate before sunset. Quick hands Take it easy"
+ },
+ {
+  "slug": "goose-crossing",
+  "name": "Goose Crossing",
+  "blurb": "Hold to waddle, let go to stop. Get every duckling over the road.",
+  "tile": "games/goose-crossing/tile.webp",
+  "cover": "games/goose-crossing/cover.jpg",
+  "save": "goose-crossing-save-v1",
+  "words": "Hold to waddle, let go to stop. Get every duckling over the road. One goose, a growing line of ducklings and a lot of traffic. It’s your line that has to get across, not just you. Quick hands"
+ },
+ {
+  "slug": "monster-bouncer",
+  "name": "Monster Bouncer",
+  "blurb": "Swipe monsters in or out of the club. The rules won't sit still.",
+  "tile": "games/monster-bouncer/tile.webp",
+  "cover": "games/monster-bouncer/cover.jpg",
+  "save": "monster-bouncer-save-v1",
+  "words": "Swipe monsters in or out of the club. The rules won't sit still. You’re on the door at the monster disco. Horns only. No, wait, no hats. No, wait. Keep up and the party gets louder. Quick hands"
+ },
+ {
+  "slug": "sandcastle-sos",
+  "name": "Sandcastle SOS",
+  "blurb": "Pile up sand before the wave hits. Keep the crab king dry.",
+  "tile": "games/sandcastle-sos/tile.webp",
+  "cover": "games/sandcastle-sos/cover.jpg",
+  "save": "sandcastle-sos-save-v1",
+  "words": "Pile up sand before the wave hits. Keep the crab king dry. The tide’s coming in and King Crab has just finished his castle. Pile up sand, dig a moat and hold off the waves. Quick hands Take it easy"
+ },
+ {
+  "slug": "beaver-boss",
+  "name": "Beaver Boss",
+  "blurb": "The dam's leaking. Hammer in the right log before the village gets wet.",
+  "tile": "games/beaver-boss/tile.webp",
+  "cover": "games/beaver-boss/cover.jpg",
+  "save": "beaver-boss-save-v1",
+  "words": "The dam's leaking. Hammer in the right log before the village gets wet. The dam’s springing leaks faster than you can plug them, and the picnic below has no idea. Quick hands"
+ },
+ {
+  "slug": "odd-socks",
+  "name": "Odd Socks",
+  "blurb": "Match the pairs mid-spin. Feed the odd ones to the monster.",
+  "tile": "games/odd-socks/tile.webp",
+  "cover": "games/odd-socks/cover.jpg",
+  "save": "odd-socks-save-v1",
+  "words": "Match the pairs mid-spin. Feed the odd ones to the monster. Pair up the socks tumbling round the drum before the wash ends. One of them never has a partner. There’s always one. Quick hands Puzzle"
+ },
+ {
+  "slug": "going-up",
+  "name": "Going Up",
+  "blurb": "Run the world's busiest lift. Mind the skunk.",
+  "tile": "games/going-up/tile.webp",
+  "cover": "games/going-up/cover.jpg",
+  "save": "going-up-save-v1",
+  "words": "Run the world's busiest lift. Mind the skunk. You run the lift. Sumo wrestlers, penguins and very impatient guests all want a different floor, and nobody likes the stairs. Quick hands"
+ },
+ {
+  "slug": "shadow-bridge",
+  "name": "Shadow Bridge",
+  "blurb": "Turn the junk until its shadow makes a bridge for a mouse.",
+  "tile": "games/shadow-bridge/tile.webp",
+  "cover": "games/shadow-bridge/cover.jpg",
+  "save": "shadow-bridge-save-v1",
+  "words": "Turn the junk until its shadow makes a bridge for a mouse. The mouse can only walk on shadows. Turn an umbrella, a chair or a ladder in the light until its shadow fills the gap. Puzzle Take it easy"
+ },
+ {
+  "slug": "wind-up-army",
+  "name": "Wind-Up Army",
+  "blurb": "Wind up your tin toys and shove the grey ones off the desk.",
+  "tile": "games/wind-up-army/tile.webp",
+  "cover": "games/wind-up-army/cover.jpg",
+  "save": "wind-up-army-save-v1",
+  "words": "Wind up your tin toys and shove the grey ones off the desk. Aim your clockwork toys, press GO and watch the whole shelf go off at once. One good line can knock the lot over. Puzzle Drop and smash"
+ },
+ {
+  "slug": "shunt-yard",
+  "name": "Shunt Yard",
+  "blurb": "Shuffle the wagons into the right order and send the train off.",
+  "tile": "games/shunt-yard/tile.webp",
+  "cover": "games/shunt-yard/cover.jpg",
+  "save": "shuntyard_save_v1",
+  "words": "Shuffle the wagons into the right order and send the train off. A muddled train, three sidings and one engine that has to leave with everything in the right order. Mind the cow. Puzzle"
+ },
+ {
+  "slug": "cog-shop",
+  "name": "Cog Shop",
+  "blurb": "Drop in the right cogs and set off a very silly machine.",
+  "tile": "games/cog-shop/tile.webp",
+  "cover": "games/cog-shop/cover.jpg",
+  "save": "cogshop_save_v1",
+  "words": "Drop in the right cogs and set off a very silly machine. Every cog spins the one it touches. Drop them on the pegs until the hamster’s wheel reaches the machine at the other end, and find out what the machine was for. Puzzle"
+ },
+ {
   "slug": "tow-boss",
   "name": "Tow Boss",
   "blurb": "Hook the corner, swing the wreck, don't scratch the truck.",

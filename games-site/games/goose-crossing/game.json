@@ -1,0 +1,17 @@
+{
+  "name": "Goose Crossing",
+  "blurb": "Hold to waddle, let go to stop. Get every duckling over the road.",
+  "colour": "#86dcb4",
+  "store": "",
+  "added": "2026-12-26T05:21:54.421Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "One goose, a growing line of ducklings and a lot of traffic. It’s your line that has to get across, not just you.",
+  "save": "goose-crossing-save-v1",
+  "how": [
+    "Hold to waddle. Let go to stop",
+    "Your whole line has to get across, not just you",
+    "Tap quickly to HONK. Everything brakes"
+  ]
+}

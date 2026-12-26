@@ -1,0 +1,18 @@
+{
+  "name": "Good Dog",
+  "blurb": "Be the sheepdog. Squeeze a fluffy flock through the gate.",
+  "colour": "#86d95a",
+  "store": "",
+  "added": "2026-12-26T05:21:54.552Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "You’re the sheepdog. Get behind the flock, push gently and funnel the whole woolly lot through the gate before sunset.",
+  "save": "good-dog-save-v1",
+  "how": [
+    "Drag to run. Sheep move away from you",
+    "Get behind them and push gently towards the gate",
+    "Rush in and they scatter. Tap to lie down, that calms them"
+  ]
+}

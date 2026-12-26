@@ -1,0 +1,18 @@
+{
+  "name": "Shadow Bridge",
+  "blurb": "Turn the junk until its shadow makes a bridge for a mouse.",
+  "colour": "#7a4fc0",
+  "store": "",
+  "added": "2026-12-26T05:21:53.616Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "The mouse can only walk on shadows. Turn an umbrella, a chair or a ladder in the light until its shadow fills the gap.",
+  "save": "shadow-bridge-save-v1",
+  "how": [
+    "Drag sideways to spin it. The shadow turns too",
+    "Drag up and down to tip it. Make a path across",
+    "Happy with it? Tap the mouse"
+  ]
+}
