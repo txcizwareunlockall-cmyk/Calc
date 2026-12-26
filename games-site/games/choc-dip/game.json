@@ -1,0 +1,18 @@
+{
+  "name": "Choc Dip",
+  "blurb": "Dip things in glossy chocolate. Strawberries. Biscuits. A garden gnome.",
+  "colour": "#8a4a2c",
+  "store": "",
+  "added": "2026-12-26T06:17:44.707Z",
+  "cats": [
+    "chill",
+    "puzzle"
+  ],
+  "about": "Dip strawberries, biscuits and the occasional garden gnome in glossy chocolate. Time it right for clean lines, swirls or sprinkles that stick.",
+  "how": [
+    "Drag it over a pot, pull down to dip, let go to lift",
+    "How deep you go is how high the chocolate reaches",
+    "Sprinkles only stick while it’s wet. Then on to the plate"
+  ],
+  "save": "choc-dip-save-v1"
+}

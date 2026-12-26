@@ -1,0 +1,18 @@
+{
+  "name": "Dragon Dentist",
+  "blurb": "Scrub a dragon's filthy teeth. Get your hand out before he sneezes.",
+  "colour": "#5fc86a",
+  "store": "",
+  "added": "2026-12-26T06:17:44.292Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "Somebody has to clean a dragon’s teeth. Scrub off the tar, pull out the odd helmet, and get your hand out of there when his nose starts to twitch.",
+  "how": [
+    "Drag to scrub the muck off his teeth",
+    "Nose twitching? Throat glowing? Lift your finger, quick",
+    "Pull stuck things hard until they pop"
+  ],
+  "save": "dragon-dentist-save-v1"
+}

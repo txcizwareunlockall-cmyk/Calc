@@ -1,0 +1,18 @@
+{
+  "name": "Cord Hog",
+  "blurb": "A hungry vacuum on a lead. Eat the room, wrap the cord round things, pull.",
+  "colour": "#ff8a2e",
+  "store": "",
+  "added": "2026-12-26T06:17:45.526Z",
+  "cats": [
+    "quick",
+    "smash"
+  ],
+  "about": "A greedy vacuum cleaner on a power cord. Eat everything smaller than you, and pull down everything bigger by wrapping the cord round it.",
+  "how": [
+    "Drag to roam. Eat anything smaller than your mouth",
+    "Eat enough and you grow, and so does your cord",
+    "Go round furniture, then pull hard. Down it comes"
+  ],
+  "save": "cord-hog-save-v1"
+}

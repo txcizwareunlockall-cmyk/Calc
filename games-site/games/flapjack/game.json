@@ -1,0 +1,17 @@
+{
+  "name": "Flapjack!",
+  "blurb": "Flick pancakes through the roof, catch them golden, build a wobbly tower.",
+  "colour": "#ffc24a",
+  "store": "",
+  "added": "2026-12-26T06:17:44.432Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "Toss pancakes so high they go through the roof, hit a few birds on the way, catch them golden side up and stack them without the tower falling over.",
+  "how": [
+    "Flick up to toss. Get under it to catch",
+    "Cook both sides till they’re golden, not black",
+    "Then flick right to serve. Wait till the plate lines up"
+  ],
+  "save": "flapjack-save-v1"
+}

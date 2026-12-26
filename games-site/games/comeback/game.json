@@ -1,0 +1,18 @@
+{
+  "name": "Comeback",
+  "blurb": "Draw a loop, throw a frying pan along it, and catch it on the way back.",
+  "colour": "#ff8a5a",
+  "store": "",
+  "added": "2026-12-26T06:17:44.151Z",
+  "cats": [
+    "quick",
+    "puzzle"
+  ],
+  "about": "A chef, a frying pan and an island full of smug vegetables. Draw the path, let go, bonk the lot of them and catch the pan bang on time to set it on fire.",
+  "how": [
+    "Draw a loop starting from the chef",
+    "Let go to throw. The pan bonks everything on your line",
+    "Tap as it gets back to you. Bang on time sets it on fire"
+  ],
+  "save": "comeback-save-v1"
+}

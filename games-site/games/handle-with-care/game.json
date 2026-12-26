@@ -1,0 +1,18 @@
+{
+  "name": "Handle With Care",
+  "blurb": "Pad something fragile with not enough bubble wrap. Then watch it go down the stairs.",
+  "colour": "#ffb84a",
+  "store": "",
+  "added": "2026-12-26T06:17:45.663Z",
+  "cats": [
+    "puzzle",
+    "smash"
+  ],
+  "about": "One priceless vase, not quite enough bubble wrap and the clumsiest delivery round in the world. Work out where the bumps will land and pad those bits.",
+  "how": [
+    "Rub the item to wrap it. More rubs, more padding",
+    "The stamps show what’s coming and which side it hits",
+    "Send it! Tap just before a bump for a pillow"
+  ],
+  "save": "handle-with-care-save-v1"
+}

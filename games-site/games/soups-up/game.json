@@ -1,0 +1,17 @@
+{
+  "name": "Soup's Up",
+  "blurb": "Carry a very full bowl of soup across a very wobbly ship.",
+  "colour": "#2fc0d0",
+  "store": "",
+  "added": "2026-12-26T06:17:44.571Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "The captain wants his soup. The bowl’s too full, the ship won’t keep still and somebody has left a barrel out. Walk very, very smoothly.",
+  "how": [
+    "Drag left and right to steer. He walks by himself",
+    "Smooth and slow. Jerk about and it slops over the edge",
+    "Ramps launch the soup. Get back under it"
+  ],
+  "save": "soups-up-save-v1"
+}

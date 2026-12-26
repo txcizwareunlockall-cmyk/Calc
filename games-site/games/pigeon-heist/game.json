@@ -1,0 +1,17 @@
+{
+  "name": "Pigeon Heist",
+  "blurb": "One pigeon. Then ten. Then fifty. Then the mayor's statue goes missing.",
+  "colour": "#6a90b8",
+  "store": "",
+  "added": "2026-12-26T06:17:45.252Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "Start with one pigeon and build a flock. A chip’s easy. A bike takes twelve of you. The statue in the square takes a hundred and fifty.",
+  "how": [
+    "Drag to fly. Other pigeons join as you pass",
+    "Got enough birds for the number? Hover to lift it",
+    "Carry it to the nest. Then come back for the big one"
+  ],
+  "save": "pigeon-heist-save-v1"
+}

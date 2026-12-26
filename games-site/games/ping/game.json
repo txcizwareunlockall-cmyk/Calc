@@ -1,0 +1,18 @@
+{
+  "name": "Ping!",
+  "blurb": "A tiny bat, a pitch-black cave. Tap to see, hold to fly.",
+  "colour": "#6a5cf0",
+  "store": "",
+  "added": "2026-12-26T06:17:43.979Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "You’re a very small bat in a very dark cave. Send out a ping, watch the walls light up, then fly the next bit from memory. When you make it out, the lights come on.",
+  "how": [
+    "Hold to fly up. Let go to sink",
+    "Quick tap to ping. It shows you the cave for a moment",
+    "Three pings near a sleeper and it wakes up"
+  ],
+  "save": "ping-save-v1"
+}

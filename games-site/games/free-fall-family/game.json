@@ -1,0 +1,17 @@
+{
+  "name": "Free Fall Family",
+  "blurb": "Fall out of a plane, grab everyone you can, open the parachute as late as you dare.",
+  "colour": "#4ab0ff",
+  "store": "",
+  "added": "2026-12-26T06:17:45.114Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "Jump out of a plane and grab everyone you can on the way down. The longer you leave the parachute, the more you score. Nobody gets hurt. Much.",
+  "how": [
+    "Keep your finger down and drag to steer",
+    "Bump into people and they grab on",
+    "Let go to open the parachute. The later, the more you score"
+  ],
+  "save": "free-fall-family-save-v1"
+}

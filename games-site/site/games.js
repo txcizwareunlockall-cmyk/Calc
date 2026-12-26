@@ -1,5 +1,122 @@
 window.GAMES = [
  {
+  "slug": "handle-with-care",
+  "name": "Handle With Care",
+  "blurb": "Pad something fragile with not enough bubble wrap. Then watch it go down the stairs.",
+  "tile": "games/handle-with-care/tile.webp",
+  "cover": "games/handle-with-care/cover.jpg",
+  "save": "handle-with-care-save-v1",
+  "words": "Pad something fragile with not enough bubble wrap. Then watch it go down the stairs. One priceless vase, not quite enough bubble wrap and the clumsiest delivery round in the world. Work out where the bumps will land and pad those bits. Puzzle Drop and smash"
+ },
+ {
+  "slug": "cord-hog",
+  "name": "Cord Hog",
+  "blurb": "A hungry vacuum on a lead. Eat the room, wrap the cord round things, pull.",
+  "tile": "games/cord-hog/tile.webp",
+  "cover": "games/cord-hog/cover.jpg",
+  "save": "cord-hog-save-v1",
+  "words": "A hungry vacuum on a lead. Eat the room, wrap the cord round things, pull. A greedy vacuum cleaner on a power cord. Eat everything smaller than you, and pull down everything bigger by wrapping the cord round it. Quick hands Drop and smash"
+ },
+ {
+  "slug": "bad-tenant",
+  "name": "Bad Tenant",
+  "blurb": "You're the ghost. They've just moved in. Make the furniture do the talking.",
+  "tile": "games/bad-tenant/tile.webp",
+  "cover": "games/bad-tenant/cover.jpg",
+  "save": "bad-tenant-save-v1",
+  "words": "You're the ghost. They've just moved in. Make the furniture do the talking. People keep moving into your house, and you were there first. Wait till they’re right beside the wardrobe, then let them have it. Quick hands Puzzle"
+ },
+ {
+  "slug": "pigeon-heist",
+  "name": "Pigeon Heist",
+  "blurb": "One pigeon. Then ten. Then fifty. Then the mayor's statue goes missing.",
+  "tile": "games/pigeon-heist/tile.webp",
+  "cover": "games/pigeon-heist/cover.jpg",
+  "save": "pigeon-heist-save-v1",
+  "words": "One pigeon. Then ten. Then fifty. Then the mayor's statue goes missing. Start with one pigeon and build a flock. A chip’s easy. A bike takes twelve of you. The statue in the square takes a hundred and fifty. Quick hands"
+ },
+ {
+  "slug": "free-fall-family",
+  "name": "Free Fall Family",
+  "blurb": "Fall out of a plane, grab everyone you can, open the parachute as late as you dare.",
+  "tile": "games/free-fall-family/tile.webp",
+  "cover": "games/free-fall-family/cover.jpg",
+  "save": "free-fall-family-save-v1",
+  "words": "Fall out of a plane, grab everyone you can, open the parachute as late as you dare. Jump out of a plane and grab everyone you can on the way down. The longer you leave the parachute, the more you score. Nobody gets hurt. Much. Quick hands"
+ },
+ {
+  "slug": "scrap-magnet",
+  "name": "Scrap Magnet",
+  "blurb": "Swing a giant magnet, hoover up the junk, build a robot out of it.",
+  "tile": "games/scrap-magnet/tile.webp",
+  "cover": "games/scrap-magnet/cover.jpg",
+  "save": "scrap-magnet-save-v1",
+  "words": "Swing a giant magnet, hoover up the junk, build a robot out of it. Swing a giant magnet round a scrapyard, scoop up cars and cutlery, shake off the rubber ducks and drop the lot in the crusher. Out walks a robot. Quick hands Drop and smash"
+ },
+ {
+  "slug": "plough-patrol",
+  "name": "Plough Patrol",
+  "blurb": "Push real piles of snow off the road and find what's buried underneath.",
+  "tile": "games/plough-patrol/tile.webp",
+  "cover": "games/plough-patrol/cover.jpg",
+  "save": "plough-patrol-save-v1",
+  "words": "Push real piles of snow off the road and find what's buried underneath. Real piles of snow that heap up and slump over. Clear the road so the ambulance can get through, and see what was buried under it all. Take it easy Quick hands"
+ },
+ {
+  "slug": "choc-dip",
+  "name": "Choc Dip",
+  "blurb": "Dip things in glossy chocolate. Strawberries. Biscuits. A garden gnome.",
+  "tile": "games/choc-dip/tile.webp",
+  "cover": "games/choc-dip/cover.jpg",
+  "save": "choc-dip-save-v1",
+  "words": "Dip things in glossy chocolate. Strawberries. Biscuits. A garden gnome. Dip strawberries, biscuits and the occasional garden gnome in glossy chocolate. Time it right for clean lines, swirls or sprinkles that stick. Take it easy Puzzle"
+ },
+ {
+  "slug": "soups-up",
+  "name": "Soup's Up",
+  "blurb": "Carry a very full bowl of soup across a very wobbly ship.",
+  "tile": "games/soups-up/tile.webp",
+  "cover": "games/soups-up/cover.jpg",
+  "save": "soups-up-save-v1",
+  "words": "Carry a very full bowl of soup across a very wobbly ship. The captain wants his soup. The bowl’s too full, the ship won’t keep still and somebody has left a barrel out. Walk very, very smoothly. Quick hands"
+ },
+ {
+  "slug": "flapjack",
+  "name": "Flapjack!",
+  "blurb": "Flick pancakes through the roof, catch them golden, build a wobbly tower.",
+  "tile": "games/flapjack/tile.webp",
+  "cover": "games/flapjack/cover.jpg",
+  "save": "flapjack-save-v1",
+  "words": "Flick pancakes through the roof, catch them golden, build a wobbly tower. Toss pancakes so high they go through the roof, hit a few birds on the way, catch them golden side up and stack them without the tower falling over. Quick hands"
+ },
+ {
+  "slug": "dragon-dentist",
+  "name": "Dragon Dentist",
+  "blurb": "Scrub a dragon's filthy teeth. Get your hand out before he sneezes.",
+  "tile": "games/dragon-dentist/tile.webp",
+  "cover": "games/dragon-dentist/cover.jpg",
+  "save": "dragon-dentist-save-v1",
+  "words": "Scrub a dragon's filthy teeth. Get your hand out before he sneezes. Somebody has to clean a dragon’s teeth. Scrub off the tar, pull out the odd helmet, and get your hand out of there when his nose starts to twitch. Quick hands Take it easy"
+ },
+ {
+  "slug": "comeback",
+  "name": "Comeback",
+  "blurb": "Draw a loop, throw a frying pan along it, and catch it on the way back.",
+  "tile": "games/comeback/tile.webp",
+  "cover": "games/comeback/cover.jpg",
+  "save": "comeback-save-v1",
+  "words": "Draw a loop, throw a frying pan along it, and catch it on the way back. A chef, a frying pan and an island full of smug vegetables. Draw the path, let go, bonk the lot of them and catch the pan bang on time to set it on fire. Quick hands Puzzle"
+ },
+ {
+  "slug": "ping",
+  "name": "Ping!",
+  "blurb": "A tiny bat, a pitch-black cave. Tap to see, hold to fly.",
+  "tile": "games/ping/tile.webp",
+  "cover": "games/ping/cover.jpg",
+  "save": "ping-save-v1",
+  "words": "A tiny bat, a pitch-black cave. Tap to see, hold to fly. You’re a very small bat in a very dark cave. Send out a ping, watch the walls light up, then fly the next bit from memory. When you make it out, the lights come on. Quick hands Take it easy"
+ },
+ {
   "slug": "good-dog",
   "name": "Good Dog",
   "blurb": "Be the sheepdog. Squeeze a fluffy flock through the gate.",
