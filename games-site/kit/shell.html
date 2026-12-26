@@ -496,7 +496,7 @@ const Run={level:0,daily:false,done:false,continued:false,id:0,shown:false,used:
   tick(dt){for(let i=0;i<this.timers.length;i++){const m=this.timers[i];m.t-=dt;if(m.t<=0){this.timers.splice(i--,1);if(m.id===this.id)m.fn()}}},
   skin(){return this.trial||save.data.skin},
   showHint(free){if(this.done||State.now!=='PLAYING')return;if(!free&&this.hints<=0){toast('No hints left on this level');return}const r=GAME.hint?GAME.hint():true;if(r===false){toast(GAME.noHint||'No hint from here. Try undoing.');return}if(!free)this.hints--;this.hintT=CONFIG.hintShow;Snd.play('good');Screens.hud()},
-  boost(i){if(State.now!=='PLAYING'||this.done||this.tutorial)return;const b=BOOSTER_IDS[i];if(this.armed===i){this.armed=-1;GAME.disarm&&GAME.disarm();Screens.hud();return}if(this.armed>=0){this.armed=-1;GAME.disarm&&GAME.disarm()}
+  boost(i){if(State.now!=='PLAYING'||this.done||this.tutorial||GAME.end==='win')return;const b=BOOSTER_IDS[i];if(this.armed===i){this.armed=-1;GAME.disarm&&GAME.disarm();Screens.hud();return}if(this.armed>=0){this.armed=-1;GAME.disarm&&GAME.disarm()}
     if(save.data.boosters[b]<1)return UI.outOf(i);const mx=GAME.boosters[i].max;if(mx&&this.used[b]>=mx){toast(`Only ${mx} per level`);return}const r=GAME.useBooster(i);if(r==='arm'){this.armed=i;Screens.hud();toast(GAME.boosters[i].arm)}else if(r===true)this.charge(i);else if(typeof r==='string'){Snd.play('bad');toast(r,2400)}},
   charge(i){const b=BOOSTER_IDS[i];save.data.boosters[b]--;this.used[b]++;this.armed=-1;Count('use_'+b);save.write();Snd.play('good');buzz(20);Screens.hud()},
   // The level is saved before anything is celebrated, so closing the app never loses a win

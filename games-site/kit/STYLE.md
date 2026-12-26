@@ -71,3 +71,8 @@ Using prompts 1 to 8, make [GAME]: [one-line idea]. Control: [tap, hold or drag]
 3. Run `node kit/make.mjs <slug>`. 3D helpers are in `kit/toy3d.js`: `box`, `ball`, `cap`, `ring`, `lathe`, `toy`, `puff`, `guy`, `put`, `world`, `snap`. Ragdolls are `Rag` in the shell.
 4. `GAME.guide()` returns the next good move. It shows the helping hand, and it lets a test player prove each level.
 5. Open the game at phone size with `?dev=1` to jump to any level.
+
+# Bug hunt (every game, before it's called done, and after every change)
+1. `python3 kit/qa/bughunt.py <slug>` uses every booster, skin, screen, continue, undo and resize, mashes random input, and presses boosters in the middle of every animation. Fix everything it prints until it says `clean`.
+2. `python3 kit/qa/album.py <slug>` photographs seven levels and moments. Look at each picture for: things hidden behind other things, text touching an edge, blank white areas, objects seen edge-on, labels that no longer fit the state, floating or frozen pieces, and hard lines across the sky.
+3. Fix, then run both again. A fix often breaks something else.
