@@ -32,5 +32,7 @@ for (const g of readdirSync(join(out, 'games'))) {
   R("${B('Privacy Choices',()=>askConsent())}", ''); R("${B('Restore Purchases',()=>restore())}", '');
   writeFileSync(p, h); n++;
 }
+writeFileSync(join(out, '_worker.js'), readFileSync(join(import.meta.dirname, 'worker.js'), 'utf8').replace('/*SLUGS*/', JSON.stringify(readdirSync(join(out, 'games')))));
+writeFileSync(join(out, '_routes.json'), JSON.stringify({ version: 1, include: ['/api/*'], exclude: [] }));
 writeFileSync(join(out, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/games/*/clip.mp4\n  Cache-Control: public, max-age=86400\n/games/*/thumb.webp\n  Cache-Control: public, max-age=86400\n`);
 console.log(`Website edition: ${n} games cleaned, for ${url}`);
