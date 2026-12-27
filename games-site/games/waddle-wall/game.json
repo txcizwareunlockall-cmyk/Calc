@@ -1,0 +1,14 @@
+{
+  "name": "Waddle Wall",
+  "blurb": "Pick the right gates, grow the crowd, charge the ice wall.",
+  "colour": "#3a9aff",
+  "store": "",
+  "added": "2026-12-27T00:49:26.307Z",
+  "cats": [
+    "quick",
+    "smash"
+  ],
+  "about": "One penguin isn't much use against a wall of ice. Sixty are. Steer through the gates, dodge the seals and charge.",
+  "how": [],
+  "save": "waddle-wall-save-v1"
+}

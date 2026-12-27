@@ -1,0 +1,14 @@
+{
+  "name": "Greedy Hook",
+  "blurb": "Dodge everything on the way down. Grab everything on the way up.",
+  "colour": "#ffb02a",
+  "store": "",
+  "added": "2026-12-27T00:49:26.720Z",
+  "cats": [
+    "quick",
+    "chill"
+  ],
+  "about": "Going down, don't touch a thing. Going up, take the lot. Sell the catch, buy a longer line, and go and find out what lives at the bottom.",
+  "how": [],
+  "save": "greedy-hook-save-v1"
+}

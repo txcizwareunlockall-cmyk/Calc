@@ -1,0 +1,14 @@
+{
+  "name": "Moley Rich",
+  "blurb": "Dig for gems before the lamp runs out. Spend them on digging deeper.",
+  "colour": "#ffc83a",
+  "store": "",
+  "added": "2026-12-27T00:49:26.923Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "Every bit of earth costs a drop of lamp oil, so plan your tunnel. The good gems are deep down, and so are the bombs.",
+  "how": [],
+  "save": "moley-rich-save-v1"
+}

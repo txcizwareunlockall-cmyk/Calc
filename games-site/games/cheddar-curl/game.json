@@ -1,0 +1,14 @@
+{
+  "name": "Cheddar Curl",
+  "blurb": "Curling, but it's cheese, and the other team are mice.",
+  "colour": "#ffb52e",
+  "store": "",
+  "added": "2026-12-27T00:49:27.332Z",
+  "cats": [
+    "puzzle",
+    "quick"
+  ],
+  "about": "Slide a wheel of cheddar down the ice and rub like mad to make it go further. Knock the mice's cheeses out of the rings and land yours in the middle.",
+  "how": [],
+  "save": "cheddar-curl-save-v1"
+}

@@ -31,17 +31,21 @@
   },
   "hero": "ragbox",
   "picks": [
+    "loafpile",
+    "plughole",
+    "waddle-wall",
     "kaiju-commute",
-    "last-punch",
+    "jam-plummet",
+    "greedy-hook",
     "goldfish-bowl",
+    "conga-critters",
+    "moley-rich",
     "dragon-dentist",
+    "cheddar-curl",
     "monster-bouncer",
+    "last-punch",
     "goose-crossing",
-    "comeback",
-    "stair-flop",
-    "cut-the-tower",
-    "tape-rewind",
-    "sandcastle-sos"
+    "comeback"
   ],
   "last": [
     "loose-change",

@@ -9,6 +9,33 @@ window.GAMES = [
   "words": "Wreck a ragdoll with 37 weapons, traps and bosses. One test dummy, one room, and far too many things to hit him with. Mess about in the sandbox or take on the levels and bosses. Smash it"
  },
  {
+  "slug": "loafpile",
+  "name": "Loafpile",
+  "blurb": "Two the same squash into a bigger one. Don't let the basket overflow.",
+  "tile": "games/loafpile/thumb.webp",
+  "clip": "games/loafpile/clip.mp4",
+  "save": "loafpile-save-v1",
+  "words": "Two the same squash into a bigger one. Don't let the basket overflow. Drop round cats into a basket. Two alike squash into one bigger cat, and the bigger they get the less room there is. Every win brings someone new to the café. Brain bits Take it easy"
+ },
+ {
+  "slug": "plughole",
+  "name": "Plughole",
+  "blurb": "You are the hole. Start with traffic cones. Finish with the town hall.",
+  "tile": "games/plughole/thumb.webp",
+  "clip": "games/plughole/clip.mp4",
+  "save": "plughole-save-v1",
+  "words": "You are the hole. Start with traffic cones. Finish with the town hall. Slide a plughole round town and swallow whatever fits. Cones first, then benches, then somebody's car. Every fifth level, the town hall. Smash it Quick hands"
+ },
+ {
+  "slug": "waddle-wall",
+  "name": "Waddle Wall",
+  "blurb": "Pick the right gates, grow the crowd, charge the ice wall.",
+  "tile": "games/waddle-wall/thumb.webp",
+  "clip": "games/waddle-wall/clip.mp4",
+  "save": "waddle-wall-save-v1",
+  "words": "Pick the right gates, grow the crowd, charge the ice wall. One penguin isn't much use against a wall of ice. Sixty are. Steer through the gates, dodge the seals and charge. Quick hands Smash it"
+ },
+ {
   "slug": "kaiju-commute",
   "name": "Kaiju Commute",
   "blurb": "You're ninety metres tall and late for work. Don't step on the cars.",
@@ -18,13 +45,22 @@ window.GAMES = [
   "words": "You're ninety metres tall and late for work. Don't step on the cars. You’re ninety metres tall and the meeting starts at nine. Time each step so your foot lands between the cars. Tomorrow’s papers will have something to say either way. Quick hands Smash it"
  },
  {
-  "slug": "last-punch",
-  "name": "Last Punch",
-  "blurb": "One tap, perfect timing, and a slow-motion knockout.",
-  "tile": "games/last-punch/thumb.webp",
-  "clip": "games/last-punch/clip.mp4",
-  "save": "lastpunch_save_v1",
-  "words": "One tap, perfect timing, and a slow-motion knockout. A ring closes in, you tap once. Get it dead on and he feels it. Wear down his bar and finish the round with one big slow-motion punch. Quick hands"
+  "slug": "jam-plummet",
+  "name": "Jam Plummet",
+  "blurb": "Spin the tower. Fall through the gaps. Mind the burnt bits.",
+  "tile": "games/jam-plummet/thumb.webp",
+  "clip": "games/jam-plummet/clip.mp4",
+  "save": "jam-plummet-save-v1",
+  "words": "Spin the tower. Fall through the gaps. Mind the burnt bits. A blob of jam bounces down a tower of iced rings. Spin it so the gaps line up. Fall past three in a row and you smash straight through the next. Quick hands"
+ },
+ {
+  "slug": "greedy-hook",
+  "name": "Greedy Hook",
+  "blurb": "Dodge everything on the way down. Grab everything on the way up.",
+  "tile": "games/greedy-hook/thumb.webp",
+  "clip": "games/greedy-hook/clip.mp4",
+  "save": "greedy-hook-save-v1",
+  "words": "Dodge everything on the way down. Grab everything on the way up. Going down, don't touch a thing. Going up, take the lot. Sell the catch, buy a longer line, and go and find out what lives at the bottom. Quick hands Take it easy"
  },
  {
   "slug": "goldfish-bowl",
@@ -36,6 +72,24 @@ window.GAMES = [
   "words": "Eat what's smaller. Dodge what's bigger. Then you're bigger. You’re the smallest thing in the pond. Eat something smaller, grow, and do it again. Watch for dark noses, and for the shadow of the heron. Quick hands"
  },
  {
+  "slug": "conga-critters",
+  "name": "Conga Critters",
+  "blurb": "Everybody grab somebody. Don't dance into your own line.",
+  "tile": "games/conga-critters/thumb.webp",
+  "clip": "games/conga-critters/clip.mp4",
+  "save": "conga-critters-save-v1",
+  "words": "Everybody grab somebody. Don't dance into your own line. You're leading the conga. Pick up everyone waiting on the dance floor, steer round the speakers, and don't cut through your own line. Quick hands"
+ },
+ {
+  "slug": "moley-rich",
+  "name": "Moley Rich",
+  "blurb": "Dig for gems before the lamp runs out. Spend them on digging deeper.",
+  "tile": "games/moley-rich/thumb.webp",
+  "clip": "games/moley-rich/clip.mp4",
+  "save": "moley-rich-save-v1",
+  "words": "Dig for gems before the lamp runs out. Spend them on digging deeper. Every bit of earth costs a drop of lamp oil, so plan your tunnel. The good gems are deep down, and so are the bombs. Brain bits Take it easy"
+ },
+ {
   "slug": "dragon-dentist",
   "name": "Dragon Dentist",
   "blurb": "Scrub a dragon's filthy teeth. Get your hand out before he sneezes.",
@@ -45,6 +99,15 @@ window.GAMES = [
   "words": "Scrub a dragon's filthy teeth. Get your hand out before he sneezes. Somebody has to clean a dragon’s teeth. Scrub off the tar, pull out the odd helmet, and get your hand out of there when his nose starts to twitch. Quick hands Take it easy"
  },
  {
+  "slug": "cheddar-curl",
+  "name": "Cheddar Curl",
+  "blurb": "Curling, but it's cheese, and the other team are mice.",
+  "tile": "games/cheddar-curl/thumb.webp",
+  "clip": "games/cheddar-curl/clip.mp4",
+  "save": "cheddar-curl-save-v1",
+  "words": "Curling, but it's cheese, and the other team are mice. Slide a wheel of cheddar down the ice and rub like mad to make it go further. Knock the mice's cheeses out of the rings and land yours in the middle. Brain bits Quick hands"
+ },
+ {
   "slug": "monster-bouncer",
   "name": "Monster Bouncer",
   "blurb": "Swipe monsters in or out of the club. The rules won't sit still.",
@@ -52,6 +115,15 @@ window.GAMES = [
   "clip": "games/monster-bouncer/clip.mp4",
   "save": "monster-bouncer-save-v1",
   "words": "Swipe monsters in or out of the club. The rules won't sit still. You’re on the door at the monster disco. Horns only. No, wait, no hats. No, wait. Keep up and the party gets louder. Quick hands"
+ },
+ {
+  "slug": "last-punch",
+  "name": "Last Punch",
+  "blurb": "One tap, perfect timing, and a slow-motion knockout.",
+  "tile": "games/last-punch/thumb.webp",
+  "clip": "games/last-punch/clip.mp4",
+  "save": "lastpunch_save_v1",
+  "words": "One tap, perfect timing, and a slow-motion knockout. A ring closes in, you tap once. Get it dead on and he feels it. Wear down his bar and finish the round with one big slow-motion punch. Quick hands"
  },
  {
   "slug": "goose-crossing",
@@ -70,42 +142,6 @@ window.GAMES = [
   "clip": "games/comeback/clip.mp4",
   "save": "comeback-save-v1",
   "words": "Draw a loop, throw a frying pan along it, and catch it on the way back. A chef, a frying pan and an island full of smug vegetables. Draw the path, let go, bonk the lot of them and catch the pan bang on time to set it on fire. Quick hands Brain bits"
- },
- {
-  "slug": "stair-flop",
-  "name": "Stair Flop",
-  "blurb": "Hold, let go, and tumble down the stairs for the biggest score.",
-  "tile": "games/stair-flop/thumb.webp",
-  "clip": "games/stair-flop/clip.mp4",
-  "save": "stairflop_save_v1",
-  "words": "Hold, let go, and tumble down the stairs for the biggest score. Wind up, let go, and send him down the stairs the wrong way. Bumps, flips and smashed crates all add up. He always gets up for another go. Smash it"
- },
- {
-  "slug": "cut-the-tower",
-  "name": "Cut the Tower",
-  "blurb": "One swipe, one slice. Topple the tower into the box.",
-  "tile": "games/cut-the-tower/thumb.webp",
-  "clip": "games/cut-the-tower/clip.mp4",
-  "save": "cuttower_save_v1",
-  "words": "One swipe, one slice. Topple the tower into the box. Cake, cheese, jelly, stone. Draw one line, and the top slides off along your cut. Get enough of it in the box and it's on to the next. Smash it Quick hands"
- },
- {
-  "slug": "tape-rewind",
-  "name": "Tape Rewind",
-  "blurb": "Record yourself. Rewind. Now there are two of you.",
-  "tile": "games/tape-rewind/thumb.webp",
-  "clip": "games/tape-rewind/clip.mp4",
-  "save": "tape-rewind-save-v1",
-  "words": "Record yourself. Rewind. Now there are two of you. You need two people to open the door and there’s only you. So record yourself, rewind the tape, and do it with yesterday’s you. Brain bits"
- },
- {
-  "slug": "sandcastle-sos",
-  "name": "Sandcastle SOS",
-  "blurb": "Pile up sand before the wave hits. Keep the crab king dry.",
-  "tile": "games/sandcastle-sos/thumb.webp",
-  "clip": "games/sandcastle-sos/clip.mp4",
-  "save": "sandcastle-sos-save-v1",
-  "words": "Pile up sand before the wave hits. Keep the crab king dry. The tide’s coming in and King Crab has just finished his castle. Pile up sand, dig a moat and hold off the waves. Quick hands Take it easy"
  },
  {
   "slug": "final-bow",
@@ -151,6 +187,15 @@ window.GAMES = [
   "clip": "games/matryoshka/clip.mp4",
   "save": "matryoshka-save-v1",
   "words": "Everybody's family is all mixed up. Nest them back together. Nesting dolls, all in the wrong nests. Small goes inside big, never the other way. Put each family back together and meet the relatives nobody mentions. Brain bits"
+ },
+ {
+  "slug": "tape-rewind",
+  "name": "Tape Rewind",
+  "blurb": "Record yourself. Rewind. Now there are two of you.",
+  "tile": "games/tape-rewind/thumb.webp",
+  "clip": "games/tape-rewind/clip.mp4",
+  "save": "tape-rewind-save-v1",
+  "words": "Record yourself. Rewind. Now there are two of you. You need two people to open the door and there’s only you. So record yourself, rewind the tape, and do it with yesterday’s you. Brain bits"
  },
  {
   "slug": "thunder-jar",
@@ -432,6 +477,15 @@ window.GAMES = [
   "words": "Be the sheepdog. Squeeze a fluffy flock through the gate. You’re the sheepdog. Get behind the flock, push gently and funnel the whole woolly lot through the gate before sunset. Quick hands Take it easy"
  },
  {
+  "slug": "sandcastle-sos",
+  "name": "Sandcastle SOS",
+  "blurb": "Pile up sand before the wave hits. Keep the crab king dry.",
+  "tile": "games/sandcastle-sos/thumb.webp",
+  "clip": "games/sandcastle-sos/clip.mp4",
+  "save": "sandcastle-sos-save-v1",
+  "words": "Pile up sand before the wave hits. Keep the crab king dry. The tide’s coming in and King Crab has just finished his castle. Pile up sand, dig a moat and hold off the waves. Quick hands Take it easy"
+ },
+ {
   "slug": "beaver-boss",
   "name": "Beaver Boss",
   "blurb": "The dam's leaking. Hammer in the right log before the village gets wet.",
@@ -511,6 +565,15 @@ window.GAMES = [
   "clip": "games/sushi-jam/clip.mp4",
   "save": "sushijam_save_v1",
   "words": "Seat the right chefs before the conveyor belt clogs up. Plates keep coming round and every chef only wants his own colour. Seat them in the right order or the belt clogs up. Brain bits Quick hands"
+ },
+ {
+  "slug": "stair-flop",
+  "name": "Stair Flop",
+  "blurb": "Hold, let go, and tumble down the stairs for the biggest score.",
+  "tile": "games/stair-flop/thumb.webp",
+  "clip": "games/stair-flop/clip.mp4",
+  "save": "stairflop_save_v1",
+  "words": "Hold, let go, and tumble down the stairs for the biggest score. Wind up, let go, and send him down the stairs the wrong way. Bumps, flips and smashed crates all add up. He always gets up for another go. Smash it"
  },
  {
   "slug": "snack-heist",
@@ -619,6 +682,15 @@ window.GAMES = [
   "clip": "games/fridge-fill/clip.mp4",
   "save": "fridgefill_save_v1",
   "words": "Unpack the shopping and line up a perfectly tidy fridge. The shopping's on the counter and the fridge is empty. Line up three of the same, keep the tall bottles on the tall shelf, and try not to run out of counter. Take it easy Brain bits"
+ },
+ {
+  "slug": "cut-the-tower",
+  "name": "Cut the Tower",
+  "blurb": "One swipe, one slice. Topple the tower into the box.",
+  "tile": "games/cut-the-tower/thumb.webp",
+  "clip": "games/cut-the-tower/clip.mp4",
+  "save": "cuttower_save_v1",
+  "words": "One swipe, one slice. Topple the tower into the box. Cake, cheese, jelly, stone. Draw one line, and the top slides off along your cut. Get enough of it in the box and it's on to the next. Smash it Quick hands"
  },
  {
   "slug": "fade-craft",

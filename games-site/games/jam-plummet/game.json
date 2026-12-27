@@ -1,0 +1,13 @@
+{
+  "name": "Jam Plummet",
+  "blurb": "Spin the tower. Fall through the gaps. Mind the burnt bits.",
+  "colour": "#ff3a6a",
+  "store": "",
+  "added": "2026-12-27T00:49:26.518Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "A blob of jam bounces down a tower of iced rings. Spin it so the gaps line up. Fall past three in a row and you smash straight through the next.",
+  "how": [],
+  "save": "jam-plummet-save-v1"
+}

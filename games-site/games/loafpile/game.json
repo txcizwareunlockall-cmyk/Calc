@@ -1,0 +1,14 @@
+{
+  "name": "Loafpile",
+  "blurb": "Two the same squash into a bigger one. Don't let the basket overflow.",
+  "colour": "#ff8a3a",
+  "store": "",
+  "added": "2026-12-27T00:49:25.878Z",
+  "cats": [
+    "puzzle",
+    "chill"
+  ],
+  "about": "Drop round cats into a basket. Two alike squash into one bigger cat, and the bigger they get the less room there is. Every win brings someone new to the café.",
+  "how": [],
+  "save": "loafpile-save-v1"
+}

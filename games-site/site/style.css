@@ -148,3 +148,6 @@ main{padding-bottom:clamp(36px,5vw,60px)}
 .foot{background:var(--ink);color:#fff;border:0}.foot .wrap{padding-block:22px}main{padding-bottom:56px}
 .stage .cover+*{z-index:1}
 @media(max-width:350px){.logo{font-size:17px}.logo img{width:36px;height:36px}.ic{width:40px}}
+
+.trophy{padding-top:28px}.case{display:grid;gap:18px;padding:20px;border:4px solid var(--ink);border-radius:22px;background:#fff;box-shadow:0 6px 0 var(--ink)}.rank h2{font-size:clamp(24px,4vw,34px);margin:0 0 4px}.rank p{margin:0 0 10px}.rank small{display:block;margin-top:8px;font-weight:700}.bar2{height:20px;border:3px solid var(--ink);border-radius:99px;overflow:hidden;background:#ece6f6}.bar2 i{display:block;height:100%;background:#ffd02e;border-right:3px solid var(--ink)}
+.cups{display:flex;gap:10px;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:space-between}.cups li{flex:1 1 54px;max-width:110px;display:grid;justify-items:center;gap:4px;text-align:center;font-size:13px;font-weight:700;line-height:1.2;color:#22104a99}.cups li.got{color:var(--ink)}.cups svg{width:46px;height:46px}@media(min-width:760px){.case{grid-template-columns:1fr 1.2fr;align-items:center}}

@@ -1,0 +1,14 @@
+{
+  "name": "Plughole",
+  "blurb": "You are the hole. Start with traffic cones. Finish with the town hall.",
+  "colour": "#ffd23a",
+  "store": "",
+  "added": "2026-12-27T00:49:26.106Z",
+  "cats": [
+    "smash",
+    "quick"
+  ],
+  "about": "Slide a plughole round town and swallow whatever fits. Cones first, then benches, then somebody's car. Every fifth level, the town hall.",
+  "how": [],
+  "save": "plughole-save-v1"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Conga Critters",
+  "blurb": "Everybody grab somebody. Don't dance into your own line.",
+  "colour": "#ff4ad0",
+  "store": "",
+  "added": "2026-12-27T00:49:27.126Z",
+  "cats": [
+    "quick"
+  ],
+  "about": "You're leading the conga. Pick up everyone waiting on the dance floor, steer round the speakers, and don't cut through your own line.",
+  "how": [],
+  "save": "conga-critters-save-v1"
+}
