@@ -21,11 +21,13 @@ const store = {
   async restore() { const S = CdvPurchase.store; await S.restorePurchases(); await wait(800); return Object.keys(G.products).filter(id => G.products[id].once && S.owned(CFG.prefix + id)).map(id => ({ id, tx: 'restore-' + id })) }
 };
 document.addEventListener('deviceready', async () => { const { store: S, ProductType: P, Platform: F } = CdvPurchase; while (!G) await wait(50);
-  S.register(Object.entries(G.products).map(([id, p]) => ({ id: CFG.prefix + id, type: p.once ? P.NON_CONSUMABLE : P.CONSUMABLE, platform: F.GOOGLE_PLAY })));
-  S.when().productUpdated(p => { const id = p.id.slice(CFG.prefix.length), o = p.getOffer(), f = o && o.pricingPhases[0]; if (G.products[id] && f) { G.products[id].price = f.price; G.refresh() } })
+  S.register(Object.entries(G.products).map(([id, p]) => ({ id: CFG.prefix + id, type: p.sub ? P.PAID_SUBSCRIPTION : p.once ? P.NON_CONSUMABLE : P.CONSUMABLE, platform: F.GOOGLE_PLAY })));
+  S.when().productUpdated(p => { const id = p.id.slice(CFG.prefix.length), o = p.getOffer(), f = o && o.pricingPhases[o.pricingPhases.length - 1]; if (G.products[id] && f) { G.products[id].price = f.price; G.refresh() } })
     .pending(t => { if (buying) buying.res({ status: 'pending' }) })
     .approved(t => { const tx = t.transactionId || t.purchaseId; live.set(tx, t); for (const q of t.products) { const id = q.id.slice(CFG.prefix.length); if (buying && buying.id === id) buying.res({ status: 'success', tx }); else { G.grant(id, tx); store.finish(tx) } } });
-  await S.initialize([F.GOOGLE_PLAY]) });
+  // VIP lasts only while Google says the subscription is active
+  const vip = () => { const on = Object.keys(G.products).some(id => G.products[id].sub && S.owned(CFG.prefix + id)); if (on || synced) G.vip(on) }; let synced = false; S.when().receiptsReady(() => { synced = true; vip() });
+  await S.initialize([F.GOOGLE_PLAY]); document.addEventListener('resume', async () => { await S.update(); vip() }) });
 // The phone's back button closes a pop-up or goes back a screen, like the browser version
 const App = registerPlugin('App'); App.addListener('backButton', () => { const h = location.href; dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })) });
 window.NativeApp = { ads, store, start(g) { G = g } };
