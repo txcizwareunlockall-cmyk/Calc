@@ -34,5 +34,6 @@ for (const g of readdirSync(join(out, 'games'))) {
 }
 writeFileSync(join(out, '_worker.js'), readFileSync(join(import.meta.dirname, 'worker.js'), 'utf8').replace('/*SLUGS*/', JSON.stringify(readdirSync(join(out, 'games')))));
 writeFileSync(join(out, '_routes.json'), JSON.stringify({ version: 1, include: ['/api/*'], exclude: [] }));
-writeFileSync(join(out, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/games/*/clip.mp4\n  Cache-Control: public, max-age=86400\n/games/*/thumb.webp\n  Cache-Control: public, max-age=86400\n`);
+writeFileSync(join(out, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/games/*/clip.mp4\n  Cache-Control: public, max-age=86400\n/games/*/thumb.webp\n  Cache-Control: public, max-age=86400\n/stats/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-store\n  Referrer-Policy: no-referrer\n`);
+mkdirSync(join(out, 'stats')); writeFileSync(join(out, 'stats', 'index.html'), readFileSync(join(import.meta.dirname, 'stats.html'), 'utf8'));
 console.log(`Website edition: ${n} games cleaned, for ${url}`);
